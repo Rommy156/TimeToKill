@@ -4,6 +4,7 @@ using UnityEngine;
 public class Timer : MonoBehaviour
 {
     public float currentTime; // in seconds
+    float msTime;
     public TextMeshProUGUI timerTextBox;
     
 
@@ -17,7 +18,12 @@ public class Timer : MonoBehaviour
     void Update()
     {
         currentTime -= Time.deltaTime;
-        timerTextBox.text = currentTime.ToString();
+        int minutes = Mathf.FloorToInt(currentTime / 60);
+        int seconds = Mathf.FloorToInt(currentTime - minutes * 60);
+        float milliseconds = (int)((currentTime - (int)currentTime) * 1000);
+        string gameTimeString = string.Format("{0:00}:{1:00}.{2:000}", minutes, seconds, milliseconds);
+
+        timerTextBox.text = gameTimeString;
     }
 
     public void AddTime()
