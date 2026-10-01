@@ -579,7 +579,7 @@ Transform:
   m_GameObject: {fileID: 596111721}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.4, y: 0, z: -22.6}
+  m_LocalPosition: {x: -8.7, y: 0, z: -23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -877,10 +877,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  waypoints:
-  - {fileID: 596111722}
-  - {fileID: 1696237968}
-  - {fileID: 976909931}
+  wapointParents: {fileID: 1547983610}
+  agent: {fileID: 667390441}
 --- !u!54 &667390440
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -955,7 +953,7 @@ Transform:
   m_GameObject: {fileID: 976909930}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.1, y: 0, z: 21.3}
+  m_LocalPosition: {x: -2.8, y: 0, z: 12.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1241,7 +1239,7 @@ Transform:
   m_GameObject: {fileID: 1547983609}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.96809, y: -0, z: 1.69319}
+  m_LocalPosition: {x: -11.24, y: -0, z: 4.34}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1275,7 +1273,7 @@ Transform:
   m_GameObject: {fileID: 1696237967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20, y: 0, z: -20.6}
+  m_LocalPosition: {x: 28.14, y: 0, z: -23.07}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

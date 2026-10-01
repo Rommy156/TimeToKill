@@ -13,21 +13,31 @@ public class EnemyBehaivour : MonoBehaviour
     public TextMeshProUGUI stateText;
     Timer timer;
     public UnityEvent deathEvent = new UnityEvent();
-    public Transform[] waypoints;
+    public Transform wapointParents;
+    private Transform[] waypoints;
     int currentWaypoint;
-    float moveDistanceThreshold = 1f;
+    float moveDistanceThreshold = 2f;
 
     float idleTimer = 1f;
 
-    NavMeshAgent agent;
+    public NavMeshAgent agent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        deathEvent.AddListener(timer.AddTime);
+        //deathEvent.AddListener(timer.AddTime);
         currentState = State.Idling;
         agent = GetComponent<NavMeshAgent>();
         agent.speed = 3f;
+
+        int waypointIndex = 0;
+        waypoints = new Transform[wapointParents.childCount];
+        foreach (Transform wp in wapointParents)
+        {
+            waypoints[waypointIndex] = wp;
+            waypointIndex++;
+        }
+        
     }
 
     // Update is called once per frame
