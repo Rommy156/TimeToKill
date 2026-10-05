@@ -23,18 +23,26 @@ public class SniperEnemyAI : MonoBehaviour
 
     // Alert
     private Vector3 alertPosition;
+    [SerializeField] [Range(0, 50)] private float alertTimerStart;
+    [ReadOnly] [SerializeField] private float alertTimer;
 
     // Aim
+    [SerializeField][Range(0, 50)] private float aimTimerStart;
     [ReadOnly] [SerializeField] private float aimTimer;
 
     // Shoot
 
-    // Recover
+    // Recovery
+    [SerializeField] [Range(0, 50)] private float recoveryTimerStart;
+    [ReadOnly] [SerializeField] private float recoveryTimer;
 
     // Die
     
-    enum State { Idle, Alert, Aim, Shoot, Recover, Die }
+    enum State { Idle, Alert, Aim, Shoot, Recovery, Die }
     [ReadOnly] [SerializeField] private State state;
+
+    [Header("Links")]
+    [SerializeField] private GameObject player;
 
     void Start()
     {
@@ -73,8 +81,8 @@ public class SniperEnemyAI : MonoBehaviour
                 ShootState();
                 break;
             
-            case State.Recover:
-                RecoverState();
+            case State.Recovery:
+                RecoveryState();
                 break;
             
             case State.Die:
@@ -100,6 +108,7 @@ public class SniperEnemyAI : MonoBehaviour
         // Does not move while idle.
 
         // Enters AlertState when player is seen or heard.
+        if (isPlayerInView()) EnterAlert();
     }
 
     private void EnterAlert() 
@@ -108,19 +117,30 @@ public class SniperEnemyAI : MonoBehaviour
         // Reset field of vision.
         currentFovAngle = defaultFovAngle;
         currentFovRadius = defaultFovRadius;
+
+        // Reset the alert timer
+        alertTimer = alertTimerStart;
     }
 
     private void AlertState()
     {
         // Get player position or get position of sound.
 
-        // Enters AimState when alert timer reaches zero.
+        // Increment or decrement timer based on if player is in view.
+        if (isPlayerInView()) alertTimer += Time.deltaTime;
+        else alertTimer -= Time.deltaTime;
+
+        // Enters Idle when alert timer reaches zero.
+        if (alertTimer <= 0) EnterIdle();
+        // Enters Aim when alert timer reaches ten.
+        else if (alertTimer >= 10) EnterAim();
     }
 
     private void EnterAim()
     {
         state = State.Aim;
         // Reset aim timer
+        aimTimer = aimTimerStart;
 
         // Lower field of vision when aiming.
         currentFovAngle = aimingFovAngle;
@@ -130,8 +150,11 @@ public class SniperEnemyAI : MonoBehaviour
     private void AimState()
     {
         // Point weapon and enemy towards the player.
+        transform.LookAt(player.transform);
 
         // Enters ShootState when the aim timer reaches zero.
+        aimTimer -= Time.deltaTime;
+        if (aimTimer <= 0) EnterShoot();
     }
 
     private void EnterShoot()
@@ -144,19 +167,23 @@ public class SniperEnemyAI : MonoBehaviour
         // Shoot at the saved player location.
 
         // Enters RecoverState after shooting.
+        EnterRecovery();
     }
 
-    private void EnterRecover()
+    private void EnterRecovery()
     {
-        state = State.Recover;
+        state = State.Recovery;
         // Reset recover timer.
+        recoveryTimer = recoveryTimerStart;
     }
 
-    private void RecoverState()
+    private void RecoveryState()
     {
         // Recoil from shooting the weapon and reload/ready next shot.
 
         // Enters AlertState when recover timer reaches zero.
+        recoveryTimer -= Time.deltaTime;
+        if (recoveryTimer <= 0) EnterAim();
     }
 
     private void EnterDie()
@@ -179,7 +206,30 @@ public class SniperEnemyAI : MonoBehaviour
     private bool isPlayerInView()
     {
         // Determine if the player is in the viewcone.
+        // Get the enemy and player positions.
+        Vector3 enemyPosition = transform.position;
+        enemyPosition.y = 0.5f;
+        Vector3 playerPosition = player.transform.position;
+        playerPosition.y = 0.5f;
 
+        // Get distance from enemy to the player.
+        Vector3 enemyToPlayerDistance = playerPosition - enemyPosition;
+        float distance = enemyToPlayerDistance.magnitude;
+
+        // Get angle from enemy to the player.
+        Vector3 directionToPlayer = enemyToPlayerDistance.normalized;
+        float angle = Vector3.Angle(transform.forward, directionToPlayer);
+
+        // Return false when player is not in the view angle of the enemy.
+        if (angle > currentFovAngle * 0.5) return false;
+
+        // Raycast from enemy to the direction of the player with the current view distance.
+        if (Physics.Raycast(enemyPosition, directionToPlayer, out RaycastHit hit, currentFovRadius))
+        {
+            return hit.transform == player.transform;
+        }
+
+        // Player is not in view.
         return false;
     }
     #endregion

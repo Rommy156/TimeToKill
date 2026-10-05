@@ -389,6 +389,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &269599689 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  m_PrefabInstance: {fileID: 318302245}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &318302245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1214,8 +1219,14 @@ MonoBehaviour:
   agent: {fileID: 1010030387}
   currentFovAngle: 0
   currentFovRadius: 0
+  alertTimerStart: 5
+  alertTimer: 0
+  aimTimerStart: 3
   aimTimer: 0
+  recoveryTimerStart: 3
+  recoveryTimer: 0
   state: 0
+  player: {fileID: 269599689}
 --- !u!54 &1010030386
 Rigidbody:
   m_ObjectHideFlags: 0
