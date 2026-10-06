@@ -25,11 +25,31 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("Head Bob - Accessibility")]
     public bool useHeadBob = true;
-    
+
+    [Header("Wall Run")]
+    public float wallCheckDist = 0.5f;
+    public float wallJumpAwayForce = 10f;
+    public float wallJumpForce = 10f;
+    public float wallJumpHeighMultiplier = 1f;
+    [Range(0, 1)] public float wallJumpKeepMomentum = 0.6f;
+    public float wallJumpCooldown = 0.2f;
+    public bool wallSlideEnabled = true;
+    public float wallSlideSpeed = 3f;
+    public float wallSpeed = 3f;
+    public float fallRate = 8f;
+
+    private bool isWallRunning;
+    private Vector3 wallNormal;
+    private Vector3 wallRunDirection;
+    private Vector3 horizontalVelocity;
+
+    private float wallRunTimer;
+    private float wallJumpCooldownTimer;
+
     private float headBobSpeed = 10f;
     private float headBobAmount = 0.05f;
 
-    private float jumpBufferTime = 0.15f;
+    private float jumpBufferTime = 0.12f;
     private float jumpBufferCounter;
 
     private CharacterController controller;
@@ -84,12 +104,17 @@ public class FirstPersonController : MonoBehaviour
     {
         Input();
         Look();
+
+        Jump();
         Move();
+        WallRun();
+
         HeadBob();
-
         ToggleHeadBob();
-    }
 
+
+    }
+    #region --Movememnt--
 
     private void Input()
     {
@@ -112,12 +137,23 @@ public class FirstPersonController : MonoBehaviour
         // Look up/down
         cameraPitch -= mouseY;
 
-        cameraPitch = Mathf.Clamp( cameraPitch, -lookLimit,lookLimit);
+        cameraPitch = Mathf.Clamp(cameraPitch, -lookLimit, lookLimit);
 
         playerCamera.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
+    private void Jump()
+    {
+        // jump
 
+        if (controller.isGrounded && jumpAction.action.WasPressedThisFrame())
+        {
+            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+
+        }
+
+        
+    }
 
 
     private void Move()
@@ -129,52 +165,32 @@ public class FirstPersonController : MonoBehaviour
             speed = sprintSpeed;
         }
 
-        Vector3 movement =
-            transform.right * moveInput.x +
-            transform.forward * moveInput.y;
+        Vector3 movement = transform.right * moveInput.x + transform.forward * moveInput.y;
 
-        controller.Move(
-            movement * speed * Time.deltaTime
-        );
-
-
-        // Store jump input for a short time
-        if (jumpAction.action.WasPressedThisFrame())
+        //
+        Vector3 normalMovement = movement * speed;
+        if (horizontalVelocity.magnitude > 0.1f)
         {
-            jumpBufferCounter = jumpBufferTime;
-        }
-        else
-        {
-            jumpBufferCounter -= Time.deltaTime;
+            normalMovement += horizontalVelocity;
         }
 
+        controller.Move( movement * speed * Time.deltaTime );
 
-        // Keep player grounded
-        if (controller.isGrounded && verticalVelocity < 0)
-        {
-            verticalVelocity = -2f;
-        }
-
-
-        // Jump as soon as we are grounded
-        if (controller.isGrounded &&
-            jumpBufferCounter > 0f)
-        {
-            verticalVelocity =
-                Mathf.Sqrt(jumpHeight * -2f * gravity);
-
-            jumpBufferCounter = 0f;
-        }
-
+        //reduce wall jump direction
+        horizontalVelocity = Vector3.Lerp (horizontalVelocity, Vector3.zero, 5f * Time.deltaTime);
 
         // Gravity
-        verticalVelocity += gravity * Time.deltaTime;
+        if (!controller.isGrounded && !isWallRunning)
+        {
+            verticalVelocity += gravity * Time.deltaTime;
 
-        controller.Move(
-            Vector3.up * verticalVelocity * Time.deltaTime
-        );
+        }
+        if (controller.isGrounded && verticalVelocity < 0f)
+        { verticalVelocity = -2f; }
+
+        controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+
     }
-
     private void ToggleHeadBob()
     {
         if (toggleHeadBobAction.action.WasPressedThisFrame())
@@ -199,20 +215,15 @@ public class FirstPersonController : MonoBehaviour
         }
 
         // Only bob while walking/running on the ground
-        if (controller.isGrounded &&
-            moveInput.magnitude > 0.1f)
+        if (controller.isGrounded && moveInput.magnitude > 0.1f)
         {
             headBobTimer += Time.deltaTime * headBobSpeed;
 
-            float bobX =
-                Mathf.Sin(headBobTimer) * headBobAmount;
+            float bobX = Mathf.Sin(headBobTimer) * headBobAmount;
 
-            float bobY =
-                Mathf.Cos(headBobTimer * 2f) * headBobAmount;
+            float bobY = Mathf.Cos(headBobTimer * 2f) * headBobAmount;
 
-            playerCamera.transform.localPosition =
-                cameraStartPosition +
-                new Vector3(bobX, bobY, 0f);
+            playerCamera.transform.localPosition = cameraStartPosition + new Vector3(bobX, bobY, 0f);
         }
         else
         {
@@ -224,7 +235,97 @@ public class FirstPersonController : MonoBehaviour
     private void ResetCameraPosition()
     {
         playerCamera.transform.localPosition =
-            Vector3.Lerp( playerCamera.transform.localPosition,cameraStartPosition,
-                 Time.deltaTime * 10f );
+            Vector3.Lerp(playerCamera.transform.localPosition, cameraStartPosition,
+                 Time.deltaTime * 10f);
     }
+
+    #endregion
+
+    #region --WallRun--
+    private bool Checkwall(out RaycastHit wallHit)
+    {
+        // get directions  
+
+        Vector3[] directions =
+        {
+                transform.forward, transform.right, -transform.right
+        };
+
+        // if raycast hits a awall with WallRun tag then return true
+        foreach (Vector3 direction in directions)
+        {
+            if (Physics.Raycast(transform.position, direction, out wallHit, wallCheckDist))
+            {
+                Debug.DrawRay(transform.position, direction * wallCheckDist, Color.red);
+                if (wallHit.collider.CompareTag("WallRun"))
+                {
+                    return true;
+                }
+            }
+
+        }
+        wallHit = default;
+        return false;
+    }
+    private void WallRun()
+    {
+        if (wallJumpCooldownTimer >  0) {wallJumpCooldownTimer -= Time.deltaTime;}
+        RaycastHit wallHit;
+        bool isTouchingWall = Checkwall(out wallHit);
+
+        // player cant wall run if there is no wall, grounded or cooling down
+        if (!isTouchingWall || controller.isGrounded || wallJumpCooldownTimer > 0f)
+        {
+            isWallRunning = false;
+            wallRunTimer = 0f;
+            return;
+        }
+        
+        if (verticalVelocity > 0f)
+        {
+            isWallRunning = false;
+            return;
+        }
+
+        isWallRunning = true;
+
+        wallNormal = wallHit.normal;
+
+        // Jump off wall
+        if (jumpAction.action.WasPressedThisFrame())
+        {
+            WallJump();
+        }
+        // Direction along wall
+        wallRunDirection = Vector3.Cross(wallNormal, Vector3.up);
+
+        // Follow player's forward direction
+        if (Vector3.Dot(wallRunDirection, transform.forward) < 0f)
+        {
+            wallRunDirection = -wallRunDirection;
+        }
+
+        // Move along wall
+        controller.Move(wallRunDirection * wallSpeed * Time.deltaTime);
+
+        // Slow falling
+        if (verticalVelocity < 0f)
+        {
+            verticalVelocity = Mathf.Lerp(verticalVelocity, -wallSlideSpeed, Time.deltaTime * fallRate);
+        }
+
+    }
+    void WallJump()
+    {
+        horizontalVelocity = wallNormal * wallJumpAwayForce;
+
+        // push player away
+        verticalVelocity = wallJumpForce * wallJumpHeighMultiplier;
+        isWallRunning = false;
+        wallRunTimer = 0f;
+        wallJumpCooldownTimer = wallJumpCooldown;
+    }
+    #endregion
 }
+
+
