@@ -43,7 +43,7 @@ public class MovingPlatform : MonoBehaviour
         StartCoroutine(MovePlatform());
     }
 
-    IEnumerator MovePlatform()
+    private IEnumerator MovePlatform()
     {
         // Keeps it looping forever (Can be changed later if ever needed)
         while (true)
