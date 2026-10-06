@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class SniperEnemyAI : MonoBehaviour
+public class SniperEnemyAI : EnemyBehaviour
 {
     [Header("Enemy Stats")]
     [SerializeField] private int health;
