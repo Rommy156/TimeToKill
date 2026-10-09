@@ -17,7 +17,7 @@ public class FirstPersonController : MonoBehaviour
     public float walkSpeed = 5f;
     public float sprintSpeed = 8f;
     public float jumpHeight = 1.5f;
-    public float gravity = -20f;
+    public float gravity = -9.8f;
 
     [Header("Mouse Look")]
     public float mouseSensitivity = 0.15f;
@@ -64,6 +64,9 @@ public class FirstPersonController : MonoBehaviour
     private float headBobTimer;
 
     private bool headBobEnabled;
+
+    private Transform currentPlatform;
+    private Vector3 platformLastPosition;
 
 
     private void Start()
@@ -112,7 +115,11 @@ public class FirstPersonController : MonoBehaviour
         HeadBob();
         ToggleHeadBob();
 
+    }
 
+    private void LateUpdate()
+    {
+        MoveWithPlatform();
     }
     #region --Movememnt--
 
@@ -145,13 +152,15 @@ public class FirstPersonController : MonoBehaviour
     private void Jump()
     {
         // jump
+        if (!jumpAction.action.WasPressedThisFrame()) return;
 
-        if (controller.isGrounded && jumpAction.action.WasPressedThisFrame())
+        if (!controller.isGrounded )
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
+            currentPlatform = null;
+            Debug.Log("NORMAL JUMP FIRED");
         }
-
         
     }
 
@@ -326,6 +335,40 @@ public class FirstPersonController : MonoBehaviour
         wallJumpCooldownTimer = wallJumpCooldown;
     }
     #endregion
+
+    #region --MovingPlatform--
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.collider.CompareTag("MovingPlatform"))
+        {
+            if (hit.normal.y > 0.5f)
+            {
+                if (currentPlatform != hit.collider.transform)
+                {
+                    currentPlatform = hit.collider.transform;
+                    platformLastPosition = currentPlatform.position;
+                }
+            }
+        }
+    }
+
+    private void MoveWithPlatform()
+    {
+        if (currentPlatform == null) return;
+
+        // only carry when player is on platform
+        if (!controller.isGrounded) return;
+
+        Vector3 platformMovement = currentPlatform.position - platformLastPosition;
+
+        controller.Move(platformMovement);
+
+        platformLastPosition = currentPlatform.position;
+
+    }
+    #endregion
+
 }
 
 
