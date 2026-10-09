@@ -154,7 +154,7 @@ public class FirstPersonController : MonoBehaviour
         // jump
         if (!jumpAction.action.WasPressedThisFrame()) return;
 
-        if (!controller.isGrounded )
+        if (controller.isGrounded )
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
