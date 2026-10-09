@@ -7,14 +7,18 @@
 
 using UnityEngine;
 
-public class DamageTrigger : MonoBehaviour
+public class SawDamageTrigger : MonoBehaviour
 {
+    ////////////////////////////
+    [SerializeField] private TemporaryRespawn respawnPoint;
+    ////////////////////////////
+    
     private void OnTriggerEnter(Collider other)
     {
         // Checks if the object touching the saw has a CharacterController (Aka the player)
         CharacterController player = other.GetComponentInParent<CharacterController>();
 
-        // If yes then simple debug message
-        Debug.Log("Hit the player do blah blah blah");
+        // If yes then simple teleport
+        respawnPoint.RespawnPlayer();
     }
 }
