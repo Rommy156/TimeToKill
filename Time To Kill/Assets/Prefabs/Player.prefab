@@ -380,3 +380,13 @@ MonoBehaviour:
   mouseSensitivity: 0.15
   lookLimit: 85
   useHeadBob: 1
+  wallCheckDist: 5
+  wallJumpAwayForce: 10
+  wallJumpForce: 10
+  wallJumpHeighMultiplier: 1.5
+  wallJumpKeepMomentum: 0.6
+  wallJumpCooldown: 1.4
+  wallSlideEnabled: 1
+  wallSlideSpeed: 3
+  wallSpeed: 3
+  fallRate: 0.5
