@@ -1,6 +1,5 @@
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.AI;
 
 public class SniperEnemyAI : EnemyBehaviour
 {
@@ -17,6 +16,7 @@ public class SniperEnemyAI : EnemyBehaviour
     // Aim
     [SerializeField][Range(0, 50)] private float aimTimerStart;
     [ReadOnly][SerializeField] private float aimTimer;
+    [SerializeField] private GameObject weapon;
 
     // Shoot
 
@@ -209,16 +209,6 @@ public class SniperEnemyAI : EnemyBehaviour
     private void EnterDie()
     {
         state = State.Die;
-    }
-
-    private void DieState()
-    {
-        // Play death animation.
-
-        // Send an event that this enemy has died.
-
-        // Delete the game object.
-        Destroy(gameObject);
     }
     #endregion
 

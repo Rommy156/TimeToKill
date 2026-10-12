@@ -24,7 +24,18 @@ public class EnemyBehaviour : MonoBehaviour
 
     [Header("Links")]
     public GameObject player;
-    public GameObject weapon;
+
+    #region States
+    public void DieState()
+    {
+        // Play death animation.
+
+        // Send an event that this enemy has died.
+
+        // Delete the game object.
+        Destroy(gameObject);
+    }
+    #endregion
 
     #region Support
     public void SetUpEnemy()
