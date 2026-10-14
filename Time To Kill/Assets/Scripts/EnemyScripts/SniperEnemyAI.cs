@@ -28,6 +28,7 @@ public class SniperEnemyAI : EnemyBehaviour
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
+    [SerializeField] private GameObject shotMarker;
     [SerializeField] private DrawDebug showViewCone;
     enum DrawDebug { Both, Default, Aim, None }
 
@@ -172,7 +173,7 @@ public class SniperEnemyAI : EnemyBehaviour
         // Shoot at the saved player location.
         if (Physics.Raycast(transform.position, alertPosition - transform.position, out RaycastHit hit))
         {
-            Debug.Log(hit.collider.gameObject.name);
+            Instantiate(shotMarker, hit.point, Quaternion.identity);
 
             if (hit.collider.gameObject.name == "Player")
             {
