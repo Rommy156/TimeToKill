@@ -11,10 +11,16 @@ public class RifleEnemyAI : EnemyBehaviour
     // Patrol
     [SerializeField] private Transform[] patrolWaypoints;
 
+    // Shoot
+    [SerializeField][Range(0, 5)] private float maxInaccuracy;
+    [SerializeField][Range(0, 10)] private float timeBetweenShots;
+    private float shotTimer;
+
     enum State { Idle, Patrol, Alert, Shoot, Die}
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
+    [SerializeField] private GameObject shotMarker;
     [SerializeField] private DrawDebug showViewCone;
     enum DrawDebug { Default, None }
 
@@ -42,11 +48,11 @@ public class RifleEnemyAI : EnemyBehaviour
                 break;
 
             case State.Patrol:
-                AlertState();
+                PatrolState();
                 break;
 
             case State.Alert:
-                PatrolState();
+                AlertState();
                 break;
 
             case State.Shoot:
@@ -128,7 +134,35 @@ public class RifleEnemyAI : EnemyBehaviour
 
     private void ShootState()
     {
-        EnterAlert();
+        // Shoot at the player while they are in view.
+        // Accuracy is based on a given variable.
+        if (isPlayerInView())
+        {
+            // Shoot based on a timer
+            if (shotTimer > 0)
+            {
+                shotTimer -= Time.deltaTime;
+                return;
+            }
+            shotTimer = timeBetweenShots;
+
+            // Create an inaccurate shot
+            float randomX = Random.Range(-maxInaccuracy, maxInaccuracy);
+            float randomY = Random.Range(-maxInaccuracy, maxInaccuracy);
+            Vector3 shotInnaccuracy = new Vector3(randomX, randomY, 0);
+
+            if (Physics.Raycast(transform.position, player.transform.position - transform.position + shotInnaccuracy, out RaycastHit hit))
+            {
+                Instantiate(shotMarker, hit.point, Quaternion.identity);
+
+                if (hit.collider.gameObject.name == "Player")
+                {
+                    // If yes then simple teleport
+                    //respawnPoint.RespawnPlayer();
+                }
+            }
+        }
+        else EnterAlert();
     }
 
     private void EnterDie()
