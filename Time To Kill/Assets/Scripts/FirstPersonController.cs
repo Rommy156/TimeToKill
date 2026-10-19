@@ -12,6 +12,7 @@ public class FirstPersonController : MonoBehaviour
     public InputActionReference jumpAction;
     public InputActionReference sprintAction;
     public InputActionReference toggleHeadBobAction;
+    public InputActionReference slideAction;
 
     [Header("Movement")]
     public float walkSpeed = 5f;
@@ -19,12 +20,26 @@ public class FirstPersonController : MonoBehaviour
     public float jumpHeight = 1.5f;
     public float gravity = -9.8f;
 
+    [Header("Momentum")]
+    [Range(0, 1)] public float groundMomentumKept = 0.5f; 
+    [Range(0, 1)] public float airMomentumKept = 0.7f; 
+    public float groundStopRate = 20f; 
+    public float airControl = 30f; 
+
     [Header("Mouse Look")]
     public float mouseSensitivity = 0.15f;
     public float lookLimit = 85f;
 
     [Header("Head Bob - Accessibility")]
     public bool useHeadBob = true;
+
+    [Header("Slide")]
+    public float slideSpeedThreshold = 6f; 
+    public float addedSlideSpeed = 3f;
+    [Range(0, 1)] public float slideSpeedKept = 0.6f; 
+    public float keepSlidingSpeedThreshold = 3f; 
+    public float slideSteeringPower = 0.5f; 
+    public float slideCameraDrop = 0.4f; 
 
     [Header("Wall Run")]
     public float wallCheckDist = 0.5f;
@@ -35,8 +50,11 @@ public class FirstPersonController : MonoBehaviour
     public float wallJumpCooldown = 0.2f;
     public bool wallSlideEnabled = true;
     public float wallSlideSpeed = 3f;
-    public float wallSpeed = 3f;
+    public float wallSpeed = 3f; 
     public float fallRate = 8f;
+    public float wallStickForce = 2f;
+    public float wallRunCameraTilt = 15f;
+    public float cameraTiltSpeed = 10f;
 
     private bool isWallRunning;
     private Vector3 wallNormal;
@@ -45,6 +63,12 @@ public class FirstPersonController : MonoBehaviour
 
     private float wallRunTimer;
     private float wallJumpCooldownTimer;
+    private float wallRunSpeed;
+    private float cameraTilt;
+
+    private bool isSliding;
+    private bool slideQueued;
+    private float cameraSlideOffset;
 
     private float headBobSpeed = 10f;
     private float headBobAmount = 0.05f;
@@ -65,6 +89,11 @@ public class FirstPersonController : MonoBehaviour
 
     private bool headBobEnabled;
 
+    [Header("Sprint FOV")]
+    [SerializeField] private float normalFOV;
+    [SerializeField] private float sprintFOV;
+    [SerializeField] private float fovChangeSpeed;
+
     // The moving platform the player is currently standing on
     private Transform currentPlatform;
 
@@ -77,11 +106,6 @@ public class FirstPersonController : MonoBehaviour
     // How long we still consider the player to be on the platform after the last contact with it
     [SerializeField] private float platformContactGraceTime = 0.15f;
 
-    [Header("Sprint FOV")]
-    [SerializeField] private float normalFOV;
-    [SerializeField] private float sprintFOV;
-    [SerializeField] private float fovChangeSpeed;
- 
 
     private void Start()
     {
@@ -104,6 +128,11 @@ public class FirstPersonController : MonoBehaviour
         jumpAction.action.Enable();
         sprintAction.action.Enable();
         toggleHeadBobAction.action.Enable();
+
+        if (slideAction != null)
+        {
+            slideAction.action.Enable();
+        }
     }
 
 
@@ -114,6 +143,11 @@ public class FirstPersonController : MonoBehaviour
         jumpAction.action.Disable();
         sprintAction.action.Disable();
         toggleHeadBobAction.action.Disable();
+
+        if (slideAction != null)
+        {
+            slideAction.action.Disable();
+        }
     }
 
 
@@ -135,8 +169,9 @@ public class FirstPersonController : MonoBehaviour
         Look();
 
         Jump();
-        Move();
+        Slide();
         WallRun();
+        Move();
 
         HeadBob();
         ToggleHeadBob();
@@ -157,6 +192,16 @@ public class FirstPersonController : MonoBehaviour
         // Read movement input from the Input System
         moveInput = moveAction.action.ReadValue<Vector2>();
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+
+        // Remember jump presses for a short time so pressing just before landing still jumps
+        if (jumpAction.action.WasPressedThisFrame())
+        {
+            jumpBufferCounter = jumpBufferTime;
+        }
+        else if (jumpBufferCounter > 0f)
+        {
+            jumpBufferCounter -= Time.deltaTime;
+        }
     }
 
 
@@ -170,33 +215,55 @@ public class FirstPersonController : MonoBehaviour
         // Turn the player left/right
         transform.Rotate(Vector3.up * mouseX);
 
+        // Steer the slide a little with the mouse
+        if (isSliding)
+        {
+            horizontalVelocity = Quaternion.Euler(0f, mouseX * slideSteeringPower, 0f) * horizontalVelocity;
+        }
+
         // Look up/down
         cameraPitch -= mouseY;
 
         cameraPitch = Mathf.Clamp(cameraPitch, -lookLimit, lookLimit);
 
-        playerCamera.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+        // Tilt the camera away from the wall while wall running
+        float targetTilt = 0f;
+
+        if (isWallRunning)
+        {
+            targetTilt = -Vector3.Dot(wallNormal, transform.right) * wallRunCameraTilt;
+        }
+
+        cameraTilt = Mathf.Lerp(cameraTilt, targetTilt, cameraTiltSpeed * Time.deltaTime);
+
+        playerCamera.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, cameraTilt);
     }
 
     private void Jump()
     {
-        // Only continue if the jump button was pressed
-        if (!jumpAction.action.WasPressedThisFrame())
+        // Only continue if the jump button was pressed recently
+        if (jumpBufferCounter <= 0f)
         {
             return;
         }
 
-        // Count as being on a moving platform if we touched one recently
-        bool standingOnMovingPlatform = currentPlatform != null && platformContactTimer > 0f;
-
         // Player can jump if they are on normal ground or standing on a moving platform
-        if (controller.isGrounded || standingOnMovingPlatform)
+        if (IsGrounded())
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+
+            // Use up the buffered jump
+            jumpBufferCounter = 0f;
 
             // Have left the moving platform
             currentPlatform = null;
             platformContactTimer = 0f;
+
+            // Jumping ends the slide but keeps its speed
+            if (isSliding)
+            {
+                StopSliding();
+            }
 
             Debug.Log("NORMAL JUMP FIRED");
         }
@@ -215,34 +282,114 @@ public class FirstPersonController : MonoBehaviour
 
         Vector3 movement = transform.right * moveInput.x + transform.forward * moveInput.y;
 
-        //
-        Vector3 normalMovement = movement * speed;
-
-        if (horizontalVelocity.magnitude > 0.1f)
+        // Wall running and sliding control the horizontal speed themselves
+        if (!isWallRunning && !isSliding)
         {
-            normalMovement += horizontalVelocity;
+            if (IsGrounded())
+            {
+                GroundMovement(movement, speed);
+            }
+            else
+            {
+                AirMovement(movement, speed);
+            }
         }
 
-        // This is the movement we actually want to use
-        controller.Move(normalMovement * Time.deltaTime);
-
-        //reduce wall jump direction
-        horizontalVelocity = Vector3.Lerp(horizontalVelocity, Vector3.zero, 5f * Time.deltaTime);
-
         // Gravity
-        if (!controller.isGrounded && !isWallRunning)
+        if (!IsGrounded() && !isWallRunning)
         {
             verticalVelocity += gravity * Time.deltaTime;
 
         }
 
-        if (controller.isGrounded && verticalVelocity < 0f)
+        if (IsGrounded() && verticalVelocity < 0f)
         {
             verticalVelocity = -2f;
         }
 
-        controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+        // Push slightly into the wall so we stay attached while wall running
+        Vector3 wallStick = Vector3.zero;
 
+        if (isWallRunning)
+        {
+            wallStick = -wallNormal * wallStickForce;
+        }
+
+        // This is the movement we actually want to use
+        Vector3 finalMovement = horizontalVelocity + wallStick + Vector3.up * verticalVelocity;
+
+        controller.Move(finalMovement * Time.deltaTime);
+
+        // If we ran into something lose the speed we couldn't use (so momentum resets on walls)
+        Vector3 actualHorizontal = controller.velocity;
+        actualHorizontal.y = 0f;
+
+        if (actualHorizontal.magnitude < horizontalVelocity.magnitude - 0.05f)
+        {
+            horizontalVelocity = actualHorizontal;
+        }
+
+    }
+
+
+    private bool IsGrounded()
+    {
+        // Unity often says we aren't grounded on a moving platform, so count a recent platform touch as ground too
+        bool standingOnMovingPlatform = currentPlatform != null && platformContactTimer > 0f;
+
+        return controller.isGrounded || standingOnMovingPlatform;
+    }
+
+
+    private void GroundMovement(Vector3 movement, float speed)
+    {
+        // No input, stop quickly
+        if (movement.sqrMagnitude < 0.01f)
+        {
+            horizontalVelocity = Vector3.Lerp(horizontalVelocity, Vector3.zero, groundStopRate * Time.deltaTime);
+            return;
+        }
+
+        // Keep any extra speed but slowly lose it back down to walk/sprint speed
+        float speedToApply = MomentumSpeed(horizontalVelocity.magnitude, speed * movement.magnitude, groundMomentumKept);
+
+        horizontalVelocity = movement.normalized * speedToApply;
+    }
+
+
+    private void AirMovement(Vector3 movement, float speed)
+    {
+        float currentSpeed = horizontalVelocity.magnitude;
+
+        // Slowly lose any extra speed while in the air
+        if (currentSpeed > speed)
+        {
+            horizontalVelocity = horizontalVelocity.normalized * MomentumSpeed(currentSpeed, speed, airMomentumKept);
+        }
+
+        // No input, keep flying the way we were going
+        if (movement.sqrMagnitude < 0.01f)
+        {
+            return;
+        }
+
+        // Steer towards the input direction without gaining extra speed
+        float airSpeed = Mathf.Max(horizontalVelocity.magnitude, speed * movement.magnitude);
+
+        horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, movement.normalized * airSpeed, airControl * Time.deltaTime);
+    }
+
+
+    private float MomentumSpeed(float currentSpeed, float normalSpeed, float keptPerSecond)
+    {
+        // Going normal speed or slower, just use normal speed
+        if (currentSpeed <= normalSpeed)
+        {
+            return normalSpeed;
+        }
+
+        // Going faster than normal, slowly bleed the extra speed off
+        return Mathf.Max(normalSpeed, currentSpeed * Mathf.Pow(keptPerSecond, Time.deltaTime));
     }
 
     private void ToggleHeadBob()
@@ -261,6 +408,11 @@ public class FirstPersonController : MonoBehaviour
 
     private void HeadBob()
     {
+        // Smoothly lower the camera while sliding
+        float targetSlideOffset = isSliding ? slideCameraDrop : 0f;
+
+        cameraSlideOffset = Mathf.Lerp(cameraSlideOffset, targetSlideOffset, Time.deltaTime * 10f);
+
         // Accessibility option
         if (!headBobEnabled)
         {
@@ -269,7 +421,7 @@ public class FirstPersonController : MonoBehaviour
         }
 
         // Only bob while walking/running on the ground
-        if (controller.isGrounded && moveInput.magnitude > 0.1f)
+        if (IsGrounded() && !isSliding && moveInput.magnitude > 0.1f)
         {
             headBobTimer += Time.deltaTime * headBobSpeed;
 
@@ -277,7 +429,7 @@ public class FirstPersonController : MonoBehaviour
 
             float bobY = Mathf.Cos(headBobTimer * 2f) * headBobAmount;
 
-            playerCamera.transform.localPosition = cameraStartPosition + new Vector3(bobX, bobY, 0f);
+            playerCamera.transform.localPosition = CameraBasePosition() + new Vector3(bobX, bobY, 0f);
         }
         else
         {
@@ -289,8 +441,101 @@ public class FirstPersonController : MonoBehaviour
     private void ResetCameraPosition()
     {
         playerCamera.transform.localPosition =
-            Vector3.Lerp(playerCamera.transform.localPosition, cameraStartPosition,
+            Vector3.Lerp(playerCamera.transform.localPosition, CameraBasePosition(),
                  Time.deltaTime * 10f);
+    }
+
+
+    private Vector3 CameraBasePosition()
+    {
+        // Where the camera sits before head bob (lower while sliding)
+        return cameraStartPosition + Vector3.down * cameraSlideOffset;
+    }
+
+    private void SprintFOV()
+    {
+        // Decide which FOV they should be using
+        float targetFOV = normalFOV;
+
+        // If the player is sprinting and actually moving (or sliding) use the sprint FOV
+        if ((sprintAction.action.IsPressed() && moveInput.magnitude > 0.1f) || isSliding)
+        {
+            targetFOV = sprintFOV;
+        }
+
+        // Smoothly move the camera FOV towards the target FOV
+        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFOV, fovChangeSpeed * Time.deltaTime);
+    }
+
+    #endregion
+
+    #region --Slide--
+
+    private void Slide()
+    {
+        if (slideAction != null)
+        {
+            // Pressing slide in the air will slide as soon as you land
+            if (slideAction.action.WasPressedThisFrame())
+            {
+                slideQueued = true;
+            }
+
+            if (slideAction.action.WasReleasedThisFrame())
+            {
+                slideQueued = false;
+            }
+        }
+
+        // Start sliding if grounded and going fast enough
+        if (slideQueued && !isSliding && IsGrounded())
+        {
+            slideQueued = false;
+
+            if (horizontalVelocity.magnitude >= slideSpeedThreshold)
+            {
+                StartSliding();
+            }
+        }
+
+        if (!isSliding)
+        {
+            return;
+        }
+
+        // Leaving the ground ends the slide
+        if (!IsGrounded())
+        {
+            StopSliding();
+            return;
+        }
+
+        // Slowly lose speed while sliding
+        horizontalVelocity *= Mathf.Pow(slideSpeedKept, Time.deltaTime);
+
+        // Too slow to keep sliding
+        if (horizontalVelocity.magnitude < keepSlidingSpeedThreshold)
+        {
+            StopSliding();
+        }
+    }
+
+    private void StartSliding()
+    {
+        isSliding = true;
+
+        float currentSpeed = horizontalVelocity.magnitude;
+
+        // Bonus speed: a flat boost plus more the faster we are already going (maxes out at 40 speed)
+        float speedModifier = Mathf.Clamp01(currentSpeed / 40f);
+        float boost = addedSlideSpeed + Mathf.Lerp(0f, addedSlideSpeed * 2f, speedModifier);
+
+        horizontalVelocity = horizontalVelocity.normalized * (currentSpeed + boost);
+    }
+
+    private void StopSliding()
+    {
+        isSliding = false;
     }
 
     #endregion
@@ -299,7 +544,7 @@ public class FirstPersonController : MonoBehaviour
 
     private bool Checkwall(out RaycastHit wallHit)
     {
-        // get directions  
+        // get directions
 
         Vector3[] directions =
         {
@@ -334,7 +579,7 @@ public class FirstPersonController : MonoBehaviour
         bool isTouchingWall = Checkwall(out wallHit);
 
         // player cant wall run if there is no wall, grounded or cooling down
-        if (!isTouchingWall || controller.isGrounded || wallJumpCooldownTimer > 0f)
+        if (!isTouchingWall || IsGrounded() || wallJumpCooldownTimer > 0f)
         {
             isWallRunning = false;
             wallRunTimer = 0f;
@@ -347,15 +592,15 @@ public class FirstPersonController : MonoBehaviour
             return;
         }
 
+        // Just started wall running, keep the speed we hit the wall with
+        if (!isWallRunning)
+        {
+            wallRunSpeed = Mathf.Max(horizontalVelocity.magnitude, wallSpeed);
+        }
+
         isWallRunning = true;
 
         wallNormal = wallHit.normal;
-
-        // Jump off wall
-        if (jumpAction.action.WasPressedThisFrame())
-        {
-            WallJump();
-        }
 
         // Direction along wall
         wallRunDirection = Vector3.Cross(wallNormal, Vector3.up);
@@ -366,23 +611,41 @@ public class FirstPersonController : MonoBehaviour
             wallRunDirection = -wallRunDirection;
         }
 
-        // Move along wall
-        controller.Move(wallRunDirection * wallSpeed * Time.deltaTime);
-
-        // Slow falling
-        if (verticalVelocity < 0f)
+        // Jump off wall
+        if (jumpBufferCounter > 0f)
         {
-            verticalVelocity = Mathf.Lerp(verticalVelocity, -wallSlideSpeed, Time.deltaTime * fallRate);
+            WallJump();
+            return;
+        }
+
+        // Move along wall at the speed we started with
+        horizontalVelocity = wallRunDirection * wallRunSpeed;
+
+        // Slow falling, or stick to the wall if wall slide is turned off
+        if (wallSlideEnabled)
+        {
+            if (verticalVelocity < 0f)
+            {
+                verticalVelocity = Mathf.Lerp(verticalVelocity, -wallSlideSpeed, Time.deltaTime * fallRate);
+            }
+        }
+        else
+        {
+            verticalVelocity = 0f;
         }
 
     }
 
     void WallJump()
     {
-        horizontalVelocity = wallNormal * wallJumpAwayForce;
+        // Keep some of the wall run speed and push player away from the wall
+        horizontalVelocity = wallRunDirection * wallRunSpeed * wallJumpKeepMomentum + wallNormal * wallJumpAwayForce;
 
-        // push player away
+        // Jump upward
         verticalVelocity = wallJumpForce * wallJumpHeighMultiplier;
+
+        // Use up the buffered jump
+        jumpBufferCounter = 0f;
 
         isWallRunning = false;
         wallRunTimer = 0f;
@@ -431,18 +694,5 @@ public class FirstPersonController : MonoBehaviour
 
     #endregion
 
-    private void SprintFOV()
-    {
-        // Decide which FOV they should be using
-        float targetFOV = normalFOV;
-
-        // If the player is sprinting and actually moving use the sprint FOV
-        if (sprintAction.action.IsPressed() && moveInput.magnitude > 0.1f)
-        {
-            targetFOV = sprintFOV;
-        }
-
-        // Smoothly move the camera FOV towards the target FOV
-        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFOV, fovChangeSpeed * Time.deltaTime);
-    }
+   
 }
