@@ -297,27 +297,25 @@ MonoBehaviour:
   defaultFovHorizontalAngle: 105
   defaultFovVerticalAngle: 75
   defaultFovRadius: 20
+  aimingFovHorizontalAngle: 15
+  aimingFovVerticalAngle: 10
+  aimingFovRadius: 50
   agent: {fileID: 5221542051703375751}
+  currentFovHorizontalAngle: 0
+  currentFovVerticalAngle: 0
+  currentFovRadius: 0
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   alertPosition: {x: 0, y: 0, z: 0}
   alertTimerStart: 8
   alertTimer: 0
-  player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
-  aimingFovHorizontalAngle: 15
-  aimingFovVerticalAngle: 10
-  aimingFovRadius: 50
-  currentFovHorizontalAngle: 0
-  currentFovVerticalAngle: 0
-  currentFovRadius: 0
   aimTimerStart: 3
   aimTimer: 0
-  weapon: {fileID: 7976208941423749151}
   recoveryTimerStart: 3
   recoveryTimer: 0
   state: 0
-  shotMarker: {fileID: 4871042106234292448, guid: ae154f47a12f89a48ac2243d8f3d1445, type: 3}
+  player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  weapon: {fileID: 7976208941423749151}
   showViewCone: 3
-  respawnPoint: {fileID: 0}
 --- !u!1 &7976208941423749151
 GameObject:
   m_ObjectHideFlags: 0

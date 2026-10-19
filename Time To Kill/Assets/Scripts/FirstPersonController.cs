@@ -17,7 +17,7 @@ public class FirstPersonController : MonoBehaviour
     public float walkSpeed = 5f;
     public float sprintSpeed = 8f;
     public float jumpHeight = 1.5f;
-    public float gravity = -9.8f;
+    public float gravity = -20f;
 
     [Header("Mouse Look")]
     public float mouseSensitivity = 0.15f;
@@ -25,31 +25,11 @@ public class FirstPersonController : MonoBehaviour
 
     [Header("Head Bob - Accessibility")]
     public bool useHeadBob = true;
-
-    [Header("Wall Run")]
-    public float wallCheckDist = 0.5f;
-    public float wallJumpAwayForce = 10f;
-    public float wallJumpForce = 10f;
-    public float wallJumpHeighMultiplier = 1f;
-    [Range(0, 1)] public float wallJumpKeepMomentum = 0.6f;
-    public float wallJumpCooldown = 0.2f;
-    public bool wallSlideEnabled = true;
-    public float wallSlideSpeed = 3f;
-    public float wallSpeed = 3f;
-    public float fallRate = 8f;
-
-    private bool isWallRunning;
-    private Vector3 wallNormal;
-    private Vector3 wallRunDirection;
-    private Vector3 horizontalVelocity;
-
-    private float wallRunTimer;
-    private float wallJumpCooldownTimer;
-
+    
     private float headBobSpeed = 10f;
     private float headBobAmount = 0.05f;
 
-    private float jumpBufferTime = 0.12f;
+    private float jumpBufferTime = 0.15f;
     private float jumpBufferCounter;
 
     private CharacterController controller;
@@ -65,23 +45,6 @@ public class FirstPersonController : MonoBehaviour
 
     private bool headBobEnabled;
 
-    // The moving platform the player is currently standing on
-    private Transform currentPlatform;
-
-    // Where the platform was during the previous frame
-    private Vector3 platformLastPosition;
-
-    // Gives a tiny amount of forgiveness if Unity stops saying we are touching the moving platform
-    private float platformContactTimer;
-
-    // How long we still consider the player to be on the platform after the last contact with it
-    [SerializeField] private float platformContactGraceTime = 0.15f;
-
-    [Header("Sprint FOV")]
-    [SerializeField] private float normalFOV;
-    [SerializeField] private float sprintFOV;
-    [SerializeField] private float fovChangeSpeed;
- 
 
     private void Start()
     {
@@ -119,38 +82,14 @@ public class FirstPersonController : MonoBehaviour
 
     private void Update()
     {
-        // Count down the small moving platform grace timer
-        if (platformContactTimer > 0f)
-        {
-            platformContactTimer -= Time.deltaTime;
-        }
-
-        // If they havent touched the platform for a little while they are no longer standing on it
-        if (platformContactTimer <= 0f && currentPlatform != null)
-        {
-            currentPlatform = null;
-        }
-
         Input();
         Look();
-
-        Jump();
         Move();
-        WallRun();
-
         HeadBob();
+
         ToggleHeadBob();
-
-        SprintFOV();
-
     }
 
-    private void LateUpdate()
-    {
-        MoveWithPlatform();
-    }
-
-    #region --Movememnt--
 
     private void Input()
     {
@@ -173,35 +112,12 @@ public class FirstPersonController : MonoBehaviour
         // Look up/down
         cameraPitch -= mouseY;
 
-        cameraPitch = Mathf.Clamp(cameraPitch, -lookLimit, lookLimit);
+        cameraPitch = Mathf.Clamp( cameraPitch, -lookLimit,lookLimit);
 
         playerCamera.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
-    private void Jump()
-    {
-        // Only continue if the jump button was pressed
-        if (!jumpAction.action.WasPressedThisFrame())
-        {
-            return;
-        }
 
-        // Count as being on a moving platform if we touched one recently
-        bool standingOnMovingPlatform = currentPlatform != null && platformContactTimer > 0f;
-
-        // Player can jump if they are on normal ground or standing on a moving platform
-        if (controller.isGrounded || standingOnMovingPlatform)
-        {
-            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-
-            // Have left the moving platform
-            currentPlatform = null;
-            platformContactTimer = 0f;
-
-            Debug.Log("NORMAL JUMP FIRED");
-        }
-
-    }
 
 
     private void Move()
@@ -213,36 +129,50 @@ public class FirstPersonController : MonoBehaviour
             speed = sprintSpeed;
         }
 
-        Vector3 movement = transform.right * moveInput.x + transform.forward * moveInput.y;
+        Vector3 movement =
+            transform.right * moveInput.x +
+            transform.forward * moveInput.y;
 
-        //
-        Vector3 normalMovement = movement * speed;
+        controller.Move(
+            movement * speed * Time.deltaTime
+        );
 
-        if (horizontalVelocity.magnitude > 0.1f)
+
+        // Store jump input for a short time
+        if (jumpAction.action.WasPressedThisFrame())
         {
-            normalMovement += horizontalVelocity;
+            jumpBufferCounter = jumpBufferTime;
+        }
+        else
+        {
+            jumpBufferCounter -= Time.deltaTime;
         }
 
-        // This is the movement we actually want to use
-        controller.Move(normalMovement * Time.deltaTime);
 
-        //reduce wall jump direction
-        horizontalVelocity = Vector3.Lerp(horizontalVelocity, Vector3.zero, 5f * Time.deltaTime);
-
-        // Gravity
-        if (!controller.isGrounded && !isWallRunning)
-        {
-            verticalVelocity += gravity * Time.deltaTime;
-
-        }
-
-        if (controller.isGrounded && verticalVelocity < 0f)
+        // Keep player grounded
+        if (controller.isGrounded && verticalVelocity < 0)
         {
             verticalVelocity = -2f;
         }
 
-        controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
 
+        // Jump as soon as we are grounded
+        if (controller.isGrounded &&
+            jumpBufferCounter > 0f)
+        {
+            verticalVelocity =
+                Mathf.Sqrt(jumpHeight * -2f * gravity);
+
+            jumpBufferCounter = 0f;
+        }
+
+
+        // Gravity
+        verticalVelocity += gravity * Time.deltaTime;
+
+        controller.Move(
+            Vector3.up * verticalVelocity * Time.deltaTime
+        );
     }
 
     private void ToggleHeadBob()
@@ -269,15 +199,20 @@ public class FirstPersonController : MonoBehaviour
         }
 
         // Only bob while walking/running on the ground
-        if (controller.isGrounded && moveInput.magnitude > 0.1f)
+        if (controller.isGrounded &&
+            moveInput.magnitude > 0.1f)
         {
             headBobTimer += Time.deltaTime * headBobSpeed;
 
-            float bobX = Mathf.Sin(headBobTimer) * headBobAmount;
+            float bobX =
+                Mathf.Sin(headBobTimer) * headBobAmount;
 
-            float bobY = Mathf.Cos(headBobTimer * 2f) * headBobAmount;
+            float bobY =
+                Mathf.Cos(headBobTimer * 2f) * headBobAmount;
 
-            playerCamera.transform.localPosition = cameraStartPosition + new Vector3(bobX, bobY, 0f);
+            playerCamera.transform.localPosition =
+                cameraStartPosition +
+                new Vector3(bobX, bobY, 0f);
         }
         else
         {
@@ -289,160 +224,7 @@ public class FirstPersonController : MonoBehaviour
     private void ResetCameraPosition()
     {
         playerCamera.transform.localPosition =
-            Vector3.Lerp(playerCamera.transform.localPosition, cameraStartPosition,
-                 Time.deltaTime * 10f);
-    }
-
-    #endregion
-
-    #region --WallRun--
-
-    private bool Checkwall(out RaycastHit wallHit)
-    {
-        // get directions  
-
-        Vector3[] directions =
-        {
-                transform.forward, transform.right, -transform.right
-        };
-
-        // if raycast hits a awall with WallRun tag then return true
-        foreach (Vector3 direction in directions)
-        {
-            if (Physics.Raycast(transform.position, direction, out wallHit, wallCheckDist))
-            {
-                Debug.DrawRay(transform.position, direction * wallCheckDist, Color.red);
-
-                if (wallHit.collider.CompareTag("WallRun"))
-                {
-                    return true;
-                }
-            }
-
-        }
-
-        wallHit = default;
-        return false;
-    }
-
-    private void WallRun()
-    {
-        if (wallJumpCooldownTimer > 0) { wallJumpCooldownTimer -= Time.deltaTime; }
-
-        RaycastHit wallHit;
-
-        bool isTouchingWall = Checkwall(out wallHit);
-
-        // player cant wall run if there is no wall, grounded or cooling down
-        if (!isTouchingWall || controller.isGrounded || wallJumpCooldownTimer > 0f)
-        {
-            isWallRunning = false;
-            wallRunTimer = 0f;
-            return;
-        }
-
-        if (verticalVelocity > 0f)
-        {
-            isWallRunning = false;
-            return;
-        }
-
-        isWallRunning = true;
-
-        wallNormal = wallHit.normal;
-
-        // Jump off wall
-        if (jumpAction.action.WasPressedThisFrame())
-        {
-            WallJump();
-        }
-
-        // Direction along wall
-        wallRunDirection = Vector3.Cross(wallNormal, Vector3.up);
-
-        // Follow player's forward direction
-        if (Vector3.Dot(wallRunDirection, transform.forward) < 0f)
-        {
-            wallRunDirection = -wallRunDirection;
-        }
-
-        // Move along wall
-        controller.Move(wallRunDirection * wallSpeed * Time.deltaTime);
-
-        // Slow falling
-        if (verticalVelocity < 0f)
-        {
-            verticalVelocity = Mathf.Lerp(verticalVelocity, -wallSlideSpeed, Time.deltaTime * fallRate);
-        }
-
-    }
-
-    void WallJump()
-    {
-        horizontalVelocity = wallNormal * wallJumpAwayForce;
-
-        // push player away
-        verticalVelocity = wallJumpForce * wallJumpHeighMultiplier;
-
-        isWallRunning = false;
-        wallRunTimer = 0f;
-        wallJumpCooldownTimer = wallJumpCooldown;
-    }
-
-    #endregion
-
-    #region --MovingPlatform--
-
-    private void OnControllerColliderHit(ControllerColliderHit hit)
-    {
-        if (hit.collider.CompareTag("MovingPlatform"))
-        {
-            // Only count it as standing on the platform if we are touching the top and not jumping upward
-            if (hit.normal.y > 0.5f && verticalVelocity <= 0f)
-            {
-                platformContactTimer = platformContactGraceTime;
-
-                if (currentPlatform != hit.collider.transform)
-                {
-                    currentPlatform = hit.collider.transform;
-                    platformLastPosition = currentPlatform.position;
-                }
-            }
-        }
-    }
-
-    private void MoveWithPlatform()
-    {
-        if (currentPlatform == null) return;
-
-        // Find out how far the platform moved since the last frame
-        Vector3 platformMovement = currentPlatform.position - platformLastPosition;
-
-        // Move the player by the exact same amount as the platform
-        if (platformContactTimer > 0f)
-        {
-            controller.Move(platformMovement);
-        }
-
-        // Save where the platform is now for the next frame
-        platformLastPosition = currentPlatform.position;
-
-    }
-
-    #endregion
-
-    private void SprintFOV()
-    {
-        // Decide which FOV they should be using
-        float targetFOV = normalFOV;
-
-        // If the player is sprinting and actually moving use the sprint FOV
-        if (sprintAction.action.IsPressed() && moveInput.magnitude > 0.1f)
-        {
-            targetFOV = sprintFOV;
-        }
-
-        // Smoothly move the camera FOV towards the target FOV
-        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFOV, fovChangeSpeed * Time.deltaTime);
+            Vector3.Lerp( playerCamera.transform.localPosition,cameraStartPosition,
+                 Time.deltaTime * 10f );
     }
 }
