@@ -591,22 +591,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
-      propertyPath: fallRate
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
-      propertyPath: wallCheckDist
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
-      propertyPath: wallJumpCooldown
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
-      propertyPath: wallJumpHeighMultiplier
-      value: 1.5
-      objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.126277
