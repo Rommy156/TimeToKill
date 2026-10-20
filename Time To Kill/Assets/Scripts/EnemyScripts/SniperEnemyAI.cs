@@ -116,7 +116,7 @@ public class SniperEnemyAI : MonoBehaviour
     private void EnterIdle()
     {
         state = State.Idle;
-        transform.rotation = initialRotation;
+        //transform.rotation = initialRotation;
     }
 
     private void IdleState()

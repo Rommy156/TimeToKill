@@ -20486,6 +20486,10 @@ PrefabInstance:
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 151586562}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: showViewCone
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3736501929268105934, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: m_LocalPosition.x
       value: 61.759842
