@@ -47,7 +47,7 @@ public class FirstPersonController : MonoBehaviour
     public float wallJumpForce = 10f;
     public float wallJumpHeighMultiplier = 1f;
     [Range(0, 1)] public float wallJumpKeepMomentum = 0.6f;
-    public float wallJumpCooldown = 0.2f;
+    public float wallJumpCooldown = 0.1f;
     public bool wallSlideEnabled = true;
     public float wallSlideSpeed = 3f;
     public float wallSpeed = 3f; 
