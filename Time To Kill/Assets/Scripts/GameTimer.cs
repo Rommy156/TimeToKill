@@ -22,6 +22,8 @@ public class GameTimer : MonoBehaviour
     [SerializeField] private float criticalTime = 10f;
 
     private float currentTime;
+    [SerializeField] private GameOverManager gameOverManager;
+    private bool gameOverTriggered;
 
     private void Start()
     {
@@ -37,6 +39,18 @@ public class GameTimer : MonoBehaviour
             currentTime = 0f;
             UpdateTimerDisplay();
             UpdateTimerState();
+            if (!gameOverTriggered)
+            {
+                gameOverTriggered = true;
+                if (gameOverManager != null)
+                {
+                    gameOverManager.TriggerGameOver();
+                }
+                else
+                {
+                    Debug.LogError("GameOverManager is not assigned");
+                }
+            }
             return;
         }
 

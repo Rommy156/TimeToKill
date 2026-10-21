@@ -10,6 +10,16 @@ public class TimeFreezer : MonoBehaviour
     private float originalFixedDeltaTime;
     private bool isActive;
     private Coroutine freezerCoroutine;
+    private void Update()
+    {
+        if (UnityEngine.InputSystem.Keyboard.current !=null &&
+            UnityEngine.InputSystem.Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            Debug.Log("T key pressed!");
+            ActiveTimeFreezer();
+            Debug.Log("Time scale: " + Time.timeScale);
+        }
+    }
     public void ActiveTimeFreezer()
     {
         //restart duration if activated is while already active 
