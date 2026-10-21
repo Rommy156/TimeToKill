@@ -53,6 +53,10 @@ public class SniperEnemyAI : MonoBehaviour
     [SerializeField] private DrawDebug showViewCone;
     enum DrawDebug { Both, Default, Aim, None }
 
+    ////////////////////////////
+    [SerializeField] private TemporaryRespawn respawnPoint;
+    ////////////////////////////
+
     void Start()
     {
         // Start in idle state.
@@ -192,6 +196,12 @@ public class SniperEnemyAI : MonoBehaviour
         if (Physics.Raycast(transform.position, alertPosition - transform.position, out RaycastHit hit))
         {
             Debug.Log(hit.collider.gameObject.name);
+
+            if (hit.collider.gameObject.name == "Player")
+            {
+                // If yes then simple teleport
+                respawnPoint.RespawnPlayer();
+            }
         }
 
         // Enters RecoverState after shooting.

@@ -1,18 +1,23 @@
+
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+
 public class GameTimer : MonoBehaviour
 {
-    //this is for game timer
+    // this is for game timer
     [SerializeField] private float startingTime = 60f;
-    //this is for UI
+
+    // this is for UI
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private Image timerImage;
-    //this is for timer sprites
+
+    // this is for timer sprites
     [SerializeField] private Sprite normalSprite;
     [SerializeField] private Sprite warningSprite;
     [SerializeField] private Sprite criticalSprite;
-    //for timer state thresholds
+
+    // for timer state thresholds
     [SerializeField] private float warningTime = 30f;
     [SerializeField] private float criticalTime = 10f;
 
@@ -24,6 +29,7 @@ public class GameTimer : MonoBehaviour
         UpdateTimerDisplay();
         UpdateTimerState();
     }
+
     private void Update()
     {
         if (currentTime <= 0f)
@@ -33,10 +39,12 @@ public class GameTimer : MonoBehaviour
             UpdateTimerState();
             return;
         }
+
         currentTime -= Time.deltaTime;
         UpdateTimerDisplay();
         UpdateTimerState();
     }
+
     private void UpdateTimerDisplay()
     {
         int minutes = Mathf.FloorToInt(currentTime / 60);
@@ -49,8 +57,10 @@ public class GameTimer : MonoBehaviour
             seconds,
             milliseconds
         );
+
         timerText.text = gameTimeString;
     }
+
     private void UpdateTimerState()
     {
         if (currentTime <= criticalTime)
@@ -78,5 +88,4 @@ public class GameTimer : MonoBehaviour
     {
         return currentTime;
     }
-
 }
