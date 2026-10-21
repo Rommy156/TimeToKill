@@ -19,40 +19,41 @@ public class OptionsMenu : MonoBehaviour
 
     private void Start()
     {
+        DisableAllPanels();
         gameplayPanel.gameObject.SetActive(true);
     }
 
     public void OnGameplayClick()
     {
-        disableAllPanels();
+        DisableAllPanels();
         gameplayPanel.gameObject.SetActive(true);
     }
 
     public void OnVideoClick()
     {
-        disableAllPanels();
+        DisableAllPanels();
         videoPanel.gameObject.SetActive(true);
     }
 
     public void OnAudioClick()
     {
-        disableAllPanels();
+        DisableAllPanels();
         audioPanel.gameObject.SetActive(true);
     }
 
     public void OnControlsClick()
     {
-        disableAllPanels();
+        DisableAllPanels();
         controlsPanel.gameObject.SetActive(true);
     }
 
     public void OnAccessibilityClick()
     {
-        disableAllPanels();
+        DisableAllPanels();
         accessibilityPanel.gameObject.SetActive(true);
     }
 
-    private void disableAllPanels()
+    private void DisableAllPanels()
     {
         gameplayPanel.gameObject.SetActive(false);
         videoPanel.gameObject.SetActive(false);
