@@ -23,6 +23,10 @@ public class GameOverManager : MonoBehaviour
         Time.timeScale = 0f;
         Debug.Log("Game Over!");
     }
+    public void TestRestart()
+    {
+        Debug.Log("test restart working");
+    }
     public void RestartGame()
     {
         Debug.Log("Restart button clicked");
