@@ -25,6 +25,11 @@ public class BaseWeapon : MonoBehaviour
             );
         if (Physics.Raycast(ray, out RaycastHit hit, range, hitLayers))
         {
+            //damage will be applied when we add the health system **
+            Debug.Log(
+                "Hit:" + hit.collider.name +
+                " | Damage " + damage
+                );
 
         }
     }
