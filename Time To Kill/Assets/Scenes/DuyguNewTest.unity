@@ -22746,6 +22746,27 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   hitEffect: {fileID: 1150494333}
+--- !u!114 &1245633161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245633151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cef9cdd5355066446be7cd7d3c3e4124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shotgun
+  damage: 20
+  range: 100
+  fireRate: 2
+  playerCamera: {fileID: 477653738}
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  pelletCount: 8
+  spreadAngle: 6
 --- !u!1 &1250698024
 GameObject:
   m_ObjectHideFlags: 0
@@ -33131,6 +33152,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1245633152}
+    - targetCorrespondingSourceObject: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1245633161}
   m_SourcePrefab: {fileID: 100100000, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
 --- !u!1 &2076819410
 GameObject:

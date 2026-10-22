@@ -8,7 +8,7 @@ public class BaseWeapon : MonoBehaviour
     [SerializeField] protected Camera playerCamera;
     [SerializeField] protected LayerMask hitLayers = ~0;
 
-    private float nextFireTime;
+    protected float nextFireTime;
     public virtual void Shoot()
     {
         if (Time.time < nextFireTime)
