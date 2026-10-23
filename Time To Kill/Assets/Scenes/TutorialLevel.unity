@@ -4878,7 +4878,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: fallRate
-      value: 0.5
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: normalFOV
@@ -4906,7 +4906,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: wallJumpCooldown
-      value: 2
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: wallSlideEnabled
@@ -4918,7 +4918,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 76.5
+      value: -6.7
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4926,7 +4926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 24.1
+      value: 32.6
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalRotation.w
