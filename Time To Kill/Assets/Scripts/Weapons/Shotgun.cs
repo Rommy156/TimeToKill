@@ -5,7 +5,7 @@ public class Shotgun : BaseWeapon
 {
     [SerializeField] private int pelletCount = 8;
     [SerializeField] private float spreadAngle = 6f;
-
+    [SerializeField] private ParticleSystem muzzleFlash;
 
     private void Update()
     {
@@ -13,6 +13,10 @@ public class Shotgun : BaseWeapon
             Mouse.current.leftButton.wasPressedThisFrame)
         {
             Shoot();
+            if (muzzleFlash != null)
+            {
+                muzzleFlash.Play();
+            }
         }
     }
     public override void Shoot()
