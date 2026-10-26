@@ -20,7 +20,7 @@ public class OptionsMenu : MonoBehaviour
     private void Start()
     {
         DisableAllPanels();
-        gameplayPanel.gameObject.SetActive(true);
+        videoPanel.gameObject.SetActive(true);
     }
 
     public void OnGameplayClick()
