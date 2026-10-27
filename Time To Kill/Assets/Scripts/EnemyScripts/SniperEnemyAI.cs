@@ -285,6 +285,8 @@ public class SniperEnemyAI : MonoBehaviour
     }
     #endregion
 
+    /*
+    
     #region Debug
     private void OnDrawGizmos()
     {
@@ -317,4 +319,6 @@ public class SniperEnemyAI : MonoBehaviour
         //}
     }
     #endregion
+
+   */
 }
