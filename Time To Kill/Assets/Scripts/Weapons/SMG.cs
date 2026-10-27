@@ -11,18 +11,18 @@ public class SMG : BaseWeapon
             Mouse.current.leftButton.isPressed)
         {
             Shoot();
-        }
-        if (muzzleFlash !=null && Time.time >= nextFireTime - (1f/fireRate) )
-        {
-            //
+            if (muzzleFlash != null && Time.time >= nextFireTime - (1f / fireRate))
+            {
+
+            }
 
         }
     }
-}
-public override void Shoot()
+    public override void Shoot()
     {
-        if (Time.time < nextFireTime)
+        if (Time.time >= nextFireTime)
             return;
-        nextFireTime = Time.time - 1f / fireRate;
-        
+
+
     }
+}
