@@ -34,6 +34,7 @@ public class GameTimer : MonoBehaviour
         currentTime -= Time.deltaTime;
         UpdateTimerDisplay();
         UpdateTimerState();
+
     }
     private void UpdateTimerDisplay()
     {
