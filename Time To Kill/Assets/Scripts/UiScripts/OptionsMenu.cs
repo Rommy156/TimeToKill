@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,11 +23,19 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] private RectTransform controlsPanel;
     [SerializeField] private RectTransform accessibilityPanel;
 
+    [Header("Debug")]
+    [SerializeField] private Color disabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 0.5f);
+    [SerializeField] private Color enabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 1f);
+
     private ModifyPlayerPrefs playerPrefs;
 
     private void Start()
     {
         DisableAllPanels();
+        DisableSaveButtons();
+
+        if (playerPrefs == null) playerPrefs = GetComponent<ModifyPlayerPrefs>();
+
         videoPanel.gameObject.SetActive(true);
     }
 
@@ -37,6 +46,7 @@ public class OptionsMenu : MonoBehaviour
     //    gameplayPanel.gameObject.SetActive(true);
     //}
 
+    #region Top Bar Buttons
     public void OnVideoClick()
     {
         DisableAllPanels();
@@ -68,23 +78,35 @@ public class OptionsMenu : MonoBehaviour
         accessibilityPanel.gameObject.SetActive(true);
         accessibilityCategory.GetComponent<Image>().sprite = clickedButtonSprite;
     }
+    #endregion
 
+    #region Bottom Bar Buttons
     public void OnResetChangesClick()
     {
         // Ask the user if they are sure they want to reset all settings
-        //playerPrefs.ResetAllSettings();
+        playerPrefs.ResetAllSettings();
+        DisableSaveButtons();
     }
 
     public void OnRevertChangesClick()
     {
-        playerPrefs.RevertAllSettings();
+        playerPrefs.ReadAllSettings();
+        DisableSaveButtons();
     }
 
     public void OnApplyChangesClick()
     {
-        playerPrefs.ApplyAllSettings();
+        playerPrefs.SaveAllSettings();
+        DisableSaveButtons();
     }
 
+    public void OnSettingChanged()
+    {
+        EnableSaveButtons();
+    }
+    #endregion
+
+    #region Enablers/Disablers
     private void DisableAllPanels()
     {
         //gameplayPanel.gameObject.SetActive(false);
@@ -101,4 +123,27 @@ public class OptionsMenu : MonoBehaviour
         controlsCategory.GetComponent<Image>().sprite = defaultButtonSprite;
         accessibilityCategory.GetComponent<Image>().sprite = defaultButtonSprite;
     }
+
+    private void DisableSaveButtons()
+    {
+        // Set opacity of text to half
+        revertChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = disabledColour;
+        applyChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = disabledColour;
+
+        // Disable interactivity of buttons
+        revertChangesButton.interactable = false;
+        applyChangesButton.interactable = false;
+    }
+
+    private void EnableSaveButtons()
+    {
+        // Set opacity of text to full
+        revertChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = enabledColour;
+        applyChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = enabledColour;
+
+        // Enable interactivity of buttons
+        revertChangesButton.interactable = true;
+        applyChangesButton.interactable = true;
+    }
+    #endregion
 }
