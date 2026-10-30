@@ -20849,6 +20849,11 @@ MonoBehaviour:
   audioCategory: {fileID: 910399009}
   controlsCategory: {fileID: 1396352815}
   accessibilityCategory: {fileID: 1600102760}
+  resetToDefaultsButton: {fileID: 994057443}
+  revertChangesButton: {fileID: 1909841246}
+  applyChangesButton: {fileID: 577533515}
+  defaultButtonSprite: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  clickedButtonSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
   gameplayPanel: {fileID: 1414266075}
   videoPanel: {fileID: 1759133279}
   audioPanel: {fileID: 903358157}
