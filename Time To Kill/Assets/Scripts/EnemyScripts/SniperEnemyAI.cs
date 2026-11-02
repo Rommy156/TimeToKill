@@ -252,6 +252,8 @@ public class SniperEnemyAI : EnemyBehaviour
     }
     #endregion
 
+    /*
+    
     #region Debug
     private void OnDrawGizmos()
     {
@@ -284,4 +286,6 @@ public class SniperEnemyAI : EnemyBehaviour
         //}
     }
     #endregion
+
+   */
 }
