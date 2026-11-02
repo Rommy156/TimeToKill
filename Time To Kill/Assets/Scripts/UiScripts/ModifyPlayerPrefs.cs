@@ -288,4 +288,11 @@ public class ModifyPlayerPrefs : MonoBehaviour
         if (!fieldOfViewInput.isFocused) fieldOfViewInput.text = fieldOfView.value.ToString();
     }
     #endregion
+
+    #region Getters
+    public int GetFont()
+    {
+        return font.value;
+    }
+    #endregion
 }

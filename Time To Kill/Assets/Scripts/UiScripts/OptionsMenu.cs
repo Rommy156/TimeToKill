@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,9 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] private RectTransform audioPanel;
     [SerializeField] private RectTransform controlsPanel;
     [SerializeField] private RectTransform accessibilityPanel;
+
+    [Header("Font Handling")]
+    [SerializeField] private TMP_FontAsset[] fonts;
 
     [Header("Debug")]
     [SerializeField] private Color disabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 0.5f);
@@ -144,6 +148,18 @@ public class OptionsMenu : MonoBehaviour
         // Enable interactivity of buttons
         revertChangesButton.interactable = true;
         applyChangesButton.interactable = true;
+    }
+    #endregion
+
+    #region Font Changer
+    public void OnFontChange()
+    {
+        var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach(TextMeshProUGUI text in objectsWithText)
+        {
+            text.font = fonts[playerPrefs.GetFont()];
+        }
     }
     #endregion
 }
