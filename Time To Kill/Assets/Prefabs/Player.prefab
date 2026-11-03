@@ -319,6 +319,7 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
+      m_Priority: 0
     m_Reference: {fileID: 0}
   m_PlayerPrefab: {fileID: 0}
   m_SplitScreen: 0
@@ -372,14 +373,25 @@ MonoBehaviour:
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  toggleHeadBobAction: {fileID: -3260997419370009993, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  slideAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  pauseAction: {fileID: -6899916006711188482, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   walkSpeed: 5
   sprintSpeed: 8
   jumpHeight: 1.5
   gravity: -20
+  groundMomentumKept: 0.5
+  airMomentumKept: 0.7
+  groundStopRate: 20
+  airControl: 30
   mouseSensitivity: 0.15
   lookLimit: 85
   useHeadBob: 1
+  slideSpeedThreshold: 6
+  addedSlideSpeed: 3
+  slideSpeedKept: 0.6
+  keepSlidingSpeedThreshold: 3
+  slideSteeringPower: 0.5
+  slideCameraDrop: 0.4
   wallCheckDist: 5
   wallJumpAwayForce: 10
   wallJumpForce: 10
@@ -390,3 +402,11 @@ MonoBehaviour:
   wallSlideSpeed: 3
   wallSpeed: 3
   fallRate: 0.5
+  wallStickForce: 2
+  wallRunCameraTilt: 15
+  cameraTiltSpeed: 10
+  pauseMenu: {fileID: 0}
+  normalFOV: 0
+  sprintFOV: 0
+  fovChangeSpeed: 0
+  platformContactGraceTime: 0.15

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class ModifyPlayerPrefs : MonoBehaviour
@@ -23,11 +24,17 @@ public class ModifyPlayerPrefs : MonoBehaviour
     [SerializeField] private TMP_Dropdown audioChannel;
     [SerializeField] private Toggle subtitles;
 
-    [Header("Controls-KeyboardMouse")]
+    [Header("Controls-Mouse")]
     [SerializeField] private Slider mouseSensitivity;
     [SerializeField] private TMP_InputField mouseSensitivityInput;
     [SerializeField] private Toggle invertMouseX;
     [SerializeField] private Toggle invertMouseY;
+
+    [Header("Keyboard")]
+    [SerializeField] private InputAction moveForward;
+    [SerializeField] private InputAction moveLeft;
+    [SerializeField] private InputAction moveBackward;
+    [SerializeField] private InputAction moveRight;
 
     [Header("Controls-Controller")]
     [SerializeField] private Slider controllerSensitivityX;
@@ -60,6 +67,11 @@ public class ModifyPlayerPrefs : MonoBehaviour
         ReadAllSettings();
     }
 
+    private void OnEnable()
+    {
+        ReadAllSettings();
+    }
+
     #region Settings Reading, Resetting, and Saving
     public void ReadAllSettings()
     {
@@ -86,6 +98,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         invertMouseY.isOn = PlayerPrefs.GetInt("invertMouseY", 0) == 1 ? true : false;
 
         // Controls - Keyboard
+
 
         // Controls - Controller Sticks
         controllerSensitivityX.value = PlayerPrefs.GetInt("controllerSensitivityX", 20);

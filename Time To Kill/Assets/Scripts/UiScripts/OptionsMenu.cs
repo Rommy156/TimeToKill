@@ -30,15 +30,20 @@ public class OptionsMenu : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private Color disabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 0.5f);
     [SerializeField] private Color enabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 1f);
+    [ReadOnly][SerializeField] private bool anySettingHasChanged;
 
     private ModifyPlayerPrefs playerPrefs;
 
     private void Start()
     {
+        anySettingHasChanged = false;
+
         DisableAllPanels();
         DisableSaveButtons();
 
         if (playerPrefs == null) playerPrefs = GetComponent<ModifyPlayerPrefs>();
+
+        OnFontChange();
 
         videoPanel.gameObject.SetActive(true);
     }
@@ -137,6 +142,7 @@ public class OptionsMenu : MonoBehaviour
         // Disable interactivity of buttons
         revertChangesButton.interactable = false;
         applyChangesButton.interactable = false;
+        anySettingHasChanged = false;
     }
 
     private void EnableSaveButtons()
@@ -148,6 +154,12 @@ public class OptionsMenu : MonoBehaviour
         // Enable interactivity of buttons
         revertChangesButton.interactable = true;
         applyChangesButton.interactable = true;
+        anySettingHasChanged = true;
+    }
+
+    public void HideOptionsMenu()
+    {
+        gameObject.SetActive(false);
     }
     #endregion
 
@@ -158,7 +170,7 @@ public class OptionsMenu : MonoBehaviour
 
         foreach(TextMeshProUGUI text in objectsWithText)
         {
-            text.font = fonts[playerPrefs.GetFont()];
+            text.font = fonts[PlayerPrefs.GetInt("font", 0)];
         }
     }
     #endregion
