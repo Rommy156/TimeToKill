@@ -26,6 +26,7 @@ public class OptionsMenu : MonoBehaviour
 
     [Header("Font Handling")]
     [SerializeField] private TMP_FontAsset[] fonts;
+    private bool hasFontBeenSet;
 
     [Header("Debug")]
     [SerializeField] private Color disabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 0.5f);
@@ -43,7 +44,8 @@ public class OptionsMenu : MonoBehaviour
 
         if (playerPrefs == null) playerPrefs = GetComponent<ModifyPlayerPrefs>();
 
-        OnFontChange();
+        hasFontBeenSet = false;
+        SetAllFonts();
 
         videoPanel.gameObject.SetActive(true);
     }
@@ -166,12 +168,26 @@ public class OptionsMenu : MonoBehaviour
     #region Font Changer
     public void OnFontChange()
     {
+        // Error handling for the first time fonts are loaded.
+        if (!hasFontBeenSet) return;
+
         var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
 
         foreach(TextMeshProUGUI text in objectsWithText)
         {
-            text.font = fonts[PlayerPrefs.GetInt("font", 0)];
+            text.font = fonts[playerPrefs.GetFont()];
         }
+    }
+
+    private void SetAllFonts()
+    {
+        var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (TextMeshProUGUI text in objectsWithText)
+        {
+            text.font = fonts[PlayerPrefs.GetInt("font")];
+        }
+        hasFontBeenSet = true;
     }
     #endregion
 }

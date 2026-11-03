@@ -31,10 +31,14 @@ public class ModifyPlayerPrefs : MonoBehaviour
     [SerializeField] private Toggle invertMouseY;
 
     [Header("Keyboard")]
-    [SerializeField] private InputAction moveForward;
-    [SerializeField] private InputAction moveLeft;
-    [SerializeField] private InputAction moveBackward;
-    [SerializeField] private InputAction moveRight;
+    [SerializeField] private InputActionReference moveForward;
+    [SerializeField] private InputActionReference moveLeft;
+    [SerializeField] private InputActionReference moveBackward;
+    [SerializeField] private InputActionReference moveRight;
+    [SerializeField] private InputActionReference jump;
+    [SerializeField] private InputActionReference crouch;
+    [SerializeField] private InputActionReference interact;
+    [SerializeField] private InputActionReference shoot;
 
     [Header("Controls-Controller")]
     [SerializeField] private Slider controllerSensitivityX;
@@ -67,11 +71,6 @@ public class ModifyPlayerPrefs : MonoBehaviour
         ReadAllSettings();
     }
 
-    private void OnEnable()
-    {
-        ReadAllSettings();
-    }
-
     #region Settings Reading, Resetting, and Saving
     public void ReadAllSettings()
     {
@@ -99,7 +98,6 @@ public class ModifyPlayerPrefs : MonoBehaviour
 
         // Controls - Keyboard
 
-
         // Controls - Controller Sticks
         controllerSensitivityX.value = PlayerPrefs.GetInt("controllerSensitivityX", 20);
         controllerSensitivityY.value = PlayerPrefs.GetInt("controllerSensitivityY", 20);
@@ -117,7 +115,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         cameraShake.isOn = PlayerPrefs.GetInt("cameraShake", 1) == 1 ? true : false;
         timerColours.isOn = PlayerPrefs.GetInt("timerColours", 1) == 1 ? true : false;
         movingMenus.isOn = PlayerPrefs.GetInt("movingMenus", 1) == 1 ? true : false;
-        fieldOfView.value = PlayerPrefs.GetInt("fieldOfView", 90);
+        fieldOfView.value = PlayerPrefs.GetInt("fieldOfView", 70);
         font.value = PlayerPrefs.GetInt("font", 0);
         colourblindMode.value = PlayerPrefs.GetInt("colourblindMode", 0);
     }
@@ -292,8 +290,8 @@ public class ModifyPlayerPrefs : MonoBehaviour
 
     public void UpdateFieldOfViewSlider()
     {
-        if (int.Parse(fieldOfViewInput.text) < 70) fieldOfView.value = 70;
-        else if (int.Parse(fieldOfViewInput.text) > 120) fieldOfView.value = 120;
+        if (int.Parse(fieldOfViewInput.text) < 40) fieldOfView.value = 40;
+        else if (int.Parse(fieldOfViewInput.text) > 100) fieldOfView.value = 100;
         else fieldOfView.value = int.Parse(fieldOfViewInput.text);
     }
     public void UpdateFieldOfViewInput()

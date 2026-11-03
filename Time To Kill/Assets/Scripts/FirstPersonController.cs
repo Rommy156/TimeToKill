@@ -5,7 +5,8 @@ public class FirstPersonController : MonoBehaviour
 {
     [Header("Camera")]
     [SerializeField] private Camera playerCamera;
-
+    [SerializeField] private int fieldOfView;
+ 
     [Header("Input Actions")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
@@ -27,11 +28,13 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float airControl = 30f; 
 
     [Header("Mouse Look")]
-    [SerializeField] private float mouseSensitivity = 0.15f;
+    [ReadOnly][SerializeField] private float mouseSensitivity;
     [SerializeField] private float lookLimit = 85f;
+    [ReadOnly][SerializeField] private bool invertMouseX;
+    [ReadOnly][SerializeField] private bool invertMouseY;
 
     [Header("Head Bob - Accessibility")]
-    [SerializeField] private bool useHeadBob = true;
+    [SerializeField] private bool useHeadBob;
 
     [Header("Slide")]
     [SerializeField] private float slideSpeedThreshold = 6f; 
@@ -87,8 +90,6 @@ public class FirstPersonController : MonoBehaviour
     private Vector3 cameraStartPosition;
     private float headBobTimer;
 
-    private bool headBobEnabled;
-
     private bool isMenuActive;
     [SerializeField] private GameObject pauseMenu;
 
@@ -123,10 +124,11 @@ public class FirstPersonController : MonoBehaviour
             pauseMenu.SetActive(false);
         }
 
-        headBobEnabled = useHeadBob;
-
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Player Preference handling
+        GetPlayerPrefs();
     }
 
     private void OnEnable()
@@ -210,13 +212,16 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
-
     private void Look()
     {
         lookInput = lookAction.action.ReadValue<Vector2>();
 
         float mouseX = lookInput.x * mouseSensitivity;
         float mouseY = lookInput.y * mouseSensitivity;
+
+        // Inverted look control handling.
+        if (invertMouseX) mouseX *= -1;
+        if (invertMouseY) mouseY *= -1;
 
         // Turn the player left/right
         transform.Rotate(Vector3.up * mouseX);
@@ -399,7 +404,7 @@ public class FirstPersonController : MonoBehaviour
         cameraSlideOffset = Mathf.Lerp(cameraSlideOffset, targetSlideOffset, Time.deltaTime * 10f);
 
         // Accessibility option
-        if (!headBobEnabled)
+        if (!useHeadBob)
         {
             ResetCameraPosition();
             return;
@@ -694,6 +699,9 @@ public class FirstPersonController : MonoBehaviour
         }
         else if ((pauseAction.action.WasPressedThisFrame() && isMenuActive) || pauseMenu.activeSelf == false)
         {
+            // Update the player controls based on the player's preferences.
+            GetPlayerPrefs();
+
             // Reenable player input.
             lookAction.action.Enable();
             moveAction.action.Enable();
@@ -704,6 +712,19 @@ public class FirstPersonController : MonoBehaviour
             pauseMenu.SetActive(false);
             isMenuActive = false;
         }
+    }
+    #endregion
+
+    #region Player Preferences
+    public void GetPlayerPrefs()
+    {
+        fieldOfView = PlayerPrefs.GetInt("fieldOfView");
+        mouseSensitivity = PlayerPrefs.GetInt("mouseSensitivity") * 0.01f;
+        invertMouseX = PlayerPrefs.GetInt("invertMouseX") == 1;
+        invertMouseY = PlayerPrefs.GetInt("invertMouseY") == 1;
+        useHeadBob = PlayerPrefs.GetInt("headbob") == 1;
+
+        playerCamera.fieldOfView = fieldOfView;
     }
     #endregion
 }
