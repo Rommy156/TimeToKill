@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -137,6 +136,17 @@ public class GameTimer : MonoBehaviour
 
         currentTime += timeToAdd;
 
+        UpdateTimerDisplay();
+        UpdateTimerState();
+    }
+    public void RemoveTimer(float timeToRemove)
+    {
+        if (gameOverTriggered || timeToRemove <= 0f)
+        {
+            return;
+        }
+        currentTime -= timeToRemove;
+        currentTime = Mathf.Max(currentTime, 0f);
         UpdateTimerDisplay();
         UpdateTimerState();
     }
