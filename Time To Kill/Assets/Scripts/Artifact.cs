@@ -10,7 +10,6 @@ public class Artifact : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            g.UpdateArtifactText();
             Destroy(gameObject);
         }
         

@@ -1336,6 +1336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   pointA: {fileID: 1596048254}
   pointB: {fileID: 1407239018}
+  extraPoints: []
   speed: 15
   delay: 1
   platform: {fileID: 422725879}
@@ -12195,6 +12196,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   pointA: {fileID: 2121179671}
   pointB: {fileID: 2128793113}
+  extraPoints: []
   speed: 15
   delay: 1
   platform: {fileID: 2006972796}
@@ -24665,6 +24667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   pointA: {fileID: 1719232296}
   pointB: {fileID: 467120371}
+  extraPoints: []
   speed: 10
   delay: 1
   platform: {fileID: 1176198743}
@@ -36540,6 +36543,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   pointA: {fileID: 766787375}
   pointB: {fileID: 14243899}
+  extraPoints: []
   speed: 10
   delay: 1
   platform: {fileID: 640627749}
@@ -39528,7 +39532,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1424783368
 RectTransform:
   m_ObjectHideFlags: 0
@@ -40619,6 +40623,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   pointA: {fileID: 145823661}
   pointB: {fileID: 1499071947}
+  extraPoints: []
   speed: 10
   delay: 1
   platform: {fileID: 217349292}
@@ -40920,6 +40925,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   pointA: {fileID: 1110829177}
   pointB: {fileID: 1228965212}
+  extraPoints: []
   speed: 10
   delay: 1
   platform: {fileID: 557450596}

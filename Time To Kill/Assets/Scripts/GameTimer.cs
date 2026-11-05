@@ -128,11 +128,6 @@ public class GameTimer : MonoBehaviour
         }
     }
 
-    public void UpdateArtifactText()
-    {
-        aFound++;
-        artifactText.text = $"Artifacts: {aFound}/2";
-    }
 
     public void AddTime(float timeToAdd)
     {
