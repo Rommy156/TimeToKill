@@ -8,6 +8,8 @@ public class GameTimer : MonoBehaviour
     //for UI
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private Image timerImage;
+    [SerializeField] private int aFound = 0;
+    [SerializeField] private TMP_Text artifactText;
     //for timer sprites
     [SerializeField] private Sprite normalSprite;
     [SerializeField] private Sprite warningSprite;
@@ -63,6 +65,12 @@ public class GameTimer : MonoBehaviour
             {
                 timerImage.sprite = normalSprite;
             }
+    }
+
+    public void UpdateArtifactText()
+    {
+        aFound++;
+        artifactText.text = $"Artifacts: {aFound}/2";
     }
 
     public void AddTime(float timeToAdd)
