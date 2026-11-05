@@ -116,7 +116,7 @@ public class SniperEnemyAI : MonoBehaviour
     private void EnterIdle()
     {
         state = State.Idle;
-        transform.rotation = initialRotation;
+        //transform.rotation = initialRotation;
     }
 
     private void IdleState()
@@ -285,6 +285,8 @@ public class SniperEnemyAI : MonoBehaviour
     }
     #endregion
 
+    /*
+    
     #region Debug
     private void OnDrawGizmos()
     {
@@ -317,4 +319,6 @@ public class SniperEnemyAI : MonoBehaviour
         //}
     }
     #endregion
+
+   */
 }

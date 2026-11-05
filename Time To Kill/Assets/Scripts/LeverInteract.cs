@@ -16,6 +16,9 @@ public class LeverInteract : MonoBehaviour
     // The door that this lever will open
     [SerializeField] private DoorController door;
 
+    // The drawbridge this lever can lower
+    [SerializeField] private DrawbridgeController drawbridge;
+
     // The button used to activate the lever
     [SerializeField] private Key interactionKey;
 
@@ -49,8 +52,19 @@ public class LeverInteract : MonoBehaviour
         // Tells the Animator to play the lever animation
         leverAnimator.SetTrigger("Activate");
 
-        // Tells the connected door to open
-        door.OpenDoor();
+        // If this lever has a regular door, then open it
+        if (door != null)
+        {
+            // Tells the connected door to open
+            door.OpenDoor();
+        }
+
+        // If this lever has a drawbridge lower it
+        if (drawbridge != null)
+        {
+            // Tells the connected door to open
+            drawbridge.LowerBridge();
+        }
     }
 
 
