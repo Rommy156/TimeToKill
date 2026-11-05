@@ -67,6 +67,6 @@ public class SpikeTrapHitDetection : MonoBehaviour
         }
 
     }
-    //end
+    //end 
 }
 
