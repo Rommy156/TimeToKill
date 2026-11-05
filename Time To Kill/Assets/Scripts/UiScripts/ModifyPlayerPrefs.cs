@@ -64,11 +64,15 @@ public class ModifyPlayerPrefs : MonoBehaviour
     [SerializeField] private TMP_Dropdown font;
     [SerializeField] private TMP_Dropdown colourblindMode;
 
+    [Header("Canvas")]
+    [SerializeField] private CanvasScaler canvasScaler;
 
     private void Awake()
     {
+        if (canvasScaler == null) canvasScaler = GameObject.Find("Canvas").GetComponent<CanvasScaler>();
         // Get all values of PlayerPrefs.
         ReadAllSettings();
+        gameObject.SetActive(false);
     }
 
     #region Settings Reading, Resetting, and Saving
@@ -118,6 +122,11 @@ public class ModifyPlayerPrefs : MonoBehaviour
         fieldOfView.value = PlayerPrefs.GetInt("fieldOfView", 70);
         font.value = PlayerPrefs.GetInt("font", 0);
         colourblindMode.value = PlayerPrefs.GetInt("colourblindMode", 0);
+
+        // Update the input boxes so they display the correct number
+        UpdateAllInputBoxes();
+        // Fix the resolution of the canvas and the menus.
+        UpdateResolution();
     }
 
     public void ResetAllSettings()
@@ -178,6 +187,22 @@ public class ModifyPlayerPrefs : MonoBehaviour
     #endregion
 
     #region Update Slider and InputField Values
+    private void UpdateAllInputBoxes()
+    {
+        // Update the input boxes so they display the correct number
+        UpdateAmbienceVolumeInput();
+        UpdateControllerLeftStickDeadzoneInput();
+        UpdateControllerRightStickDeadzoneInput();
+        UpdateControllerSensitivityXInput();
+        UpdateControllerSensitivityYInput();
+        UpdateFieldOfViewInput();
+        UpdateMainVolumeInput();
+        UpdateMaxFramerateInput();
+        UpdateMouseSensitivityInput();
+        UpdateMusicVolumeInput();
+        UpdateSoundVolumeInput();
+    }
+
     public void UpdateMaxFramerateSlider()
     {
         if (int.Parse(maxFramerateInput.text) < 30) maxFramerate.value = 30;
@@ -304,6 +329,16 @@ public class ModifyPlayerPrefs : MonoBehaviour
     public int GetFont()
     {
         return font.value;
+    }
+    #endregion
+
+    #region Resolution Handling
+    private void UpdateResolution()
+    {
+        // Get the resolution from player prefs.
+        // Then update the Canvas to the appropriate size and aspect ratio.
+        canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        canvasScaler.referenceResolution = new Vector2(1920, 1080);
     }
     #endregion
 }

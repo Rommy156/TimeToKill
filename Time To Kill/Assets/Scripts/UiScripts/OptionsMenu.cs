@@ -23,6 +23,7 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] private RectTransform audioPanel;
     [SerializeField] private RectTransform controlsPanel;
     [SerializeField] private RectTransform accessibilityPanel;
+    [SerializeField] private RectTransform unsavedChangesPanel;
 
     [Header("Font Handling")]
     [SerializeField] private TMP_FontAsset[] fonts;
@@ -31,13 +32,14 @@ public class OptionsMenu : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private Color disabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 0.5f);
     [SerializeField] private Color enabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 1f);
-    [ReadOnly][SerializeField] private bool anySettingHasChanged;
+    [ReadOnly][SerializeField] private bool hasUnsavedChanges;
 
     private ModifyPlayerPrefs playerPrefs;
+    [SerializeField] private PauseMenu pauseMenu;
 
     private void Start()
     {
-        anySettingHasChanged = false;
+        hasUnsavedChanges = false;
 
         DisableAllPanels();
         DisableSaveButtons();
@@ -50,12 +52,6 @@ public class OptionsMenu : MonoBehaviour
         videoPanel.gameObject.SetActive(true);
     }
 
-    //public void OnGameplayClick()
-    //{
-    //    DisableAllPanels();
-    //    ResetAllButtons();
-    //    gameplayPanel.gameObject.SetActive(true);
-    //}
 
     #region Top Bar Buttons
     public void OnVideoClick()
@@ -103,17 +99,26 @@ public class OptionsMenu : MonoBehaviour
     {
         playerPrefs.ReadAllSettings();
         DisableSaveButtons();
+        unsavedChangesPanel.gameObject.SetActive(false);
     }
 
     public void OnApplyChangesClick()
     {
         playerPrefs.SaveAllSettings();
         DisableSaveButtons();
+        unsavedChangesPanel.gameObject.SetActive(false);
     }
 
     public void OnSettingChanged()
     {
         EnableSaveButtons();
+    }
+    #endregion
+
+    #region Unsaved Changes Buttons
+    public void OnCancelClick()
+    {
+        unsavedChangesPanel.gameObject.SetActive(false);
     }
     #endregion
 
@@ -144,7 +149,7 @@ public class OptionsMenu : MonoBehaviour
         // Disable interactivity of buttons
         revertChangesButton.interactable = false;
         applyChangesButton.interactable = false;
-        anySettingHasChanged = false;
+        hasUnsavedChanges = false;
     }
 
     private void EnableSaveButtons()
@@ -156,12 +161,18 @@ public class OptionsMenu : MonoBehaviour
         // Enable interactivity of buttons
         revertChangesButton.interactable = true;
         applyChangesButton.interactable = true;
-        anySettingHasChanged = true;
+        hasUnsavedChanges = true;
     }
 
     public void HideOptionsMenu()
     {
-        gameObject.SetActive(false);
+        // Check if there are unsaved changes before closing.
+        // If there are, prompt user to save or revert changes.
+        if (hasUnsavedChanges)
+        {
+            unsavedChangesPanel.gameObject.SetActive(true);
+        }
+        else gameObject.SetActive(false);
     }
     #endregion
 
