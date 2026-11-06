@@ -52,7 +52,6 @@ public class OptionsMenu : MonoBehaviour
         videoPanel.gameObject.SetActive(true);
     }
 
-
     #region Top Bar Buttons
     public void OnVideoClick()
     {

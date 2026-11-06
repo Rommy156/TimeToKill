@@ -8,9 +8,15 @@ public class PauseMenu : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private RectTransform optionsMenu;
 
+    private void OnEnable()
+    {
+        Time.timeScale = 0;
+    }
+
     private void OnDisable()
     {
         optionsMenu.gameObject.SetActive(false);
+        Time.timeScale = 1;
     }
 
     #region Buttons
