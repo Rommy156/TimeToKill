@@ -864,9 +864,8 @@ GameObject:
   - component: {fileID: 1422608456580005647}
   - component: {fileID: 1733647142612020464}
   - component: {fileID: 8568424073958302489}
-  - component: {fileID: 6695052048989980700}
   m_Layer: 0
-  m_Name: VendingMachine 1
+  m_Name: 'VendingMachine '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -991,74 +990,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.77, y: 1, z: 1.61}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6695052048989980700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321546177636062808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3f7777299f59b54ba77eb6ae88fb849, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Shop
-  weaponPool:
-  - {fileID: 11400000, guid: 5649925b82721324db48bd3e372169d8, type: 2}
-  upgradePool:
-  - {fileID: 11400000, guid: a840694b997a8fa45a8337f89e52c059, type: 2}
-  consumables:
-  - {fileID: 11400000, guid: db2f0c530eea42e4d95d006519c64cef, type: 2}
-  - {fileID: 11400000, guid: 63a35b4bae8bd6f4ea5835e67e5d06fb, type: 2}
-  - {fileID: 11400000, guid: 8f6a866ba55d4fb4e8a85bb42373c465, type: 2}
-  codeLength: 2
-  weaponCode: []
-  upgradeCode: []
-  consumableCodes:
-  - 21
-  - 22
-  - 23
-  - 24
-  autoSubmit: 0
-  interactAction: {fileID: 0}
-  cancelAction: {fileID: 0}
-  allowKeyboardCodeEntry: 1
-  interactPrompt: {fileID: 0}
-  playerCamera: {fileID: 0}
-  shopCamera: {fileID: 5993088538034666455}
-  shopMenuUI: {fileID: 0}
-  showWhenOpen: []
-  keypadDisplay: {fileID: 0}
-  slotLabels: []
-  messageDuration: 1.2
-  slotIconPanels: []
-  iconTint: {r: 1, g: 1, b: 1, a: 1}
-  soldOutIconTint: {r: 1, g: 1, b: 1, a: 0.3}
-  inputBarText: {fileID: 0}
-  inputBarBackground: {fileID: 0}
-  inputBarPlaceholder: ENTER CODE
-  barNeutral: {r: 0.12, g: 0.12, b: 0.12, a: 0.9}
-  barValid: {r: 0.1, g: 0.35, b: 0.15, a: 0.9}
-  barInvalid: {r: 0.45, g: 0.1, b: 0.1, a: 0.9}
-  fingerCursorSprite: {fileID: 0}
-  fingerHotspot: {x: 8, y: 0}
-  dispensePoint: {fileID: 0}
-  dispenseForce: 2
-  onShopOpened:
-    m_PersistentCalls:
-      m_Calls: []
-  onShopClosed:
-    m_PersistentCalls:
-      m_Calls: []
-  onItemPurchased:
-    m_PersistentCalls:
-      m_Calls: []
-  onItemDispensed:
-    m_PersistentCalls:
-      m_Calls: []
-  onPurchaseFailed:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1414267382459922865
 GameObject:
   m_ObjectHideFlags: 0
