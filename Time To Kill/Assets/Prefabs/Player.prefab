@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 2588437697024492877}
   - component: {fileID: 4123876622944464952}
   - component: {fileID: 351637431640224733}
+  - component: {fileID: 7585142063160029172}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -374,7 +375,7 @@ MonoBehaviour:
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   toggleHeadBobAction: {fileID: -3260997419370009993, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  slideAction: {fileID: 0}
+  slideAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   walkSpeed: 4
   sprintSpeed: 10
   jumpHeight: 4
@@ -388,22 +389,22 @@ MonoBehaviour:
   lookLimit: 85
   useHeadBob: 1
   slideSpeedThreshold: 6
-  addedSlideSpeed: 3
+  addedSlideSpeed: 2
   slideSpeedKept: 0.6
-  keepSlidingSpeedThreshold: 3
+  keepSlidingSpeedThreshold: 1.7
   slideSteeringPower: 0.5
-  slideCameraDrop: 0.4
-  wallCheckDist: 3
-  wallJumpAwayForce: 18
+  slideCameraDrop: 0.6
+  wallCheckDist: 3.7
+  wallJumpAwayForce: 15
   wallJumpForce: 12
   wallJumpHeighMultiplier: 1.5
-  wallJumpKeepMomentum: 0.6
+  wallJumpKeepMomentum: 0.75
   wallJumpCooldown: 1.2
   wallSlideEnabled: 1
-  wallSlideSpeed: 4
+  wallSlideSpeed: 2.5
   wallSpeed: 3
-  maxWallRunTime: 1.5
-  wallGravityStart: 0.15
+  maxWallRunTime: 2
+  wallGravityStart: 0.05
   wallGravityEnd: 1
   sameWallAngle: 10
   wallStickForce: 2
@@ -415,3 +416,15 @@ MonoBehaviour:
   platformContactGraceTime: 0.15
   platformMomentumKept: 1
   platformVelocitySmoothing: 15
+--- !u!114 &7585142063160029172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8819784661536221882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdecc0651a4e41d4bab5497b967e495a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopReceiver
