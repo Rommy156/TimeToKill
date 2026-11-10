@@ -120,7 +120,7 @@ public class FirstPersonController : MonoBehaviour
         isMenuActive = false;
         if (pauseMenu == null)
         {
-            pauseMenu = GameObject.Find("OptionsPanel");
+            pauseMenu = GameObject.Find("PauseMenu");
             pauseMenu.SetActive(false);
         }
 

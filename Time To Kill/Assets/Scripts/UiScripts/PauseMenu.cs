@@ -8,6 +8,11 @@ public class PauseMenu : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private RectTransform optionsMenu;
 
+    private void Awake()
+    {
+        gameObject.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+    }
+
     private void OnEnable()
     {
         Time.timeScale = 0;
