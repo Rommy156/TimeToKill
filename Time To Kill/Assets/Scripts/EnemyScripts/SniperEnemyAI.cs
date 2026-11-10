@@ -240,6 +240,7 @@ public class SniperEnemyAI : EnemyBehaviour
 
         // Return false when player is not in the view angle of the enemy.
         if (horizontalAngle > currentFovHorizontalAngle * 0.5) return false;
+        if (verticalAngle > currentFovVerticalAngle * 0.5) return false;
 
         // Raycast from enemy to the direction of the player with the current view distance.
         if (Physics.Raycast(enemyPosition, playerPosition - enemyPosition, out RaycastHit hit, currentFovRadius))
@@ -252,8 +253,6 @@ public class SniperEnemyAI : EnemyBehaviour
     }
     #endregion
 
-    /*
-    
     #region Debug
     private void OnDrawGizmos()
     {
@@ -278,14 +277,6 @@ public class SniperEnemyAI : EnemyBehaviour
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, aimingFovVerticalAngle / 2, aimingFovRadius);
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -aimingFovVerticalAngle / 2, aimingFovRadius);
         }
-
-        //if (isPlayerInView())
-        //{
-        //    Handles.color = Color.red;
-        //    Handles.DrawLine(transform.position, player.transform.position);
-        //}
     }
     #endregion
-
-   */
 }
