@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3c5386dc1005134fbb08f3ee362d4b0, type: 3}
+  m_Name: ST_TimeToKill_PSXLook
+  m_EditorClassIdentifier: OwenH.ShaderTuning::OwenH.ShaderTuning.ShaderTunerStack
+  knobs:
+    pixelate: 0
+    smooth: 0
+    gameBoy: 0
+    vhs: 0
+    crt: -0
+    kaleidoscope: 0
+    acid: 0
+    thermal: 0
+    knit: 0
+    impasto: 0
+    newsprint: 0
+    ink: 0
+    oneBit: 0
+    melt: 0
+    riso: 0
+    ascii: 0
+    moebius: 0
+    echo: 0
+    datamosh: 0
+    stutter: 0
+    scan: 0
+    prism: 0
+    motionOnly: 0
+    afterimage: 0
