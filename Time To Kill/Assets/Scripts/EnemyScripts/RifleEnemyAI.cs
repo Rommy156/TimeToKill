@@ -25,6 +25,7 @@ public class RifleEnemyAI : EnemyBehaviour
     [Header("Debug")]
     [SerializeField] private GameObject shotMarker;
     [SerializeField] private DrawDebug showViewCone;
+    [ReadOnly][SerializeField] private float healthTimer = 3;
     enum DrawDebug { Default, None }
 
     private void Awake()
@@ -47,8 +48,9 @@ public class RifleEnemyAI : EnemyBehaviour
 
     void Update()
     {
+        //healthTimer -= Time.deltaTime;
         // Enter DieState when health reaches 0 and enemy is not already dying.
-        if ((health <= 0) && (state != State.Die)) EnterDie();
+        if ((health <= 0 || healthTimer <= 0) && (state != State.Die)) EnterDie();
 
         // State machine.
         switch (state)

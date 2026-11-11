@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.Events;
 public class GameTimer : MonoBehaviour
 {
     //this is for timer settings
@@ -18,6 +19,7 @@ public class GameTimer : MonoBehaviour
     [SerializeField] private float warningTime = 30f;
     [SerializeField] private float criticalTime = 10f;
     private float currentTime;
+
     private void Start()
     {
         currentTime = startingTime;
@@ -59,12 +61,12 @@ public class GameTimer : MonoBehaviour
         }
         else if (currentTime <= warningTime)
         {
-            timerImage.sprite = warningSprite; 
-            }
-            else
-            {
-                timerImage.sprite = normalSprite;
-            }
+            timerImage.sprite = warningSprite;
+        }
+        else
+        {
+            timerImage.sprite = normalSprite;
+        }
     }
 
     public void UpdateArtifactText()
@@ -79,6 +81,14 @@ public class GameTimer : MonoBehaviour
         UpdateTimerDisplay();
         UpdateTimerState();
     }
+
+    public void RewardEnemyKill()
+    {
+        // TODO: determine which weapon was used to kill the
+        //       enemy and add the proper time.
+        AddTime(20f);
+    }
+
     public float GetCurrentTime()
     {
         return currentTime;

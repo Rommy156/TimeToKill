@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 
 public class EnemyBehaviour : MonoBehaviour
 {
@@ -24,6 +25,8 @@ public class EnemyBehaviour : MonoBehaviour
 
     [Header("Links")]
     public GameObject player;
+    public GameTimer gameTimer;
+    public UnityEvent OnEnemyDeath;
 
     #region States
     public void DieState()
@@ -31,6 +34,7 @@ public class EnemyBehaviour : MonoBehaviour
         // Play death animation.
 
         // Send an event that this enemy has died.
+        OnEnemyDeath.Invoke();
 
         // Delete the game object.
         Destroy(gameObject);
@@ -48,6 +52,9 @@ public class EnemyBehaviour : MonoBehaviour
 
         // Get the player if not assigned.
         if (player == null) player = GameObject.Find("Player");
+
+        // Get the game timer if not assigned.
+        if (gameTimer == null) gameTimer = Object.FindFirstObjectByType<GameTimer>();
     }
 
     public virtual bool isPlayerInView()

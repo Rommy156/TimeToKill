@@ -16,6 +16,7 @@ public class PauseMenu : MonoBehaviour
     private void OnEnable()
     {
         Time.timeScale = 0;
+        optionsMenu.gameObject.SetActive(false);
     }
 
     private void OnDisable()
