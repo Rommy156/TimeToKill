@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8954936603862892087
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd847b09326116c4eb972337341cfe7f, type: 3}
+  m_Name: Shader Tuner Filters
+  m_EditorClassIdentifier: OwenH.ShaderTuning::OwenH.ShaderTuning.ShaderTunerFilters
+  active: 1
+  custom1:
+    m_OverrideState: 0
+    m_Value: 0
+  custom2:
+    m_OverrideState: 0
+    m_Value: 0
+  custom3:
+    m_OverrideState: 0
+    m_Value: 0
+  custom4:
+    m_OverrideState: 0
+    m_Value: 0
+  custom5:
+    m_OverrideState: 0
+    m_Value: 0
+  custom6:
+    m_OverrideState: 0
+    m_Value: 0
+  custom7:
+    m_OverrideState: 0
+    m_Value: 0
+  custom8:
+    m_OverrideState: 0
+    m_Value: 0
+  custom9:
+    m_OverrideState: 0
+    m_Value: 0
+  custom10:
+    m_OverrideState: 0
+    m_Value: 0
+  custom11:
+    m_OverrideState: 0
+    m_Value: 0
+  custom12:
+    m_OverrideState: 0
+    m_Value: 0
+  pixelate:
+    m_OverrideState: 1
+    m_Value: 0
+  smooth:
+    m_OverrideState: 0
+    m_Value: 0
+  gameBoy:
+    m_OverrideState: 0
+    m_Value: 0
+  vhs:
+    m_OverrideState: 0
+    m_Value: 0
+  crt:
+    m_OverrideState: 0
+    m_Value: 0
+  kaleidoscope:
+    m_OverrideState: 0
+    m_Value: 0
+  acid:
+    m_OverrideState: 0
+    m_Value: 0
+  thermal:
+    m_OverrideState: 0
+    m_Value: 0
+  knit:
+    m_OverrideState: 0
+    m_Value: 0
+  impasto:
+    m_OverrideState: 0
+    m_Value: 0
+  newsprint:
+    m_OverrideState: 0
+    m_Value: 0
+  ink:
+    m_OverrideState: 0
+    m_Value: 0
+  oneBit:
+    m_OverrideState: 0
+    m_Value: 0
+  melt:
+    m_OverrideState: 0
+    m_Value: 0
+  riso:
+    m_OverrideState: 0
+    m_Value: 0
+  ascii:
+    m_OverrideState: 0
+    m_Value: 0
+  moebius:
+    m_OverrideState: 0
+    m_Value: 0
+  echo:
+    m_OverrideState: 0
+    m_Value: 0
+  datamosh:
+    m_OverrideState: 0
+    m_Value: 0
+  stutter:
+    m_OverrideState: 0
+    m_Value: 0
+  scan:
+    m_OverrideState: 0
+    m_Value: 0
+  prism:
+    m_OverrideState: 0
+    m_Value: 0
+  motionOnly:
+    m_OverrideState: 0
+    m_Value: 0
+  afterimage:
+    m_OverrideState: 0
+    m_Value: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: VP_TTK_GlobalVisuals
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components:
+  - {fileID: -8954936603862892087}
