@@ -384,7 +384,7 @@ MonoBehaviour:
   groundMomentumKept: 0.5
   airMomentumKept: 0.7
   groundStopRate: 20
-  airControl: 30
+  airControl: 10.5
   mouseSensitivity: 0.15
   lookLimit: 85
   useHeadBob: 1
@@ -394,12 +394,12 @@ MonoBehaviour:
   keepSlidingSpeedThreshold: 1.7
   slideSteeringPower: 0.5
   slideCameraDrop: 0.6
-  wallCheckDist: 3.7
+  wallCheckDist: 3.5
   wallJumpAwayForce: 15
-  wallJumpForce: 12
-  wallJumpHeighMultiplier: 1.5
-  wallJumpKeepMomentum: 0.75
-  wallJumpCooldown: 1.2
+  wallJumpForce: 11.5
+  wallJumpHeighMultiplier: 1.3
+  wallJumpKeepMomentum: 0.8
+  wallJumpCooldown: 1
   wallSlideEnabled: 1
   wallSlideSpeed: 2.5
   wallSpeed: 3
