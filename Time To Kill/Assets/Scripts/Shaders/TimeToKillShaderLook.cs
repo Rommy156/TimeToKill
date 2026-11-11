@@ -1,8 +1,10 @@
+
 /*
  * BY: CIARAN MCILVANEY
  * Time To Kill Shader Look
  *
- * Applies the shader stack settings to the games global volume
+ * Applies the shader stack settings to the games global volume.
+ * Uses Shader Tuner by Owen H.
  */
 
 using UnityEngine;
@@ -20,21 +22,29 @@ public class TimeToKillShaderLook : MonoBehaviour
 
     void Start()
     {
-        // Gets the filters from the volume
+        // Gets the shader filters from the global volume
         Volume volume = GetComponent<Volume>();
-        if (volume.profile != null) volume.profile.TryGet(out filters);
+
+        if (!volume.profile.TryGet(out filters))
+        {
+            Debug.LogWarning("Shader Tuner Filters could not be found in the Global Volume!");
+        }
     }
 
     void Update()
     {
-        if (!useShaderStack || shaderLook == null || filters == null) return;
+        // Stops updating if we want to use the global volume manually
+        if (!useShaderStack || shaderLook == null || filters == null)
+        {
+            return;
+        }
 
         // Main visual effects
         filters.pixelate.Override(shaderLook.knobs.Pixelate);
         filters.vhs.Override(shaderLook.knobs.Vhs);
         filters.crt.Override(shaderLook.knobs.Crt);
 
-        // Special effects
+        // Special visual effects
         filters.prism.Override(shaderLook.knobs.Prism);
         filters.afterimage.Override(shaderLook.knobs.Afterimage);
         filters.datamosh.Override(shaderLook.knobs.Datamosh);

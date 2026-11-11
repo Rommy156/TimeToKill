@@ -1,13 +1,17 @@
-/*
-Ciaran McIlvaney
-ShaderTunerStackEditor.cs
-Customizes the shader tuner inspector for Time to Kill.
-Original Shader Tuner created by Owen H.
-*/
 
-using OwenH.ShaderTuning;
+/*
+ * BY: CIARAN MCILVANEY
+ * Time To Kill Visual Tuner
+ *
+ * Custom inspector for our shader settings.
+ * Based on Shader Tuner by Owen H.
+ */
+
+using UnityEngine;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
+using OwenH.ShaderTuning;
 
 namespace OwenH.ShaderTuning.EditorTools
 {
@@ -20,50 +24,102 @@ namespace OwenH.ShaderTuning.EditorTools
             var stack = (ShaderTunerStack)target;
             var knobs = new ShaderKnobSections(serializedObject, nameof(ShaderTunerStack.knobs), root);
 
-            // Main effects for the game's visual style
+            // Main visual effects
             var core = knobs.Section("Time to Kill - Core Visuals", root, true);
             knobs.Knob("pixelate", "Pixelate", core);
             knobs.Knob("vhs", "VHS", core);
             knobs.Knob("crt", "CRT", core);
 
-            // Effects for special events and environments
+            // Our custom shaders
+            AddCustomShaders(root);
+
+            // Special visual effects
             var special = knobs.Section("Time to Kill - Special Effects", root, false);
             knobs.Knob("prism", "Prism", special);
             knobs.Knob("afterimage", "Afterimage", special);
             knobs.Knob("datamosh", "Datamosh", special);
             knobs.Knob("echo", "Echo", special);
 
-            // Other effects we might want to experiment with later
-            var advanced = knobs.Section("Other Effects", root, false);
-            knobs.Knob("gameBoy", "Game Boy", advanced);
-            knobs.Knob("oneBit", "1-Bit", advanced);
-            knobs.Knob("ascii", "ASCII", advanced);
-            knobs.Knob("smooth", "Smooth", advanced);
-            knobs.Knob("ink", "Ink", advanced);
-            knobs.Knob("moebius", "Moebius", advanced);
-            knobs.Knob("impasto", "Impasto", advanced);
-            knobs.Knob("knit", "Knit", advanced);
-            knobs.Knob("newsprint", "Newsprint", advanced);
-            knobs.Knob("riso", "Riso", advanced);
-            knobs.Knob("melt", "Melt", advanced);
-            knobs.Knob("kaleidoscope", "Kaleidoscope", advanced);
-            knobs.Knob("acid", "Acid", advanced);
-            knobs.Knob("thermal", "Thermal", advanced);
-            knobs.Knob("stutter", "Stutter", advanced);
-            knobs.Knob("scan", "Scan", advanced);
-            knobs.Knob("motionOnly", "Motion Only", advanced);
+            // Other effects we might use later
+            var other = knobs.Section("Other Effects", root, false);
+            knobs.Knob("gameBoy", "Game Boy", other);
+            knobs.Knob("oneBit", "1-Bit", other);
+            knobs.Knob("ascii", "ASCII", other);
+            knobs.Knob("smooth", "Smooth", other);
+            knobs.Knob("ink", "Ink", other);
+            knobs.Knob("moebius", "Moebius", other);
+            knobs.Knob("impasto", "Impasto", other);
+            knobs.Knob("knit", "Knit", other);
+            knobs.Knob("newsprint", "Newsprint", other);
+            knobs.Knob("riso", "Riso", other);
+            knobs.Knob("melt", "Melt", other);
+            knobs.Knob("kaleidoscope", "Kaleidoscope", other);
+            knobs.Knob("acid", "Acid", other);
+            knobs.Knob("thermal", "Thermal", other);
+            knobs.Knob("stutter", "Stutter", other);
+            knobs.Knob("scan", "Scan", other);
+            knobs.Knob("motionOnly", "Motion Only", other);
 
-            // Resets all the shader settings
+            // Resets the built-in shader settings
             root.Add(new Button(() =>
             {
-                Undo.RecordObject(stack, "Reset shader stack");
+                Undo.RecordObject(stack, "Reset Shader Stack");
                 stack.knobs.Clear();
                 EditorUtility.SetDirty(stack);
                 serializedObject.Update();
             })
-            { text = "Reset Filters" });
+            { text = "Reset Built-in Filters" });
 
             return root;
+        }
+
+        void AddCustomShaders(VisualElement root)
+        {
+            // Creates a section for our custom shaders
+            var section = new Foldout { text = "Time to Kill - Custom Shaders", value = true };
+            section.contentContainer.style.flexDirection = FlexDirection.Row;
+            section.contentContainer.style.flexWrap = Wrap.Wrap;
+            root.Add(section);
+
+            // Finds the custom shaders added to Owen's system
+            var customFilters = AssetDatabase.LoadAssetAtPath<ShaderTunerCustomFilters>("Assets/Shaders/ShaderTunerCustomFilters.asset");
+            if (customFilters == null || customFilters.filters == null) return;
+
+            var customObject = new SerializedObject(customFilters);
+
+            for (int i = 0; i < customFilters.filters.Length; i++)
+            {
+                var filter = customFilters.filters[i];
+                if (filter == null || filter.shader == null) continue;
+
+                // Gets the saved value for each custom shader
+                var property = customObject.FindProperty("filters.Array.data[" + i + "].amount");
+                if (property == null) continue;
+
+                // Creates a cyan knob for our custom shader
+                var knob = new ShaderKnob(filter.label, 0f, 1f);
+                knob.BindProperty(property);
+
+                // Gives the knobs more room so the names dont overlap
+                knob.style.width = 105;
+                knob.style.marginRight = 8;
+                knob.style.marginBottom = 10;
+                knob.tooltip = filter.label;
+
+                // Makes longer names wrap underneath the knob
+                foreach (var child in knob.Children())
+                {
+                    if (child is Label nameLabel)
+                    {
+                        nameLabel.style.width = 105;
+                        nameLabel.style.minHeight = 45;
+                        nameLabel.style.whiteSpace = WhiteSpace.Normal;
+                        nameLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+                    }
+                }
+
+                section.Add(knob);
+            }
         }
     }
 }

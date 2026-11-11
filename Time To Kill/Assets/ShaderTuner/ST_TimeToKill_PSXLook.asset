@@ -17,7 +17,7 @@ MonoBehaviour:
     smooth: 0
     gameBoy: 0
     vhs: 0
-    crt: -0
+    crt: 0
     kaleidoscope: 0
     acid: 0
     thermal: 0
