@@ -155,7 +155,7 @@ GameObject:
   - component: {fileID: 351637431640224733}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -373,13 +373,12 @@ MonoBehaviour:
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  toggleHeadBobAction: {fileID: -3260997419370009993, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  slideAction: {fileID: 0}
-  walkSpeed: 4
-  sprintSpeed: 10
-  jumpHeight: 4
-  gravity: -25
-  coyoteTime: 0.1
+  slideAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  pauseAction: {fileID: -6899916006711188482, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  walkSpeed: 5
+  sprintSpeed: 8
+  jumpHeight: 1.5
+  gravity: -20
   groundMomentumKept: 0.5
   airMomentumKept: 0.7
   groundStopRate: 20
@@ -393,25 +392,21 @@ MonoBehaviour:
   keepSlidingSpeedThreshold: 3
   slideSteeringPower: 0.5
   slideCameraDrop: 0.4
-  wallCheckDist: 3
-  wallJumpAwayForce: 18
-  wallJumpForce: 12
+  wallCheckDist: 5
+  wallJumpAwayForce: 10
+  wallJumpForce: 10
   wallJumpHeighMultiplier: 1.5
   wallJumpKeepMomentum: 0.6
-  wallJumpCooldown: 1.2
+  wallJumpCooldown: 1.4
   wallSlideEnabled: 1
-  wallSlideSpeed: 4
+  wallSlideSpeed: 3
   wallSpeed: 3
-  maxWallRunTime: 1.5
-  wallGravityStart: 0.15
-  wallGravityEnd: 1
-  sameWallAngle: 10
+  fallRate: 0.5
   wallStickForce: 2
   wallRunCameraTilt: 15
   cameraTiltSpeed: 10
-  normalFOV: 60
-  sprintFOV: 80
-  fovChangeSpeed: 8
+  pauseMenu: {fileID: 0}
+  normalFOV: 0
+  sprintFOV: 0
+  fovChangeSpeed: 0
   platformContactGraceTime: 0.15
-  platformMomentumKept: 1
-  platformVelocitySmoothing: 15
