@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class HuntingRifle : BaseWeapon
 {
-    [SerializeField] private float huntingRifleDamage = 90f;
+    //[SerializeField] private float huntingRifleDamage = 90f;
     [SerializeField] private float huntingRifleRange = 200f;
     [SerializeField] private float huntingRifleFireRate = 1.5f;
     [SerializeField] private ParticleSystem muzzleFlash;
