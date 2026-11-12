@@ -12,7 +12,7 @@ public class RifleEnemyAI : EnemyBehaviour
     [SerializeField] private Transform patrolWaypointStorage;
     private Vector3[] patrolWaypoints;
     private int patrolIndex = 0;
-    [SerializeField][Range(1, 10)] private float closeness;
+    [SerializeField][Range(1, 10)] private float waypointCloseness;
 
     // Shoot
     [SerializeField][Range(0, 5)] private float maxInaccuracy;
@@ -126,7 +126,7 @@ public class RifleEnemyAI : EnemyBehaviour
         }
 
         // If close enough to current waypoint, enter IdleState.
-        if (Vector3.Distance(transform.position, patrolWaypoints[patrolIndex]) <= closeness) EnterIdle();
+        if (Vector3.Distance(transform.position, patrolWaypoints[patrolIndex]) <= waypointCloseness) EnterIdle();
     }
 
     private void EnterAlert()
