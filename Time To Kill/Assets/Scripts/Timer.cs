@@ -24,6 +24,9 @@ public class Timer : MonoBehaviour
         string gameTimeString = string.Format("{0:00}:{1:00}.{2:000}", minutes, seconds, milliseconds);
 
         timerTextBox.text = gameTimeString;
+
+        //Connect Time Wallet to level timer
+        TimeWallet.Instance.Drain(Time.deltaTime);
     }
 
     public void AddTime()

@@ -6,6 +6,12 @@ public class TemporaryRespawn : MonoBehaviour
 
     [SerializeField] private CharacterController playerController;
 
+    private float playerLastPosition;
+
+    private float playerLastRotation;
+
+
+
     private bool isRespawning = false;
 
     public void RespawnPlayer()

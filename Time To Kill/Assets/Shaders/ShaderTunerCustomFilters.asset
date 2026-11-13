@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0ca2c4d470071948844653441a74199, type: 3}
+  m_Name: ShaderTunerCustomFilters
+  m_EditorClassIdentifier: OwenH.ShaderTuning::OwenH.ShaderTuning.ShaderTunerCustomFilters
+  filters:
+  - label: An-X1 Interference
+    shader: {fileID: 4800000, guid: 526c0952738aff9498d026cc8ab70a71, type: 3}
+    amount: 0
+    slot: 4
+  - label: Posterize
+    shader: {fileID: 4800000, guid: 6bdc5f9f5aadefa40921dbe994ff342b, type: 3}
+    amount: 0
+    slot: 3
+  - label: PSX Colour Quantization
+    shader: {fileID: 4800000, guid: 9431e806cf9c5c147a6b84722450fb55, type: 3}
+    amount: 0
+    slot: 5
+  - label: PSX Dither
+    shader: {fileID: 4800000, guid: 114a25931c86c9544b913d5f54fc41ad, type: 3}
+    amount: 0
+    slot: 2
+  - label: PSX Screen Jitter
+    shader: {fileID: 4800000, guid: 014f9ed52b8d24946b794011df06b49e, type: 3}
+    amount: 0
+    slot: 6
+  - label: Surveillance Feed
+    shader: {fileID: 4800000, guid: a0f4e4b9c2aed464a915b76fd8355f48, type: 3}
+    amount: 0
+    slot: 7
