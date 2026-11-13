@@ -1,20 +1,27 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+
 public class TimeFreezer : MonoBehaviour
 {
+    //for ability settings
     [SerializeField] private float duration = 5f;
     [SerializeField] private GameTimer gameTimer;
-    /*
     [SerializeField] private float cooldown = 15f;
+    [SerializeField] private AbilityCooldownUI cooldownUI;
+
+    /*
     [SerializeField] private float damageProtectionDuration = 3f;
     [SerializeField] private float enemySlowMultiplier = 0.5f;
     [SerializeField] private TemporaryRespawn temporaryRespawn;
     [SerializeField] private SniperEnemyAI[] enemies;
-    
+
     private bool isActive;
     private bool isOnCooldown;
     */
+
+    private bool isBusy;
+
     private void Update()
     {
         if (Keyboard.current != null &&
@@ -22,34 +29,58 @@ public class TimeFreezer : MonoBehaviour
         {
             ActivateTimeFreezer();
         }
-
     }
 
     public void ActivateTimeFreezer()
     {
-        /*
-         * if (isActive || isOnCooldown)
+        if (isBusy)
             return;
 
-        if (gameTimer == null || temporaryRespawn == null)
-        {
-            Debug.LogError("TimeFreezer references are missing!");
-            return;
-        }
-
-        StartCoroutine(TimeManipulationRoutine());
-         */
         if (gameTimer == null)
         {
-            Debug.LogError("GameTimer is not assigned!");
+            Debug.LogError("GameTimer is not assigned");
             return;
         }
 
-        gameTimer.FreezeTimer(duration);
-        Debug.Log("Time Freezer activated! Timer frozen.");
+        isBusy = true;
 
+        gameTimer.FreezeTimer(duration);
+
+        Debug.Log("time freezer activated and timer frozen");
+
+        StartCoroutine(TimeFreezerRoutine());
     }
+
+
+    private IEnumerator TimeFreezerRoutine()
+    {
+        //wait for the ability duration
+        yield return new WaitForSecondsRealtime(duration);
+
+        Debug.Log("time Freezer ended");
+
+        //start cooldown UI
+        if (cooldownUI != null)
+        {
+            cooldownUI.StartCooldown();
+        }
+        else
+        {
+            Debug.LogWarning("cooldown UI is not assigned", this);
+        }
+
+        Debug.Log("time freezer cooldown started");
+
+        //wait for cooldown
+        yield return new WaitForSecondsRealtime(cooldown);
+
+        isBusy = false;
+
+        Debug.Log("time Freezer is ready");
+    }
+
 }
+
 /*
     private IEnumerator TimeManipulationRoutine()
     {
@@ -100,5 +131,4 @@ public class TimeFreezer : MonoBehaviour
 
         temporaryRespawn.SetDamageProtection(false);
     }
-}
 */

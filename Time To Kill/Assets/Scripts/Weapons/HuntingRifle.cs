@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class HuntingRifle : BaseWeapon
 {
@@ -9,49 +10,73 @@ public class HuntingRifle : BaseWeapon
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private BoltAction boltAction;
 
-    private bool isReloading;
+    private bool isBoltActionReloading;
 
     private void Update()
     {
-        if (Mouse.current == null)
-            return;
-
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current != null &&
+            Mouse.current.leftButton.wasPressedThisFrame)
         {
-            FireHuntingRifle();
+            Shoot();
         }
 
+        if (Keyboard.current != null &&
+            Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            if (!isBoltActionReloading)
+                Reload();
+        }
     }
 
-    private void FireHuntingRifle()
+    public override void Shoot()
     {
-        if (isReloading || Time.time < nextFireTime)
+        if (isBoltActionReloading)
             return;
-        if (playerCamera == null)
+
+        // Temporarily apply Hunting Rifle fire rate.
+        float originalFireRate = fireRate;
+        fireRate = 1f / huntingRifleFireRate;
+
+        bool shotStarted = TryStartShot();
+
+        // Restore the original BaseWeapon fire rate.
+        fireRate = originalFireRate;
+
+        if (!shotStarted)
             return;
-        nextFireTime = Time.time + huntingRifleFireRate;
+
         if (muzzleFlash != null)
             muzzleFlash.Play();
 
         Ray ray = new Ray(
-            playerCamera.transform.position, playerCamera.transform.forward
+            playerCamera.transform.position,
+            playerCamera.transform.forward
         );
 
-        if (Physics.Raycast(ray, out RaycastHit hit, huntingRifleRange, hitLayers))
+        if (Physics.Raycast(
+            ray,
+            out RaycastHit hit,
+            huntingRifleRange,
+            hitLayers))
         {
-            Debug.Log("Hunting Rifle hit: " + hit.collider.name);
+            Debug.Log(
+                "Hunting Rifle hit: " + hit.collider.name
+            );
         }
+
+        // Start bolt-action animation after a successful shot.
+        isBoltActionReloading = true;
+
         if (boltAction != null)
-        {
-            isReloading = true;
             boltAction.PlayBoltAction();
-            StartCoroutine(WaitForBoltAction());
-        }
+
+        StartCoroutine(WaitForBoltAction());
     }
 
-    private System.Collections.IEnumerator WaitForBoltAction()
+    private IEnumerator WaitForBoltAction()
     {
         yield return new WaitForSeconds(0.6f);
-        isReloading = false;
+
+        isBoltActionReloading = false;
     }
 }
