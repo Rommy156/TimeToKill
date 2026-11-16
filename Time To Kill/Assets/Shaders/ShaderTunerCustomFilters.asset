@@ -23,7 +23,7 @@ MonoBehaviour:
     slot: 3
   - label: PSX Colour Quantization
     shader: {fileID: 4800000, guid: 9431e806cf9c5c147a6b84722450fb55, type: 3}
-    amount: 0
+    amount: -0
     slot: 5
   - label: PSX Dither
     shader: {fileID: 4800000, guid: 114a25931c86c9544b913d5f54fc41ad, type: 3}
