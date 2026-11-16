@@ -47,11 +47,11 @@ public class PistolEnemyAI : EnemyBehaviour
                 break;
 
             case State.Communicate:
-                AlertState();
+                CommunicateState();
                 break;
 
             case State.Alert:
-                CommunicateState();
+                AlertState();
                 break;
 
             case State.Chase:
@@ -67,7 +67,7 @@ public class PistolEnemyAI : EnemyBehaviour
                 break;
 
             default:
-                Debug.Log("Sniper AI state not found.");
+                Debug.Log("Pistol AI state not found.");
                 break;
         }
     }

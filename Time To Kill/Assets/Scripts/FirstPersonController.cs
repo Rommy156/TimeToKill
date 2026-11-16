@@ -5,8 +5,12 @@ public class FirstPersonController : MonoBehaviour
 {
     [Header("Camera")]
     [SerializeField] private Camera playerCamera;
-    [SerializeField] private int fieldOfView;
- 
+    [SerializeField][ReadOnly] private int fieldOfView;
+    [SerializeField] private float fovChangeSpeed;
+    private float currentFov;
+    [SerializeField][ReadOnly] private float fovTimer = 10f;
+    [SerializeField][ReadOnly] private float sprintFovTimer = 0f;
+
     [Header("Input Actions")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
@@ -22,10 +26,10 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float gravity = -9.8f;
 
     [Header("Momentum")]
-    [Range(0, 1)] [SerializeField] private float groundMomentumKept = 0.5f; 
-    [Range(0, 1)] [SerializeField] private float airMomentumKept = 0.7f; 
-    [SerializeField] private float groundStopRate = 20f; 
-    [SerializeField] private float airControl = 30f; 
+    [Range(0, 1)][SerializeField] private float groundMomentumKept = 0.5f;
+    [Range(0, 1)][SerializeField] private float airMomentumKept = 0.7f;
+    [SerializeField] private float groundStopRate = 20f;
+    [SerializeField] private float airControl = 30f;
 
     [Header("Mouse Look")]
     [ReadOnly][SerializeField] private float mouseSensitivity;
@@ -37,12 +41,12 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private bool useHeadBob;
 
     [Header("Slide")]
-    [SerializeField] private float slideSpeedThreshold = 6f; 
+    [SerializeField] private float slideSpeedThreshold = 6f;
     [SerializeField] private float addedSlideSpeed = 3f;
-    [SerializeField][Range(0, 1)] private float slideSpeedKept = 0.6f; 
-    [SerializeField] private float keepSlidingSpeedThreshold = 3f; 
-    [SerializeField] private float slideSteeringPower = 0.5f; 
-    [SerializeField] private float slideCameraDrop = 0.4f; 
+    [SerializeField][Range(0, 1)] private float slideSpeedKept = 0.6f;
+    [SerializeField] private float keepSlidingSpeedThreshold = 3f;
+    [SerializeField] private float slideSteeringPower = 0.5f;
+    [SerializeField] private float slideCameraDrop = 0.4f;
 
     [Header("Wall Run")]
     [SerializeField] private float wallCheckDist = 0.5f;
@@ -53,7 +57,7 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float wallJumpCooldown = 0.2f;
     [SerializeField] private bool wallSlideEnabled = true;
     [SerializeField] private float wallSlideSpeed = 3f;
-    [SerializeField] private float wallSpeed = 3f; 
+    [SerializeField] private float wallSpeed = 3f;
     [SerializeField] private float fallRate = 8f;
     [SerializeField] private float wallStickForce = 2f;
     [SerializeField] private float wallRunCameraTilt = 15f;
@@ -92,11 +96,6 @@ public class FirstPersonController : MonoBehaviour
 
     private bool isMenuActive;
     [SerializeField] private GameObject pauseMenu;
-
-    [Header("Sprint FOV")]
-    [SerializeField] private float normalFOV;
-    [SerializeField] private float sprintFOV;
-    [SerializeField] private float fovChangeSpeed;
 
     // The moving platform the player is currently standing on
     private Transform currentPlatform;
@@ -442,17 +441,34 @@ public class FirstPersonController : MonoBehaviour
 
     private void SprintFOV()
     {
-        // Decide which FOV they should be using
-        float targetFOV = normalFOV;
+        Debug.Log($"{currentFov}, {playerCamera.fieldOfView}");
+        if (sprintAction.action.WasPressedThisFrame() || sprintAction.action.WasReleasedThisFrame())
+        {
+            currentFov = playerCamera.fieldOfView;
+        }
 
         // If the player is sprinting and actually moving (or sliding) use the sprint FOV
         if ((sprintAction.action.IsPressed() && moveInput.magnitude > 0.1f) || isSliding)
         {
-            targetFOV = sprintFOV;
+            fovTimer = 0;
+            // Smoothly move the camera FOV towards the target 
+            if (sprintFovTimer < fovChangeSpeed)
+            {
+                playerCamera.fieldOfView = Mathf.Lerp(currentFov, fieldOfView + 20, sprintFovTimer / fovChangeSpeed);
+                sprintFovTimer += Time.deltaTime;
+            }
+            else playerCamera.fieldOfView = fieldOfView + 20;
         }
-
-        // Smoothly move the camera FOV towards the target FOV
-        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFOV, fovChangeSpeed * Time.deltaTime);
+        else
+        {
+            sprintFovTimer = 0;
+            if (fovTimer < fovChangeSpeed)
+            {
+                playerCamera.fieldOfView = Mathf.Lerp(currentFov, fieldOfView, fovTimer / fovChangeSpeed);
+                fovTimer += Time.deltaTime;
+            }
+            else playerCamera.fieldOfView = fieldOfView;
+        }
     }
 
     #endregion
