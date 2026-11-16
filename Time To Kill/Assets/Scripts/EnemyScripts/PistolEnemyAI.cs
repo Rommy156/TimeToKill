@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class PistolEnemyAI : EnemyBehaviour
+public class PistolEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Pistoler States")]
     // Idle
@@ -181,6 +181,13 @@ public class PistolEnemyAI : EnemyBehaviour
     private void EnterDie()
     {
         state = State.Die;
+    }
+    #endregion
+
+    #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
     }
     #endregion
 

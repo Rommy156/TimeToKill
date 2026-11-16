@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShotgunEnemy : EnemyBehaviour
+public class ShotgunEnemy : EnemyBehaviour, IDamagable
 {
     [Header("Shotgunner States")]
     // Idle
@@ -141,6 +141,13 @@ public class ShotgunEnemy : EnemyBehaviour
     private void EnterDie()
     {
         state = State.Die;
+    }
+    #endregion
+
+    #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
     }
     #endregion
 

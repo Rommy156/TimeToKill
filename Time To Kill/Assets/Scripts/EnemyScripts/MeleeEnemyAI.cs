@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class MeleeEnemyAI : EnemyBehaviour
+public class MeleeEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Meleer States")]
     // Idle
@@ -214,6 +214,13 @@ public class MeleeEnemyAI : EnemyBehaviour
     private void EnterDie()
     {
         state = State.Die;
+    }
+    #endregion
+
+    #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
     }
     #endregion
 

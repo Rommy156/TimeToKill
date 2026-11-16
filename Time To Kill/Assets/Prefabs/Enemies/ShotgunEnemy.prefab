@@ -126,9 +126,11 @@ GameObject:
   - component: {fileID: 2207329627339309772}
   - component: {fileID: 8178453835625400247}
   - component: {fileID: 2106822163800375414}
+  - component: {fileID: 2986238963384422689}
+  - component: {fileID: 6906448653918360755}
   m_Layer: 0
   m_Name: ShotgunEnemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -264,6 +266,101 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e3be69b0994e38429f9847ce7c670d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShotgunEnemy
+  health: 0
+  damage: 0
+  defaultFovHorizontalAngle: 0
+  defaultFovVerticalAngle: 0
+  defaultFovRadius: 0
+  agent: {fileID: 0}
+  initialRotation: {x: 0, y: 0, z: 0, w: 0}
+  alertPosition: {x: 0, y: 0, z: 0}
+  alertTimerStart: 0
+  alertTimer: 0
+  player: {fileID: 0}
+  gameTimer: {fileID: 0}
+  OnEnemyDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  idleTimerStart: 0
+  idleTimer: 0
+  maxInaccuracy: 0
+  timeBetweenShots: 0
+  state: 0
+  shotMarker: {fileID: 0}
+  showViewCone: 0
+--- !u!114 &2986238963384422689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3134703591433454217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b341efda2bd97a489c054b18528dff7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AgentLinkMover
+  m_Method: 2
+  m_Curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.65212727
+      outSlope: 0.65212727
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.15334447
+    - serializedVersion: 3
+      time: 1
+      value: 1.002381
+      inSlope: 0.057172865
+      outSlope: 0.057172865
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.16039993
+    - serializedVersion: 3
+      time: 2
+      value: 0
+      inSlope: -0.71288437
+      outSlope: -0.71288437
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.14984727
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &6906448653918360755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3134703591433454217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2226d756b994ffe409679cea913345e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyEvents
+  OnEnemyHit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2106822163800375414}
+        m_TargetAssemblyTypeName: ShotgunEnemy, Assembly-CSharp
+        m_MethodName: TakeDamage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6953039195677784666
 GameObject:
   m_ObjectHideFlags: 0

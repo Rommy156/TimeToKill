@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 public class BaseWeapon : MonoBehaviour
 {
     //this script for damage, range, fire rate, player camera and hit layers (determines which objects raycast will detect)
@@ -25,12 +26,12 @@ public class BaseWeapon : MonoBehaviour
             );
         if (Physics.Raycast(ray, out RaycastHit hit, range, hitLayers))
         {
-            //damage will be applied when we add the health system **
-            Debug.Log(
-                "Hit:" + hit.collider.name +
-                " | Damage " + damage
-                );
-
+            // Check if the shot hit an enemy.
+            if (hit.collider.gameObject.tag.Equals("Enemy"))
+            {
+                // Kill enemy.
+                hit.collider.gameObject.GetComponent<EnemyEvents>().DamageEnemy(1);
+            }
         }
     }
 }

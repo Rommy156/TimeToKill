@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class SniperEnemyAI : EnemyBehaviour
+public class SniperEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Sniper FOV")]
     [SerializeField][Range(0, 360)] private int aimingFovHorizontalAngle;
@@ -214,6 +214,11 @@ public class SniperEnemyAI : EnemyBehaviour
     #endregion
 
     #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+    }
+    
     public override bool isPlayerInView()
     {
         // Determine if the player is in the viewcone.
