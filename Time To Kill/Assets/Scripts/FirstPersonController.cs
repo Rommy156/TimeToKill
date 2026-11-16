@@ -184,7 +184,7 @@ public class FirstPersonController : MonoBehaviour
 
         HeadBob();
 
-        SprintFOV();
+        //SprintFOV();
     }
 
     private void LateUpdate()
@@ -441,7 +441,6 @@ public class FirstPersonController : MonoBehaviour
 
     private void SprintFOV()
     {
-        Debug.Log($"{currentFov}, {playerCamera.fieldOfView}");
         if (sprintAction.action.WasPressedThisFrame() || sprintAction.action.WasReleasedThisFrame())
         {
             currentFov = playerCamera.fieldOfView;
@@ -468,7 +467,7 @@ public class FirstPersonController : MonoBehaviour
                 fovTimer += Time.deltaTime;
             }
             else playerCamera.fieldOfView = fieldOfView;
-        }
+        }        
     }
 
     #endregion
