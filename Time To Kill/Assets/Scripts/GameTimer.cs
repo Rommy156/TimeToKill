@@ -9,6 +9,8 @@ public class GameTimer : MonoBehaviour
     //for ui
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private Image timerImage;
+    [SerializeField] private int aFound = 0;
+    [SerializeField] private TMP_Text artifactText;
 
     //timer sprites
     [SerializeField] private Sprite normalSprite;
