@@ -1,14 +1,23 @@
+
 using UnityEngine;
+
 public class TimeOrb : MonoBehaviour
 {
     [SerializeField] private float timeToAdd = 5f;
     [SerializeField] private GameTimer gameTimer;
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player") && !other.transform.root.CompareTag("Player"))
+            return;
+
+        if (gameTimer == null)
         {
-            gameTimer.AddTime(timeToAdd);
-            Destroy(gameObject);
+            Debug.LogError("TimeOrb: GameTimer is not assigned!");
+            return;
         }
+
+        gameTimer.AddTime(timeToAdd);
+        Destroy(gameObject);
     }
 }

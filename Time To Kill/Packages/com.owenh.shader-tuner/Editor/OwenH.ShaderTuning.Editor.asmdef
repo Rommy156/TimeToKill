@@ -1,0 +1,14 @@
+{
+  "name": "OwenH.ShaderTuning.Editor",
+  "references": [
+    "OwenH.ShaderTuning",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Editor",
+    "Unity.RenderPipelines.Universal.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}
