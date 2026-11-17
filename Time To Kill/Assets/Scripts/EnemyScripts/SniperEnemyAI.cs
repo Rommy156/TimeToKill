@@ -19,6 +19,7 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     [SerializeField] private GameObject weapon;
 
     // Shoot
+    private Vector3 shootPosition;
 
     // Recovery
     [SerializeField][Range(0, 50)] private float recoveryTimerStart;
@@ -166,19 +167,21 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     private void EnterShoot()
     {
         state = State.Shoot;
+        shootPosition = player.transform.position;
     }
 
     private void ShootState()
     {
         // Shoot at the saved player location.
-        if (Physics.Raycast(transform.position, alertPosition - transform.position, out RaycastHit hit))
+        if (Physics.Raycast(transform.position, shootPosition - transform.position, out RaycastHit hit))
         {
             Instantiate(shotMarker, hit.point, Quaternion.identity);
 
             if (hit.collider.gameObject.name == "Player")
             {
                 // If yes then simple teleport
-                respawnPoint.RespawnPlayer();
+                //respawnPoint.RespawnPlayer();
+                gameTimer.RemoveTimer(5f);
             }
         }
 

@@ -418,7 +418,7 @@ PrefabInstance:
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: pauseMenu
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 567423218}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: fovChangeSpeed
       value: 1
@@ -750,6 +750,11 @@ MonoBehaviour:
 Camera:
   m_CorrespondingSourceObject: {fileID: 79299300736829346, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
   m_PrefabInstance: {fileID: 318302245}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &567423218 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8397660566864795610, guid: bcd6d35e42759f448a06c55b640ab55f, type: 3}
+  m_PrefabInstance: {fileID: 996294921}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &577649976
 GameObject:
@@ -3197,17 +3202,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9034ead79828b814a89c2a1c0abe84b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
-  startingTime: 60
-  timerText: {fileID: 577649977}
-  timerImage: {fileID: 793204293}
-  aFound: 0
-  artifactText: {fileID: 0}
-  normalSprite: {fileID: -1019889285, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
-  warningSprite: {fileID: -1604932909, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
-  criticalSprite: {fileID: -1605867114, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
-  warningTime: 30
-  criticalTime: 10
-  currentTime: 0
 --- !u!114 &1706141790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3223,6 +3217,8 @@ MonoBehaviour:
   startingTime: 60
   timerText: {fileID: 577649977}
   timerImage: {fileID: 793204293}
+  aFound: 0
+  artifactText: {fileID: 0}
   normalSprite: {fileID: 0}
   warningSprite: {fileID: 0}
   criticalSprite: {fileID: 0}
@@ -3460,7 +3456,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3196126671504470377, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: player
@@ -3501,7 +3497,7 @@ PrefabInstance:
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1706141789}
+      objectReference: {fileID: 1706141790}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -3581,7 +3577,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3134703591433454217, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5998547903218014212, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3747,7 +3743,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5635784389475495725, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: showViewCone
@@ -3825,6 +3821,10 @@ PrefabInstance:
     - target: {fileID: 6474716410329152547, guid: fcabf6b9c3117b845b6979c1636a4754, type: 3}
       propertyPath: m_Name
       value: MeleeEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6474716410329152547, guid: fcabf6b9c3117b845b6979c1636a4754, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6787837037831501870, guid: fcabf6b9c3117b845b6979c1636a4754, type: 3}
       propertyPath: health

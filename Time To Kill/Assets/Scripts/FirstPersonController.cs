@@ -282,12 +282,12 @@ public class FirstPersonController : MonoBehaviour
 
     private void Move()
     {
-        float speed = walkSpeed;
+        float speed = sprintSpeed;
 
-        if (sprintAction.action.IsPressed())
-        {
-            speed = sprintSpeed;
-        }
+        //if (sprintAction.action.IsPressed())
+        //{
+        //    speed = sprintSpeed;
+        //}
 
         Vector3 movement = transform.right * moveInput.x + transform.forward * moveInput.y;
 

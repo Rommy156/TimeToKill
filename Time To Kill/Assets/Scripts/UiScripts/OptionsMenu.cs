@@ -189,7 +189,7 @@ public class OptionsMenu : MonoBehaviour
         }
     }
 
-    private void SetAllFonts()
+    public void SetAllFonts()
     {
         var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
 
