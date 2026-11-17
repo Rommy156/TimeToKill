@@ -1,7 +1,8 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.AI;
 
-public class MeleeEnemyAI : EnemyBehaviour
+public class MeleeEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Meleer States")]
     // Idle
@@ -9,21 +10,28 @@ public class MeleeEnemyAI : EnemyBehaviour
     [ReadOnly][SerializeField] private float idleTimer;
 
     // Wander
-    [SerializeField] private Transform[] wanderWaypoints;
+    [ReadOnly][SerializeField] private Vector3 wanderWaypoint;
+    [SerializeField][Range(1, 10)] private float wanderSearchDistance;
+    [SerializeField][Range(1, 10)] private float waypointCloseness;
 
     // Flee
     [SerializeField] private int healthThreshold;
+
+    // Heal
+    [SerializeField][Range(0, 10)] private float healDistance;
 
     enum State { Idle, Wander, Alert, Bite, Flee, Heal, Die}
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
     [SerializeField] private DrawDebug showViewCone;
+    [SerializeField][ReadOnly] private Vector3 spawnPoint;
     enum DrawDebug { Default, None }
 
     private void Awake()
     {
         SetUpEnemy();
+        spawnPoint = transform.position;
     }
 
     void Start()
@@ -70,7 +78,7 @@ public class MeleeEnemyAI : EnemyBehaviour
                 break;
 
             default:
-                Debug.Log("Sniper AI state not found.");
+                Debug.Log("Melee AI state not found.");
                 break;
         }
     }
@@ -82,6 +90,9 @@ public class MeleeEnemyAI : EnemyBehaviour
 
         // Reset the idle timer.
         idleTimer = idleTimerStart;
+
+        // Stop moving
+        agent.destination = transform.position;
     }
 
     private void IdleState()
@@ -99,6 +110,28 @@ public class MeleeEnemyAI : EnemyBehaviour
     private void EnterWander()
     {
         state = State.Wander;
+
+        bool isLocationValid = false;
+        Vector3 randomLocation;
+
+        // Choose a random spot in a sphere around the enemy's spawn to try to walk to.
+        // If the position is on the navmash, navigate to destination.
+        while (!isLocationValid)
+        {
+            randomLocation = spawnPoint + Random.insideUnitSphere * Random.Range(1, 15);
+            Debug.DrawRay(randomLocation, Vector3.up, Color.red, 3.0f);
+
+            // Get the nearest point on the NavMesh.
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomLocation, out hit, wanderSearchDistance, NavMesh.AllAreas))
+            {
+                wanderWaypoint = hit.position;
+                isLocationValid = true;
+                // Debug to see where the AI wants to go
+                Debug.DrawRay(hit.position, Vector3.up, Color.yellow, 3.0f);
+            }
+        }
+        agent.destination = wanderWaypoint;
     }
 
     private void WanderState()
@@ -111,7 +144,7 @@ public class MeleeEnemyAI : EnemyBehaviour
         }
 
         // If close enough to current waypoint, enter IdleState.
-        EnterIdle();
+        if (Vector3.Distance(transform.position, wanderWaypoint) <= waypointCloseness) EnterIdle();
     }
 
     private void EnterAlert()
@@ -156,16 +189,38 @@ public class MeleeEnemyAI : EnemyBehaviour
     private void EnterHeal()
     {
         state = State.Heal;
+        // Stop moving.
+        agent.destination = transform.position;
     }
 
     private void HealState()
     {
-        EnterIdle();
+        // Return to Fleeing if the enemy can see the player close to them.
+        if (isPlayerInView() && Vector3.Distance(transform.position, player.transform.position) <=healDistance)
+        {
+            EnterFlee();
+            return;
+        }
+
+        // After healing, return to Alert if the player can be seen.
+        // Otherwise, return to Idle.
+        if (health > healthThreshold)
+        {
+            if (isPlayerInView()) EnterAlert();
+            else EnterIdle();
+        }
     }
 
     private void EnterDie()
     {
         state = State.Die;
+    }
+    #endregion
+
+    #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
     }
     #endregion
 
@@ -182,6 +237,8 @@ public class MeleeEnemyAI : EnemyBehaviour
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, defaultFovVerticalAngle / 2, defaultFovRadius);
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -defaultFovVerticalAngle / 2, defaultFovRadius);
         }
+
+        Gizmos.DrawWireSphere(spawnPoint, 15);
     }
     #endregion
 }

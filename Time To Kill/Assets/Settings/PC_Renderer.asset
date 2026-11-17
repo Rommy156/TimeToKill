@@ -70,7 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: OwenH.ShaderTuning::OwenH.ShaderTuning.ShaderTunerFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: e2d1da74292ae574aadd3e30bfd06950, type: 3}
-  customFilters: {fileID: 11400000, guid: 75df7b6b48b131f49b18c4590217a92b, type: 2}
+  customFilters: {fileID: 11400000, guid: 816d190194e235540aa9088501c2c29e, type: 2}
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0
