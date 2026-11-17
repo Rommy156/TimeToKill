@@ -1304,6 +1304,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
   gameOverPanel: {fileID: 1424783367}
+  levelCompletePanel: {fileID: 0}
+  playerController: {fileID: 0}
 --- !u!4 &113418922
 Transform:
   m_ObjectHideFlags: 0
@@ -45071,6 +45073,8 @@ MonoBehaviour:
   startingTime: 60
   timerText: {fileID: 102737765}
   timerImage: {fileID: 1372552565}
+  aFound: 0
+  artifactText: {fileID: 0}
   normalSprite: {fileID: -1019889285, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
   warningSprite: {fileID: -1604932909, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
   criticalSprite: {fileID: -1605867114, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}

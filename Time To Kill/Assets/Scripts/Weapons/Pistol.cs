@@ -13,7 +13,7 @@ public class Pistol : BaseWeapon
             Shoot();
             if (playerCamera == null)
                 return;
-            Ray ray = playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
             if (Physics.Raycast(ray, out RaycastHit hit, range, hitLayers))
             {
