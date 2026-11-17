@@ -5497,7 +5497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb2ed2dacc4d1a643a2b8247c2e7f612, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTimer
-  startingTime: 120
+  startingTime: 180
   timerText: {fileID: 21987263}
   timerImage: {fileID: 146217102}
   aFound: 0
@@ -11086,7 +11086,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: walkSpeed
-      value: 6
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      propertyPath: jumpHeight
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: sprintSpeed
