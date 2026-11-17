@@ -369,13 +369,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleFPSController
   playerCamera: {fileID: 79299300736829346}
+  fieldOfView: 0
+  fovChangeSpeed: 0
+  fovTimer: 10
+  sprintFovTimer: 0
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   slideAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   pauseAction: {fileID: -6899916006711188482, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  walkSpeed: 5
+  walkSpeed: 6
   sprintSpeed: 8
   jumpHeight: 1.5
   gravity: -20
@@ -385,6 +389,8 @@ MonoBehaviour:
   airControl: 30
   mouseSensitivity: 0.15
   lookLimit: 85
+  invertMouseX: 0
+  invertMouseY: 0
   useHeadBob: 1
   slideSpeedThreshold: 6
   addedSlideSpeed: 3
@@ -406,7 +412,4 @@ MonoBehaviour:
   wallRunCameraTilt: 15
   cameraTiltSpeed: 10
   pauseMenu: {fileID: 0}
-  normalFOV: 0
-  sprintFOV: 0
-  fovChangeSpeed: 0
   platformContactGraceTime: 0.15

@@ -11,11 +11,14 @@ public class PauseMenu : MonoBehaviour
     private void Awake()
     {
         gameObject.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+        optionsMenu.GetComponent<OptionsMenu>().SetAllFonts();
+        gameObject.SetActive(false);
     }
 
     private void OnEnable()
     {
         Time.timeScale = 0;
+        optionsMenu.gameObject.SetActive(false);
     }
 
     private void OnDisable()

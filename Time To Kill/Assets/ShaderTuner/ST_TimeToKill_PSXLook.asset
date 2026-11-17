@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: ST_TimeToKill_PSXLook
   m_EditorClassIdentifier: OwenH.ShaderTuning::OwenH.ShaderTuning.ShaderTunerStack
   knobs:
-    pixelate: 0
+    pixelate: 5.1
     smooth: 0
     gameBoy: 0
-    vhs: 0
-    crt: 0
+    vhs: 6.2
+    crt: 0.5
     kaleidoscope: 0
     acid: 0
     thermal: 0

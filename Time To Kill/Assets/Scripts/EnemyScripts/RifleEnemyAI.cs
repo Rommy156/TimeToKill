@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class RifleEnemyAI : EnemyBehaviour
+public class RifleEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Rifler States")]
     // Idle
@@ -9,7 +9,10 @@ public class RifleEnemyAI : EnemyBehaviour
     [ReadOnly][SerializeField] private float idleTimer;
 
     // Patrol
-    [SerializeField] private Transform[] patrolWaypoints;
+    [SerializeField] private Transform patrolWaypointStorage;
+    private Vector3[] patrolWaypoints;
+    private int patrolIndex = 0;
+    [SerializeField][Range(1, 10)] private float waypointCloseness;
 
     // Shoot
     [SerializeField][Range(0, 5)] private float maxInaccuracy;
@@ -22,11 +25,19 @@ public class RifleEnemyAI : EnemyBehaviour
     [Header("Debug")]
     [SerializeField] private GameObject shotMarker;
     [SerializeField] private DrawDebug showViewCone;
+    [ReadOnly][SerializeField] private float healthTimer = 3;
     enum DrawDebug { Default, None }
 
     private void Awake()
     {
         SetUpEnemy();
+        // Get all the waypoints in order.
+        patrolWaypoints = new Vector3[patrolWaypointStorage.childCount];
+        foreach (Transform child in patrolWaypointStorage)
+        {
+            patrolWaypoints[patrolIndex] = child.transform.position;
+            patrolIndex++;
+        }
     }
 
     void Start()
@@ -37,8 +48,9 @@ public class RifleEnemyAI : EnemyBehaviour
 
     void Update()
     {
+        //healthTimer -= Time.deltaTime;
         // Enter DieState when health reaches 0 and enemy is not already dying.
-        if ((health <= 0) && (state != State.Die)) EnterDie();
+        if ((health <= 0 || healthTimer <= 0) && (state != State.Die)) EnterDie();
 
         // State machine.
         switch (state)
@@ -76,6 +88,9 @@ public class RifleEnemyAI : EnemyBehaviour
 
         // Reset the idle timer.
         idleTimer = idleTimerStart;
+
+        // Stop moving
+        agent.destination = gameObject.transform.position;
     }
 
     private void IdleState()
@@ -93,6 +108,12 @@ public class RifleEnemyAI : EnemyBehaviour
     private void EnterPatrol()
     {
         state = State.Patrol;
+
+        patrolIndex++;
+        // Reset the index when at the end of array.
+        if (patrolIndex >= patrolWaypoints.Length) patrolIndex = 0;
+        // Move towards the next waypoint.
+        agent.destination = patrolWaypoints[patrolIndex];
     }
 
     private void PatrolState()
@@ -105,7 +126,7 @@ public class RifleEnemyAI : EnemyBehaviour
         }
 
         // If close enough to current waypoint, enter IdleState.
-        EnterIdle();
+        if (Vector3.Distance(transform.position, patrolWaypoints[patrolIndex]) <= waypointCloseness) EnterIdle();
     }
 
     private void EnterAlert()
@@ -168,6 +189,13 @@ public class RifleEnemyAI : EnemyBehaviour
     private void EnterDie()
     {
         state = State.Die;
+    }
+    #endregion
+
+    #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
     }
     #endregion
 

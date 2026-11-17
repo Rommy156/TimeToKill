@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 
 public class EnemyBehaviour : MonoBehaviour
 {
@@ -24,6 +25,8 @@ public class EnemyBehaviour : MonoBehaviour
 
     [Header("Links")]
     public GameObject player;
+    public GameTimer gameTimer;
+    public UnityEvent OnEnemyDeath;
 
     #region States
     public void DieState()
@@ -31,6 +34,7 @@ public class EnemyBehaviour : MonoBehaviour
         // Play death animation.
 
         // Send an event that this enemy has died.
+        OnEnemyDeath.Invoke();
 
         // Delete the game object.
         Destroy(gameObject);
@@ -48,6 +52,9 @@ public class EnemyBehaviour : MonoBehaviour
 
         // Get the player if not assigned.
         if (player == null) player = GameObject.Find("Player");
+
+        // Get the game timer if not assigned.
+        if (gameTimer == null) gameTimer = Object.FindFirstObjectByType<GameTimer>();
     }
 
     public virtual bool isPlayerInView()
@@ -69,13 +76,13 @@ public class EnemyBehaviour : MonoBehaviour
         // Side opposite of theta.
         float sideA = Vector3.Distance(enemyPosition, new Vector3(playerPosition.x, enemyPosition.y, playerPosition.z));
         // Bottom of the triangle.
-        //float sideB = player.transform.position.y - transform.position.y;
         float sideB = playerPosition.y - enemyPosition.y;
         // Calculate theta(B) using the arctangent.
         float verticalAngle = Mathf.Atan(sideB / sideA) * Mathf.Rad2Deg;
 
         // Return false when player is not in the view angle of the enemy.
         if (horizontalAngle > defaultFovHorizontalAngle * 0.5) return false;
+        if (verticalAngle > defaultFovVerticalAngle * 0.5) return false;
 
         // Raycast from enemy to the direction of the player with the current view distance.
         if (Physics.Raycast(enemyPosition, playerPosition - enemyPosition, out RaycastHit hit, defaultFovRadius))

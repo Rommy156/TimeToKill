@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class SniperEnemyAI : EnemyBehaviour
+public class SniperEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Sniper FOV")]
     [SerializeField][Range(0, 360)] private int aimingFovHorizontalAngle;
@@ -19,6 +19,7 @@ public class SniperEnemyAI : EnemyBehaviour
     [SerializeField] private GameObject weapon;
 
     // Shoot
+    private Vector3 shootPosition;
 
     // Recovery
     [SerializeField][Range(0, 50)] private float recoveryTimerStart;
@@ -166,19 +167,21 @@ public class SniperEnemyAI : EnemyBehaviour
     private void EnterShoot()
     {
         state = State.Shoot;
+        shootPosition = player.transform.position;
     }
 
     private void ShootState()
     {
         // Shoot at the saved player location.
-        if (Physics.Raycast(transform.position, alertPosition - transform.position, out RaycastHit hit))
+        if (Physics.Raycast(transform.position, shootPosition - transform.position, out RaycastHit hit))
         {
             Instantiate(shotMarker, hit.point, Quaternion.identity);
 
             if (hit.collider.gameObject.name == "Player")
             {
                 // If yes then simple teleport
-                respawnPoint.RespawnPlayer();
+                //respawnPoint.RespawnPlayer();
+                gameTimer.RemoveTimer(5f);
             }
         }
 
@@ -214,6 +217,11 @@ public class SniperEnemyAI : EnemyBehaviour
     #endregion
 
     #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+    }
+    
     public override bool isPlayerInView()
     {
         // Determine if the player is in the viewcone.
@@ -240,6 +248,7 @@ public class SniperEnemyAI : EnemyBehaviour
 
         // Return false when player is not in the view angle of the enemy.
         if (horizontalAngle > currentFovHorizontalAngle * 0.5) return false;
+        if (verticalAngle > currentFovVerticalAngle * 0.5) return false;
 
         // Raycast from enemy to the direction of the player with the current view distance.
         if (Physics.Raycast(enemyPosition, playerPosition - enemyPosition, out RaycastHit hit, currentFovRadius))
@@ -252,8 +261,6 @@ public class SniperEnemyAI : EnemyBehaviour
     }
     #endregion
 
-    /*
-    
     #region Debug
     private void OnDrawGizmos()
     {
@@ -278,14 +285,6 @@ public class SniperEnemyAI : EnemyBehaviour
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, aimingFovVerticalAngle / 2, aimingFovRadius);
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -aimingFovVerticalAngle / 2, aimingFovRadius);
         }
-
-        //if (isPlayerInView())
-        //{
-        //    Handles.color = Color.red;
-        //    Handles.DrawLine(transform.position, player.transform.position);
-        //}
     }
     #endregion
-
-   */
 }

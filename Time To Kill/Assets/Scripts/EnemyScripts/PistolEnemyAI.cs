@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-public class PistolEnemyAI : EnemyBehaviour
+public class PistolEnemyAI : EnemyBehaviour, IDamagable
 {
     [Header("Pistoler States")]
     // Idle
@@ -47,11 +47,11 @@ public class PistolEnemyAI : EnemyBehaviour
                 break;
 
             case State.Communicate:
-                AlertState();
+                CommunicateState();
                 break;
 
             case State.Alert:
-                CommunicateState();
+                AlertState();
                 break;
 
             case State.Chase:
@@ -67,7 +67,7 @@ public class PistolEnemyAI : EnemyBehaviour
                 break;
 
             default:
-                Debug.Log("Sniper AI state not found.");
+                Debug.Log("Pistol AI state not found.");
                 break;
         }
     }
@@ -181,6 +181,13 @@ public class PistolEnemyAI : EnemyBehaviour
     private void EnterDie()
     {
         state = State.Die;
+    }
+    #endregion
+
+    #region Support
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
     }
     #endregion
 
