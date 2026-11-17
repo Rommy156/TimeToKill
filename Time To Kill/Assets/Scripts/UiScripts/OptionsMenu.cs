@@ -1,0 +1,203 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class OptionsMenu : MonoBehaviour
+{
+    [Header("Category Buttons")]
+    //[SerializeField] private Button gameplayCategory;
+    [SerializeField] private Button videoCategory;
+    [SerializeField] private Button audioCategory;
+    [SerializeField] private Button controlsCategory;
+    [SerializeField] private Button accessibilityCategory;
+    [SerializeField] private Button resetToDefaultsButton;
+    [SerializeField] private Button revertChangesButton;
+    [SerializeField] private Button applyChangesButton;
+    [SerializeField] private Sprite defaultButtonSprite;
+    [SerializeField] private Sprite clickedButtonSprite;
+
+    [Header("Category Panels")]
+    [SerializeField] private RectTransform gameplayPanel;
+    [SerializeField] private RectTransform videoPanel;
+    [SerializeField] private RectTransform audioPanel;
+    [SerializeField] private RectTransform controlsPanel;
+    [SerializeField] private RectTransform accessibilityPanel;
+    [SerializeField] private RectTransform unsavedChangesPanel;
+
+    [Header("Font Handling")]
+    [SerializeField] private TMP_FontAsset[] fonts;
+    private bool hasFontBeenSet;
+
+    [Header("Debug")]
+    [SerializeField] private Color disabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 0.5f);
+    [SerializeField] private Color enabledColour = new Color(215f / 255f, 215f / 255f, 215f / 255f, 1f);
+    [ReadOnly][SerializeField] private bool hasUnsavedChanges;
+
+    private ModifyPlayerPrefs playerPrefs;
+    [SerializeField] private PauseMenu pauseMenu;
+
+    private void Start()
+    {
+        hasUnsavedChanges = false;
+
+        DisableAllPanels();
+        DisableSaveButtons();
+
+        if (playerPrefs == null) playerPrefs = GetComponent<ModifyPlayerPrefs>();
+
+        hasFontBeenSet = false;
+        SetAllFonts();
+
+        videoPanel.gameObject.SetActive(true);
+    }
+
+    #region Top Bar Buttons
+    public void OnVideoClick()
+    {
+        DisableAllPanels();
+        ResetAllButtons();
+        videoPanel.gameObject.SetActive(true);
+        videoCategory.GetComponent<Image>().sprite = clickedButtonSprite;
+    }
+
+    public void OnAudioClick()
+    {
+        DisableAllPanels();
+        ResetAllButtons();
+        audioPanel.gameObject.SetActive(true);
+        audioCategory.GetComponent<Image>().sprite = clickedButtonSprite;
+    }
+
+    public void OnControlsClick()
+    {
+        DisableAllPanels();
+        ResetAllButtons();
+        controlsPanel.gameObject.SetActive(true);
+        controlsCategory.GetComponent<Image>().sprite = clickedButtonSprite;
+    }
+
+    public void OnAccessibilityClick()
+    {
+        DisableAllPanels();
+        ResetAllButtons();
+        accessibilityPanel.gameObject.SetActive(true);
+        accessibilityCategory.GetComponent<Image>().sprite = clickedButtonSprite;
+    }
+    #endregion
+
+    #region Bottom Bar Buttons
+    public void OnResetChangesClick()
+    {
+        // Ask the user if they are sure they want to reset all settings
+        playerPrefs.ResetAllSettings();
+        DisableSaveButtons();
+    }
+
+    public void OnRevertChangesClick()
+    {
+        playerPrefs.ReadAllSettings();
+        DisableSaveButtons();
+        unsavedChangesPanel.gameObject.SetActive(false);
+    }
+
+    public void OnApplyChangesClick()
+    {
+        playerPrefs.SaveAllSettings();
+        DisableSaveButtons();
+        unsavedChangesPanel.gameObject.SetActive(false);
+    }
+
+    public void OnSettingChanged()
+    {
+        EnableSaveButtons();
+    }
+    #endregion
+
+    #region Unsaved Changes Buttons
+    public void OnCancelClick()
+    {
+        unsavedChangesPanel.gameObject.SetActive(false);
+    }
+    #endregion
+
+    #region Enablers/Disablers
+    private void DisableAllPanels()
+    {
+        //gameplayPanel.gameObject.SetActive(false);
+        videoPanel.gameObject.SetActive(false);
+        audioPanel.gameObject.SetActive(false);
+        controlsPanel.gameObject.SetActive(false);
+        accessibilityPanel.gameObject.SetActive(false);
+    }
+
+    private void ResetAllButtons()
+    {
+        videoCategory.GetComponent<Image>().sprite = defaultButtonSprite;
+        audioCategory.GetComponent<Image>().sprite = defaultButtonSprite;
+        controlsCategory.GetComponent<Image>().sprite = defaultButtonSprite;
+        accessibilityCategory.GetComponent<Image>().sprite = defaultButtonSprite;
+    }
+
+    private void DisableSaveButtons()
+    {
+        // Set opacity of text to half
+        revertChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = disabledColour;
+        applyChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = disabledColour;
+
+        // Disable interactivity of buttons
+        revertChangesButton.interactable = false;
+        applyChangesButton.interactable = false;
+        hasUnsavedChanges = false;
+    }
+
+    private void EnableSaveButtons()
+    {
+        // Set opacity of text to full
+        revertChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = enabledColour;
+        applyChangesButton.GetComponentInChildren<TextMeshProUGUI>().color = enabledColour;
+
+        // Enable interactivity of buttons
+        revertChangesButton.interactable = true;
+        applyChangesButton.interactable = true;
+        hasUnsavedChanges = true;
+    }
+
+    public void HideOptionsMenu()
+    {
+        // Check if there are unsaved changes before closing.
+        // If there are, prompt user to save or revert changes.
+        if (hasUnsavedChanges)
+        {
+            unsavedChangesPanel.gameObject.SetActive(true);
+        }
+        else gameObject.SetActive(false);
+    }
+    #endregion
+
+    #region Font Changer
+    public void OnFontChange()
+    {
+        // Error handling for the first time fonts are loaded.
+        if (!hasFontBeenSet) return;
+
+        var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach(TextMeshProUGUI text in objectsWithText)
+        {
+            text.font = fonts[playerPrefs.GetFont()];
+        }
+    }
+
+    public void SetAllFonts()
+    {
+        var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (TextMeshProUGUI text in objectsWithText)
+        {
+            text.font = fonts[PlayerPrefs.GetInt("font")];
+        }
+        hasFontBeenSet = true;
+    }
+    #endregion
+}
