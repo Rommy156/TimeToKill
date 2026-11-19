@@ -274,6 +274,7 @@ Transform:
   - {fileID: 2138136478}
   - {fileID: 1438442034}
   - {fileID: 1512016751}
+  - {fileID: 500136399}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &241946663
@@ -479,6 +480,37 @@ PrefabInstance:
       addedObject: {fileID: 1498704231}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+--- !u!1 &318729404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 318729405}
+  m_Layer: 0
+  m_Name: waypoint (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &318729405
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318729404}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.72, y: 3.91, z: 5.17}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1651452595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &332498828
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,6 +778,38 @@ MonoBehaviour:
   m_Center: {x: 0, y: -0.025335833, z: 0}
   m_Area: 1
   m_AffectedAgents: ffffffff
+--- !u!1 &500136398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 500136399}
+  m_Layer: 0
+  m_Name: EnemyWaypoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &500136399
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500136398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1651452595}
+  m_Father: {fileID: 116925990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &527221391 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 79299300736829346, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
@@ -2546,6 +2610,37 @@ MonoBehaviour:
   m_Bidirectional: 1
   m_AutoUpdatePosition: 0
   m_Area: 0
+--- !u!1 &1337162443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1337162444}
+  m_Layer: 0
+  m_Name: waypoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1337162444
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1337162443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.19, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1651452595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1429110088
 GameObject:
   m_ObjectHideFlags: 0
@@ -2695,7 +2790,7 @@ GameObject:
   - component: {fileID: 1497775939}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: WallRun
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3069,6 +3164,17 @@ Transform:
   - {fileID: 976909931}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1563921315 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+  m_PrefabInstance: {fileID: 5100221230060449328}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf6086401fa30d499dc7a8687b655ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PistolEnemyAI
 --- !u!1 &1595372083
 GameObject:
   m_ObjectHideFlags: 0
@@ -3126,6 +3232,54 @@ MonoBehaviour:
   m_Bidirectional: 1
   m_AutoUpdatePosition: 0
   m_Area: 0
+--- !u!1 &1651452594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1651452595}
+  - component: {fileID: 1651452596}
+  m_Layer: 0
+  m_Name: WaypointStorage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1651452595
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651452594}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.16999996, z: -0.04}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1337162444}
+  - {fileID: 1931605997}
+  - {fileID: 318729405}
+  m_Father: {fileID: 500136399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1651452596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651452594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8693875245a1cf47956e9d8cfb0f124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaypointViewer
+  waypointColour: 0
 --- !u!1 &1696237967
 GameObject:
   m_ObjectHideFlags: 0
@@ -3166,7 +3320,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1706141788}
-  - component: {fileID: 1706141789}
   - component: {fileID: 1706141790}
   m_Layer: 0
   m_Name: Timer
@@ -3190,18 +3343,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 75917099}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1706141789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1706141787}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9034ead79828b814a89c2a1c0abe84b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Timer
 --- !u!114 &1706141790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3219,9 +3360,9 @@ MonoBehaviour:
   timerImage: {fileID: 793204293}
   aFound: 0
   artifactText: {fileID: 0}
-  normalSprite: {fileID: 0}
-  warningSprite: {fileID: 0}
-  criticalSprite: {fileID: 0}
+  normalSprite: {fileID: -1019889285, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
+  warningSprite: {fileID: -1604932909, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
+  criticalSprite: {fileID: -1605867114, guid: bfcb14c3ac01b074dbfb45d2773b8971, type: 3}
   warningTime: 30
   criticalTime: 10
   gameOverManager: {fileID: 0}
@@ -3306,6 +3447,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1931605996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1931605997}
+  m_Layer: 0
+  m_Name: waypoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1931605997
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1931605996}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.05, y: 0, z: -9.84}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1651452595}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2037275610
 GameObject:
@@ -3472,7 +3644,11 @@ PrefabInstance:
       objectReference: {fileID: 1777358996}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: showViewCone
-      value: 1
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: alertTimerStart
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: defaultFovVerticalAngle
@@ -3487,6 +3663,10 @@ PrefabInstance:
       value: 257
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -3495,20 +3675,40 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1563921315}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1706141790}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GetPlayerLocation
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: RewardEnemyKill
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PistolEnemyAI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameTimer, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 3246348957663810931, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -3554,6 +3754,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5535525272634366685, guid: 94bc21bcfb8e8814aa9605b00df47635, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 18ce9aecd6b5d4a42b2d494eb74c7f66, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3633,9 +3837,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 116925990}
     m_Modifications:
     - target: {fileID: 2219480456093854862, guid: d372699511f6b954f971db5f59c69463, type: 3}
+      propertyPath: alertTimerStart
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2219480456093854862, guid: d372699511f6b954f971db5f59c69463, type: 3}
+      propertyPath: timeBetweenShots
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2219480456093854862, guid: d372699511f6b954f971db5f59c69463, type: 3}
+      propertyPath: patrolWaypointStorage
+      value: 
+      objectReference: {fileID: 1651452595}
+    - target: {fileID: 2219480456093854862, guid: d372699511f6b954f971db5f59c69463, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1706141789}
+      objectReference: {fileID: 0}
     - target: {fileID: 4141296593545333645, guid: d372699511f6b954f971db5f59c69463, type: 3}
       propertyPath: m_Name
       value: RifleEnemy
@@ -3743,7 +3959,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5635784389475495725, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: showViewCone
@@ -3758,13 +3974,45 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
-      propertyPath: timeBetweenShots
-      value: 0.2
+      propertyPath: alertTimerStart
+      value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: timeBetweenShots
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: distanceToWaypoint
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1563921315}
     - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1706141789}
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GetPlayerLocation
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PistolEnemyAI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
+      propertyPath: OnSeePlayer.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3833,7 +4081,7 @@ PrefabInstance:
     - target: {fileID: 6787837037831501870, guid: fcabf6b9c3117b845b6979c1636a4754, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1706141789}
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
     m_RemovedGameObjects: []

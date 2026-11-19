@@ -9,13 +9,18 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
     [ReadOnly][SerializeField] private float idleTimer;
 
     // Communicate
+    private Vector3 alertedPlayerLocation;
+    private bool hasPlayerBeenSeen;
 
     // Shoot
     [SerializeField][Range(0, 5)] private float maxInaccuracy;
     [SerializeField][Range(0, 10)] private float timeBetweenShots;
     private float shotTimer;
 
-    enum State { Idle, Communicate, Alert, Chase, Shoot, Die}
+    // Chase
+    [SerializeField][Range(0, 3)] private float distanceToWaypoint;
+
+    enum State { Idle, Communicate, Alert, Chase, Shoot, Die }
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
@@ -96,19 +101,21 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
     private void EnterCommunicate()
     {
         state = State.Communicate;
+        hasPlayerBeenSeen = false;
     }
 
     private void CommunicateState()
     {
         // When the player can be seen, enter AlertState and exit CommunicateState.
-        if (isPlayerInView()) 
-        { 
+        if (isPlayerInView())
+        {
             EnterAlert();
             return;
         }
 
-        // If close enough to current waypoint, enter IdleState.
-        EnterIdle();
+        // If another enemy has seen the player, 
+        // enter ChaseState.
+        if (hasPlayerBeenSeen) EnterChase();
     }
 
     private void EnterAlert()
@@ -124,25 +131,44 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
         if (isPlayerInView()) alertTimer += Time.deltaTime;
         else alertTimer -= Time.deltaTime;
 
-        // Enter the IdleState if the alert timer runs out.
-        if (alertTimer <= 0) EnterIdle();
+        // Enter the CommunicateState if the alert timer runs out.
+        if (alertTimer <= 0) EnterCommunicate();
         // Enter the ChaseState if the alert timer reaches the threshold.
-        else if (alertTimer >= 10) EnterChase();
+        else if (alertTimer >= 4.5f) EnterShoot();
     }
 
     private void EnterChase()
     {
         state = State.Chase;
+
+        // Run towards the player location
+        agent.SetDestination(alertedPlayerLocation);
     }
 
     private void ChaseState()
     {
-        EnterAlert();
+        // If the enemy sees the player while running towards them, stop moving and enter AlertState.
+        if (isPlayerInView())
+        {
+            EnterAlert();
+            agent.SetDestination(transform.position);
+            return;
+        }
+
+        // If the enemy gets to the location where the player was and
+        // does not see them, enter CommunicateState.
+        if (Vector3.Distance(transform.position, alertedPlayerLocation) <= distanceToWaypoint)
+        {
+            EnterCommunicate();
+        }
     }
 
     private void EnterShoot()
     {
         state = State.Shoot;
+
+        // Let pistol enemies know the player has been seen.
+        OnSeePlayer?.Invoke(player.transform.position);
     }
 
     private void ShootState()
@@ -170,8 +196,8 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
 
                 if (hit.collider.gameObject.name == "Player")
                 {
-                    // If yes then simple teleport
-                    //respawnPoint.RespawnPlayer();
+                    // Remove time when hitting the player.
+                    gameTimer.RemoveTimer(damage);
                 }
             }
         }
@@ -189,9 +215,16 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
     {
         health -= damage;
     }
+
+    public void GetPlayerLocation(Vector3 location)
+    {
+        alertedPlayerLocation = location;
+        hasPlayerBeenSeen = true;
+    }
     #endregion
 
     #region Debug
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         // Draw the default viewcone of the agent.
@@ -204,6 +237,13 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, defaultFovVerticalAngle / 2, defaultFovRadius);
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -defaultFovVerticalAngle / 2, defaultFovRadius);
         }
+
+        if (state == State.Chase)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(alertedPlayerLocation, 1);
+        }
     }
+#endif
     #endregion
 }

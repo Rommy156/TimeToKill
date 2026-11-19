@@ -121,6 +121,9 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     private void EnterShoot()
     {
         state = State.Shoot;
+
+        // Let pistol enemies know the player has been seen.
+        OnSeePlayer?.Invoke(player.transform.position);
     }
 
     private void ShootState()

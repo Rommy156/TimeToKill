@@ -20,7 +20,7 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     // Heal
     [SerializeField][Range(0, 10)] private float healDistance;
 
-    enum State { Idle, Wander, Alert, Bite, Flee, Heal, Die}
+    enum State { Idle, Wander, Alert, Bite, Flee, Heal, Die }
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
@@ -137,8 +137,8 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     private void WanderState()
     {
         // When the player can be seen, enter AlertState and exit WanderState.
-        if (isPlayerInView()) 
-        { 
+        if (isPlayerInView())
+        {
             EnterAlert();
             return;
         }
@@ -196,7 +196,7 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     private void HealState()
     {
         // Return to Fleeing if the enemy can see the player close to them.
-        if (isPlayerInView() && Vector3.Distance(transform.position, player.transform.position) <=healDistance)
+        if (isPlayerInView() && Vector3.Distance(transform.position, player.transform.position) <= healDistance)
         {
             EnterFlee();
             return;
@@ -225,6 +225,7 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     #endregion
 
     #region Debug
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         // Draw the default viewcone of the agent.
@@ -240,5 +241,6 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
 
         Gizmos.DrawWireSphere(spawnPoint, 15);
     }
+#endif
     #endregion
 }
