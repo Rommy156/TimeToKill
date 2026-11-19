@@ -35,6 +35,7 @@ public class LeverInteract : MonoBehaviour
         if (!playerInRange || activated)
         {
             return;
+            
         }    
             
         // Checks in the interaction button was prerssed this frame
@@ -70,21 +71,22 @@ public class LeverInteract : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Checks if the object that entered the trigger has a CharacterController (Aka the player)
-        CharacterController player = other.GetComponentInParent<CharacterController>();
-        
-        // If a player was found then they are close enough to use the lever
-        playerInRange = true;
+        if (other.gameObject.tag == "Player")
+        {
+            // If a player was found then they are close enough to use the lever
+            playerInRange = true;
+        }
+   
         
     }
 
-
     private void OnTriggerExit(Collider other)
     {
-        // Checks if the object leaving the trigger has a CharacterController (Aka the player)
-        CharacterController player = other.GetComponentInParent<CharacterController>();
-
-        // If it was the player then they are no longer close enough to use the lever
-        playerInRange = false;
+        if (other.gameObject.tag == "Player")
+        {
+            // If it was the player then they are no longer close enough to use the lever
+            playerInRange = false;
+        }
+ 
     }
 }
