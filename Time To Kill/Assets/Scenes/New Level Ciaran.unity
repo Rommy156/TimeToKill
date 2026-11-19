@@ -1835,6 +1835,11 @@ Transform:
   - {fileID: 1499142699}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!143 &584238635 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 4123876622944464952, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  m_PrefabInstance: {fileID: 797211546}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &788529715
 GameObject:
   m_ObjectHideFlags: 0
@@ -1959,7 +1964,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7236919609487572239, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 972348984}
   m_SourcePrefab: {fileID: 100100000, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
 --- !u!1 &825334172
 GameObject:
@@ -2302,6 +2310,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &972348979 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7236919609487572239, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  m_PrefabInstance: {fileID: 797211546}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &972348984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972348979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef8a39115c4e05645be808a265a0776f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedBasedFOV
+  playerController: {fileID: 584238635}
+  useDynamicFOV: 1
+  idleFOVReduction: 14
+  speedForFullFOV: 8
+  transitionTime: 0.3
 --- !u!1 &1183046403
 GameObject:
   m_ObjectHideFlags: 0
