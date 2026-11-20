@@ -145,7 +145,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 1.2107, y: 1.31, z: -0.22218001}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.5495, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8467512434237361980}
@@ -306,6 +306,9 @@ MonoBehaviour:
   player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
   gameTimer: {fileID: 0}
   OnEnemyDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSeePlayer:
     m_PersistentCalls:
       m_Calls: []
   aimingFovHorizontalAngle: 15
