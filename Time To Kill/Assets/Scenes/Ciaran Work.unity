@@ -3172,9 +3172,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 279816220440162703, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7172285089345893308, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 8099468786163872328, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9038747482116548683, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
       propertyPath: m_Pivot.x
