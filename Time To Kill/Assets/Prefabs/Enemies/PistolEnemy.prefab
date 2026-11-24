@@ -267,7 +267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PistolEnemyAI
   health: 2
-  damage: 0
+  damage: 1
   defaultFovHorizontalAngle: 136
   defaultFovVerticalAngle: 100
   defaultFovRadius: 13

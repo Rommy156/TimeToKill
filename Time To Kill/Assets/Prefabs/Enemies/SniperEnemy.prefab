@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SniperEnemyAI
   health: 2
-  damage: 0
+  damage: 5
   defaultFovHorizontalAngle: 105
   defaultFovVerticalAngle: 75
   defaultFovRadius: 20
@@ -311,6 +311,7 @@ MonoBehaviour:
   OnSeePlayer:
     m_PersistentCalls:
       m_Calls: []
+  bulletStorage: {fileID: 0}
   aimingFovHorizontalAngle: 15
   aimingFovVerticalAngle: 10
   aimingFovRadius: 50
