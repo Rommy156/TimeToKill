@@ -2173,7 +2173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeToKillVisualSettings
   shaderLook: {fileID: 11400000, guid: 87c38561192fc1a46b4e8b67e4baa7ed, type: 2}
-  customFilters: {fileID: 11400000, guid: 75df7b6b48b131f49b18c4590217a92b, type: 2}
+  customFilters: {fileID: 0}
 --- !u!114 &103044743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4446,7 +4446,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 101
   m_TargetDisplay: 0
 --- !u!224 &224136000
 RectTransform:
@@ -5497,7 +5497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb2ed2dacc4d1a643a2b8247c2e7f612, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTimer
-  startingTime: 120
+  startingTime: 180
   timerText: {fileID: 21987263}
   timerImage: {fileID: 146217102}
   aFound: 0
@@ -11086,11 +11086,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: walkSpeed
-      value: 6
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      propertyPath: jumpHeight
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: sprintSpeed
-      value: 8
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 351637431640224733, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: fovChangeSpeed
@@ -11159,6 +11163,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2143911063}
+    - targetCorrespondingSourceObject: {fileID: 7236919609487572239, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 714366120}
   m_SourcePrefab: {fileID: 100100000, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
 --- !u!1 &706987402
 GameObject:
@@ -11250,6 +11257,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1454517672}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!1 &714366118 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7236919609487572239, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  m_PrefabInstance: {fileID: 692178691}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &714366120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714366118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef8a39115c4e05645be808a265a0776f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedBasedFOV
+  playerController: {fileID: 2143911050}
+  useDynamicFOV: 1
+  idleFOVReduction: 14
+  speedForFullFOV: 8
+  transitionTime: 0.3
 --- !u!1 &735000608
 GameObject:
   m_ObjectHideFlags: 0
@@ -15096,7 +15125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 895042774981950081, guid: e4b82399b338a3949a617ae0387645c8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.66
+      value: -5.78
       objectReference: {fileID: 0}
     - target: {fileID: 895042774981950081, guid: e4b82399b338a3949a617ae0387645c8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -27399,6 +27428,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lever
       objectReference: {fileID: 0}
+    - target: {fileID: 5923977505854404397, guid: dc3e84f037856d145b87e194bb0a691d, type: 3}
+      propertyPath: m_TagString
+      value: Lever
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32089,7 +32122,7 @@ MeshCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -32099,7 +32132,7 @@ MeshCollider:
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
-  m_CookingOptions: 30
+  m_CookingOptions: -1
   m_Mesh: {fileID: 8733429697405204941, guid: 675324c525072c34db40a52bb21560e2, type: 3}
 --- !u!23 &1919874366
 MeshRenderer:
@@ -32123,7 +32156,7 @@ MeshRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 4dfa527c4d1aa9e4d8fbc5a0365646ee, type: 2}
