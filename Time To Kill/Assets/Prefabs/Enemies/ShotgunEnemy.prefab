@@ -268,9 +268,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShotgunEnemy
   health: 0
   damage: 0
-  defaultFovHorizontalAngle: 0
-  defaultFovVerticalAngle: 0
-  defaultFovRadius: 0
+  defaultFovHorizontalAngle: 72
+  defaultFovVerticalAngle: 85
+  defaultFovRadius: 25
   agent: {fileID: 0}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   alertPosition: {x: 0, y: 0, z: 0}
@@ -281,12 +281,18 @@ MonoBehaviour:
   OnEnemyDeath:
     m_PersistentCalls:
       m_Calls: []
+  OnSeePlayer:
+    m_PersistentCalls:
+      m_Calls: []
+  bulletStorage: {fileID: 0}
   idleTimerStart: 0
   idleTimer: 0
-  maxInaccuracy: 0
-  timeBetweenShots: 0
+  bullet: {fileID: 1773411807194104465, guid: af578052b25d90b4181d4fca283ec8fb, type: 3}
+  bulletAmount: 10
+  maxInaccuracy: 1
+  timeBetweenShots: 2
   state: 0
-  shotMarker: {fileID: 0}
+  shotMarker: {fileID: 4871042106234292448, guid: ae154f47a12f89a48ac2243d8f3d1445, type: 3}
   showViewCone: 0
 --- !u!114 &2986238963384422689
 MonoBehaviour:

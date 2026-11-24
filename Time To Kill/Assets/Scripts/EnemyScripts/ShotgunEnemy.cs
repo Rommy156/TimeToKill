@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 public class ShotgunEnemy : EnemyBehaviour, IDamagable
@@ -12,6 +13,8 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     // Surprise
 
     // Shoot
+    [SerializeField] private GameObject bullet;
+    [SerializeField][Range(1, 10)] private int bulletAmount;
     [SerializeField][Range(0, 5)] private float maxInaccuracy;
     [SerializeField][Range(0, 10)] private float timeBetweenShots;
     private float shotTimer;
@@ -85,7 +88,10 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
 
     private void IdleState()
     {
-
+        if (isPlayerInView())
+        {
+            EnterShoot();
+        }
     }
 
     private void EnterAlert()
@@ -128,7 +134,43 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
 
     private void ShootState()
     {
+        // Shoot at the player while they are in view.
+        // Accuracy is based on a given variable.
+        if (isPlayerInView())
+        {
+            // Shoot based on a timer
+            if (shotTimer > 0)
+            {
+                shotTimer -= Time.deltaTime;
+                return;
+            }
+            shotTimer = timeBetweenShots;
 
+            // Shoot a bunch of bullets to emulate a shotgun.
+            for (int i = 0; i < bulletAmount; i++)
+            {
+                // Create an inaccurate shot
+                float randomX = Random.Range(-maxInaccuracy, maxInaccuracy);
+                float randomY = Random.Range(-maxInaccuracy, maxInaccuracy);
+                Vector3 shotInnaccuracy = new Vector3(randomX, randomY, 0);
+
+                // Shoot a projectile bullet.
+                Instantiate(bullet, transform.position, Quaternion.LookRotation(player.transform.position - transform.position + shotInnaccuracy), bulletStorage.transform);
+                bullet.GetComponent<EnemyBullet>().SetDamage(damage);
+
+                // Random hitscan shot
+                //if (Physics.Raycast(transform.position, player.transform.position - transform.position + shotInnaccuracy, out RaycastHit hit))
+                //{
+                //    Instantiate(shotMarker, hit.point, Quaternion.identity);
+
+                //    if (hit.collider.gameObject.name == "Player")
+                //    {
+                //        // Remove time when hitting the player.
+                //        gameTimer.RemoveTimer(damage);
+                //    }
+                //}
+            }
+        }
     }
 
     private void EnterRecovery()
@@ -155,6 +197,20 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     #endregion
 
     #region Debug
-
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        // Draw the default viewcone of the agent.
+        if (showViewCone == DrawDebug.Default)
+        {
+            // Yellow color
+            Handles.color = new Color(255f / 255f, 252f / 255f, 0f / 255f, 0.25f);
+            Handles.DrawSolidArc(transform.position, Vector3.up, transform.forward, defaultFovHorizontalAngle / 2, defaultFovRadius);
+            Handles.DrawSolidArc(transform.position, Vector3.up, transform.forward, -defaultFovHorizontalAngle / 2, defaultFovRadius);
+            Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, defaultFovVerticalAngle / 2, defaultFovRadius);
+            Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -defaultFovVerticalAngle / 2, defaultFovRadius);
+        }
+    }
+#endif
     #endregion
 }
