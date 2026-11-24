@@ -13,6 +13,7 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
     private bool hasPlayerBeenSeen;
 
     // Shoot
+    [SerializeField] private GameObject bullet;
     [SerializeField][Range(0, 5)] private float maxInaccuracy;
     [SerializeField][Range(0, 10)] private float timeBetweenShots;
     private float shotTimer;
@@ -190,16 +191,21 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
             float randomY = Random.Range(-maxInaccuracy, maxInaccuracy);
             Vector3 shotInnaccuracy = new Vector3(randomX, randomY, 0);
 
-            if (Physics.Raycast(transform.position, player.transform.position - transform.position + shotInnaccuracy, out RaycastHit hit))
-            {
-                Instantiate(shotMarker, hit.point, Quaternion.identity);
+            // Shoot a projectile bullet.
+            Instantiate(bullet, transform.position, Quaternion.LookRotation(player.transform.position - transform.position + shotInnaccuracy), bulletStorage.transform);
+            bullet.GetComponent<EnemyBullet>().SetDamage(damage);
 
-                if (hit.collider.gameObject.name == "Player")
-                {
-                    // Remove time when hitting the player.
-                    gameTimer.RemoveTimer(damage);
-                }
-            }
+            // Random hitscan shot
+            //if (Physics.Raycast(transform.position, player.transform.position - transform.position + shotInnaccuracy, out RaycastHit hit))
+            //{
+            //    Instantiate(shotMarker, hit.point, Quaternion.identity);
+
+            //    if (hit.collider.gameObject.name == "Player")
+            //    {
+            //        // Remove time when hitting the player.
+            //        gameTimer.RemoveTimer(damage);
+            //    }
+            //}
         }
         else EnterChase();
     }

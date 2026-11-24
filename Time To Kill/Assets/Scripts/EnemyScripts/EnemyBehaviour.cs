@@ -28,6 +28,7 @@ public class EnemyBehaviour : MonoBehaviour
     public GameTimer gameTimer;
     public UnityEvent OnEnemyDeath;
     public UnityEvent<Vector3> OnSeePlayer;
+    public GameObject bulletStorage;
 
     #region States
     public void DieState()
@@ -56,6 +57,9 @@ public class EnemyBehaviour : MonoBehaviour
 
         // Get the game timer if not assigned.
         if (gameTimer == null) gameTimer = Object.FindFirstObjectByType<GameTimer>();
+
+        // Get the bullet storage if not assigned.
+        if (bulletStorage == null) bulletStorage = GameObject.Find("BulletStorage");
     }
 
     public virtual bool isPlayerInView()

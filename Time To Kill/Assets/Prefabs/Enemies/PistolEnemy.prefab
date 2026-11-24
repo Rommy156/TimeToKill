@@ -293,10 +293,15 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnSeePlayer:
+    m_PersistentCalls:
+      m_Calls: []
   idleTimerStart: 0
   idleTimer: 0
+  bullet: {fileID: 1773411807194104465, guid: af578052b25d90b4181d4fca283ec8fb, type: 3}
   maxInaccuracy: 0
   timeBetweenShots: 0
+  distanceToWaypoint: 0
   state: 0
   shotMarker: {fileID: 4871042106234292448, guid: ae154f47a12f89a48ac2243d8f3d1445, type: 3}
   showViewCone: 1
