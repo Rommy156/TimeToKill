@@ -1197,7 +1197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2106822163800375414, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: distToSprintLocation
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2106822163800375414, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: defaultFovHorizontalAngle
@@ -3059,7 +3059,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5635784389475495725, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.size

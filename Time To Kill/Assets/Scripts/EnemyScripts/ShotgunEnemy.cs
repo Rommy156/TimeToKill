@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class ShotgunEnemy : EnemyBehaviour, IDamagable
 {
@@ -7,6 +8,7 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     // Idle
     [SerializeField][Range(0, 10)] private float idleTimerStart;
     [ReadOnly][SerializeField] private float idleTimer;
+    private Vector3 spawnPosition;
 
     // Sprint
     [SerializeField][Range(0, 10)] private float distToSprintLocation;
@@ -49,6 +51,7 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
 
         hasSurprised = false;
         isRecovering = false;
+        spawnPosition = transform.position;
     }
 
     void Update()
@@ -97,13 +100,16 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     private void EnterIdle()
     {
         state = State.Idle;
+        agent.destination = transform.position;
+        //transform.rotation = Quaternion.Lerp(transform.rotation, initialRotation, 1f);
+        transform.rotation = initialRotation;
     }
 
     private void IdleState()
     {
         if (isPlayerInView())
         {
-            if (hasSurprised) EnterShoot();
+            if (hasSurprised) EnterSprint();
             else EnterSurprise();
         }
     }
@@ -123,6 +129,12 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
         if (alertTimer <= 0)
         {
             // Return to start position, then enter Idle.
+            agent.destination = spawnPosition;
+            if (Vector3.Distance(transform.position, spawnPosition) <= 1f)
+            {
+                EnterIdle();
+                return;
+            }
         }
     }
 
@@ -143,7 +155,7 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
             return;
         }
         
-        
+        // Surprise!
     }
 
     private void EnterSprint()
@@ -153,12 +165,19 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
 
         transform.LookAt(player.transform);
 
+        // Get the difference between the player and enemy Y value;
+        float verticalDistance = transform.position.y - player.transform.position.y;
+        Vector3 startPosition = new Vector3(transform.position.x, transform.position.y + verticalDistance, transform.position.z);
+
         // Shoot a raycast forward until it hits something.
         // Then, quickly run towards the hit point.
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit))
+        if (Physics.Raycast(startPosition, transform.forward, out RaycastHit rayHit))
         {
-            sprintLocation = hit.point;
-            agent.destination = sprintLocation;
+            if (NavMesh.SamplePosition(rayHit.point, out NavMeshHit navHit, 5f, NavMesh.AllAreas))
+            {
+                sprintLocation = navHit.position;
+                agent.destination = sprintLocation;
+            }
         }
     }
 
@@ -225,6 +244,7 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
                 //}
             }
         }
+        else EnterAlert();
     }
 
     private void EnterRecovery()

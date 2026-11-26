@@ -178,6 +178,8 @@ public class PistolEnemyAI : EnemyBehaviour, IDamagable
         // Accuracy is based on a given variable.
         if (isPlayerInView())
         {
+            transform.LookAt(player.transform.position);
+
             // Shoot based on a timer
             if (shotTimer > 0)
             {
