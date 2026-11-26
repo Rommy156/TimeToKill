@@ -7,7 +7,7 @@ public class EnemyBehaviour : MonoBehaviour
 {
     [Header("Enemy Stats")]
     public int health;
-    public int damage;
+    public float damage;
 
     [Range(0, 360)] public int defaultFovHorizontalAngle;
     [Range(0, 360)] public int defaultFovVerticalAngle;
@@ -20,13 +20,15 @@ public class EnemyBehaviour : MonoBehaviour
     [Header("States")]
     // Alert
     [ReadOnly] public Vector3 alertPosition;
-    [Range(0, 50)] public float alertTimerStart;
+    [Range(0, 5)] public float alertTimerStart;
     [ReadOnly] public float alertTimer;
 
     [Header("Links")]
     public GameObject player;
     public GameTimer gameTimer;
     public UnityEvent OnEnemyDeath;
+    public UnityEvent<Vector3> OnSeePlayer;
+    public GameObject bulletStorage;
 
     #region States
     public void DieState()
@@ -55,6 +57,9 @@ public class EnemyBehaviour : MonoBehaviour
 
         // Get the game timer if not assigned.
         if (gameTimer == null) gameTimer = Object.FindFirstObjectByType<GameTimer>();
+
+        // Get the bullet storage if not assigned.
+        if (bulletStorage == null) bulletStorage = GameObject.Find("BulletStorage");
     }
 
     public virtual bool isPlayerInView()

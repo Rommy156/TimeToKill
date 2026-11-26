@@ -72,6 +72,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         if (canvasScaler == null) canvasScaler = GameObject.Find("Canvas").GetComponent<CanvasScaler>();
         // Get all values of PlayerPrefs.
         ReadAllSettings();
+        gameObject.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
         gameObject.SetActive(false);
     }
 

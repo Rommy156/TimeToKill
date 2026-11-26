@@ -145,7 +145,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 1.2107, y: 1.31, z: -0.22218001}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.5495, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8467512434237361980}
@@ -270,7 +270,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 20
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -294,20 +294,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SniperEnemyAI
   health: 2
-  damage: 0
+  damage: 5
   defaultFovHorizontalAngle: 105
   defaultFovVerticalAngle: 75
   defaultFovRadius: 20
   agent: {fileID: 5221542051703375751}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   alertPosition: {x: 0, y: 0, z: 0}
-  alertTimerStart: 8
+  alertTimerStart: 5
   alertTimer: 0
   player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
   gameTimer: {fileID: 0}
   OnEnemyDeath:
     m_PersistentCalls:
       m_Calls: []
+  OnSeePlayer:
+    m_PersistentCalls:
+      m_Calls: []
+  bulletStorage: {fileID: 0}
   aimingFovHorizontalAngle: 15
   aimingFovVerticalAngle: 10
   aimingFovRadius: 50
@@ -317,6 +321,8 @@ MonoBehaviour:
   aimTimerStart: 3
   aimTimer: 0
   weapon: {fileID: 7976208941423749151}
+  shootGracePeriod: 1
+  shootGraceTimer: 0
   recoveryTimerStart: 3
   recoveryTimer: 0
   state: 0

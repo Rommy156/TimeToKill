@@ -8,25 +8,27 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     [SerializeField][Range(0, 360)] private int aimingFovVerticalAngle;
     [SerializeField][Range(0, 100)] private int aimingFovRadius;
 
-    [ReadOnly][SerializeField] private int currentFovHorizontalAngle;
-    [ReadOnly][SerializeField] private int currentFovVerticalAngle;
-    [ReadOnly][SerializeField] private int currentFovRadius;
+    [SerializeField][ReadOnly] private int currentFovHorizontalAngle;
+    [SerializeField][ReadOnly] private int currentFovVerticalAngle;
+    [SerializeField][ReadOnly] private int currentFovRadius;
 
     [Header("Sniper States")]
     // Aim
     [SerializeField][Range(0, 50)] private float aimTimerStart;
-    [ReadOnly][SerializeField] private float aimTimer;
+    [SerializeField][ReadOnly] private float aimTimer;
     [SerializeField] private GameObject weapon;
 
     // Shoot
     private Vector3 shootPosition;
+    [SerializeField][Range(0, 3)] private float shootGracePeriod;
+    [SerializeField][ReadOnly] private float shootGraceTimer;
 
     // Recovery
     [SerializeField][Range(0, 50)] private float recoveryTimerStart;
-    [ReadOnly][SerializeField] private float recoveryTimer;
+    [SerializeField][ReadOnly] private float recoveryTimer;
 
     enum State { Idle, Alert, Aim, Shoot, Recovery, Die }
-    [ReadOnly][SerializeField] private State state;
+    [SerializeField][ReadOnly] private State state;
 
     [Header("Debug")]
     [SerializeField] private GameObject shotMarker;
@@ -95,14 +97,12 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     private void EnterIdle()
     {
         state = State.Idle;
-        //transform.rotation = initialRotation;
+        transform.rotation = initialRotation;
     }
 
     private void IdleState()
     {
         // Play idle animation.
-
-        // Does not move while idle.
 
         // Enters AlertState when player is seen or heard.
         if (isPlayerInView()) EnterAlert();
@@ -131,7 +131,7 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
         // Enters Idle when alert timer reaches zero.
         if (alertTimer <= 0) EnterIdle();
         // Enters Aim when alert timer reaches ten.
-        else if (alertTimer >= 10) EnterAim();
+        else if (alertTimer >= 4.5f) EnterAim();
     }
 
     private void EnterAim()
@@ -144,6 +144,9 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
         currentFovHorizontalAngle = aimingFovHorizontalAngle;
         currentFovVerticalAngle = aimingFovVerticalAngle;
         currentFovRadius = aimingFovRadius;
+
+        // Let pistol enemies know the player has been seen.
+        OnSeePlayer?.Invoke(player.transform.position);
     }
 
     private void AimState()
@@ -168,10 +171,15 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     {
         state = State.Shoot;
         shootPosition = player.transform.position;
+        shootGraceTimer = shootGracePeriod;
     }
 
     private void ShootState()
     {
+        // Wait a moment before shooting so the player has time to dodge.
+        shootGraceTimer -= Time.deltaTime;
+        if (shootGraceTimer > 0) return;
+
         // Shoot at the saved player location.
         if (Physics.Raycast(transform.position, shootPosition - transform.position, out RaycastHit hit))
         {
@@ -181,7 +189,7 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
             {
                 // If yes then simple teleport
                 //respawnPoint.RespawnPlayer();
-                gameTimer.RemoveTimer(5f);
+                gameTimer.RemoveTimer(damage);
             }
         }
 
@@ -221,7 +229,7 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     {
         health -= damage;
     }
-    
+
     public override bool isPlayerInView()
     {
         // Determine if the player is in the viewcone.
@@ -262,6 +270,7 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     #endregion
 
     #region Debug
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         // Draw the default viewcone of the agent.
@@ -286,5 +295,6 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -aimingFovVerticalAngle / 2, aimingFovRadius);
         }
     }
+#endif
     #endregion
 }
