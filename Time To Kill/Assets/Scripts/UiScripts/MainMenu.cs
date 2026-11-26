@@ -5,6 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private RectTransform optionsPanel;
     [SerializeField] private RectTransform creditsPanel;
+    [SerializeField] private RectTransform levelSelectPanel;
 
     private void Start()
     {
@@ -13,8 +14,8 @@ public class MainMenu : MonoBehaviour
 
     public void OnClickPlay()
     {
-        // Start the tutorial
-        //SceneManager.LoadScene();
+        // Enable the level select
+        levelSelectPanel.gameObject.SetActive(true);
     }
 
     public void OnClickOptions()
