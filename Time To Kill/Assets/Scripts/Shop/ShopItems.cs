@@ -14,10 +14,13 @@ public class ShopItem : ScriptableObject
 
     [Tooltip("Ignored for consumables, which are always stocked.")]
     public SpawnChance spawnChance = SpawnChance.Medium;
+    //duygu's change
+    [Tooltip("Cost in artifact currency")]
+    [Min(0)] public float cost = 500f;
 
-    [Tooltip("Cost in seconds of time.")]
-    [Min(0)] public float cost = 10f;
-
+    //[Tooltip("Cost in seconds of time.")]
+    //[Min(0)] public float cost = 10f;
+    //end
     public Sprite icon;
 
     public GameObject gameObject;

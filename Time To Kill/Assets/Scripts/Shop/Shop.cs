@@ -313,6 +313,12 @@ public class Shop : MonoBehaviour
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        //Duygu's changes - currency is only available for current level's shop
+        if(ArtifactCounter.Instance != null)
+        {
+            ArtifactCounter.Instance.ResetForNextLevel();
+        }
+        //END
 
         if (playerInRange && interactPrompt) interactPrompt.SetActive(true);
         onShopClosed?.Invoke();
@@ -374,9 +380,24 @@ public class Shop : MonoBehaviour
         if (slot.soldOut) { Fail("SOLD OUT"); return; }
         if (slot.item == null) { Fail("ITEM UNAVAILABLE"); return; }
 
-        TimeWallet wallet = TimeWallet.Instance;
-        if (wallet == null) { Debug.LogError("Shop: no TimeWallet in scene."); return; }
-        if (!wallet.TrySpend(slot.item.cost)) { Fail("NOT ENOUGH TIME"); return; }
+        //duygu's changes
+
+        // TimeWallet wallet = TimeWallet.Instance;
+        //if (wallet == null) { Debug.LogError("Shop: no TimeWallet in scene."); return; }
+        //if (!wallet.TrySpend(slot.item.cost)) { Fail("NOT ENOUGH TIME"); return; }
+        ArtifactCounter counter = ArtifactCounter.Instance;
+        if ((counter==null))
+        {
+            Debug.LogError("Shop: no artifact counter in scene", this);
+            return;
+        }
+        int itemCost = Mathf.CeilToInt(slot.item.cost);
+        if (!counter.TrySpend(itemCost))
+        {
+            Fail("NOT ENOUGH ARTIFACTS");
+            return;
+        }
+        //END
 
         // Weapons and upgrades are one per shop; consumables stay in stock.
         if (slot.item.type != ShopItemType.Consumable) slot.soldOut = true;
@@ -432,7 +453,11 @@ public class Shop : MonoBehaviour
             else
                 label.text = s.soldOut
                     ? $"{s.code}  {s.item.itemName}  SOLD OUT"
-                    : $"{s.code}  {s.item.itemName}  {s.item.cost:0}s";
+                    
+                  //Duygu's change
+                  //  : $"{s.code}  {s.item.itemName}  {s.item.cost:0}s";
+                  : $"{s.code}{s.item.itemName}{s.item.cost:0}c";
+            //END
 
             Sprite itemSprite = hasItem ? s.item.icon : null;
             Color tint = hasItem && s.soldOut ? soldOutIconTint : iconTint;
@@ -592,15 +617,33 @@ public class Shop : MonoBehaviour
             SetBar($"{typed}  >  NO ITEM", barInvalid);
             return;
         }
-
-        string line = $"{typed}  >  {slot.item.itemName}  ({slot.item.cost:0}s)";
+        //DUYGU'S CHANGES
+        // duygu's changes
+        int itemCost = Mathf.CeilToInt(slot.item.cost);
+        string line = $"{typed}  >  {slot.item.itemName}  ({itemCost} C)";
 
         if (slot.soldOut)
+        {
             SetBar(line + "  SOLD OUT", barInvalid);
-        else if (TimeWallet.Instance != null && !TimeWallet.Instance.CanAfford(slot.item.cost))
-            SetBar(line + "  NOT ENOUGH TIME", barInvalid);
+        }
+        else if (ArtifactCounter.Instance == null ||
+                 !ArtifactCounter.Instance.CanAfford(itemCost))
+        {
+            SetBar(line + "  NOT ENOUGH ARTIFACTS", barInvalid);
+        }
         else
+        {
             SetBar(autoSubmit ? line : line + "  [ENTER]", barValid);
+        }
+        // string line = $"{typed}  >  {slot.item.itemName}  ({slot.item.cost:0}s)";
+
+        //if (slot.soldOut)
+        //  SetBar(line + "  SOLD OUT", barInvalid);
+        //else if (TimeWallet.Instance != null && !TimeWallet.Instance.CanAfford(slot.item.cost))
+        //  SetBar(line + "  NOT ENOUGH TIME", barInvalid);
+        //else
+        //  SetBar(autoSubmit ? line : line + "  [ENTER]", barValid);
+        //END
     }
 
     private void SetBar(string text, Color color)

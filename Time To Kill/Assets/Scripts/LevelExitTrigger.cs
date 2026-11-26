@@ -14,6 +14,11 @@ public class LevelExitTrigger : MonoBehaviour
     // Script that controls the win and lose screens
     [SerializeField] private GameOverManager gameOverManager;
 
+    //duygu's changes
+    [Header("Level Scoring")]
+    [SerializeField] private LevelScoringSystem levelScoringSystem;
+    //end
+
     private void OnTriggerEnter(Collider other)
     {
         // Checks if the object entering has our player controller
@@ -24,6 +29,18 @@ public class LevelExitTrigger : MonoBehaviour
         {
             return;
         }
+
+        //duygu's changes
+        //calculates the final score when the player completes the level
+        if (levelScoringSystem != null)
+        {
+            levelScoringSystem.CompleteLevel();
+        }
+        else
+        {
+            Debug.LogError("LevelScoringSystem is not assigned!", this);
+        }
+        //end
 
         // Tells the Game Manager that the player has won
         if (gameOverManager != null)

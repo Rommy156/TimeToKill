@@ -2,9 +2,11 @@ using UnityEngine;
 public class LevelScoringSystem : MonoBehaviour
 {
     [SerializeField] private GameTimer gameTimer;
-    [SerializeField] private float pointsPerSecond = 10f;
+    [SerializeField] private int pointsPerMinute = 1000;
+    [SerializeField] private int pointsPerSecond = 10;
     private int finalScore;
     private bool scoreCalculated;
+
     public int FinalScore => finalScore;
     public void CompleteLevel()
     {
@@ -12,16 +14,31 @@ public class LevelScoringSystem : MonoBehaviour
         {
             return;
         }
+
         if (gameTimer == null)
         {
-            Debug.LogError("game timer is not assigned", this);
+            Debug.LogError("gametimer is not assigned", this);
             return;
         }
+
         float remainingTime = gameTimer.GetCurrentTime();
-        finalScore = Mathf.FloorToInt(remainingTime * pointsPerSecond);
+
+        int totalSeconds = Mathf.FloorToInt(remainingTime);
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        finalScore = (minutes * pointsPerMinute) + (seconds * pointsPerSecond);
+
         scoreCalculated = true;
+
         Debug.Log("Level completed!");
-        Debug.Log("Remaining Time:" + remainingTime);
-        Debug.Log("Final score:" + finalScore);
+        Debug.Log("Remaining Time: " + minutes + ":" + seconds.ToString("00"));
+        Debug.Log("Final Score: " + finalScore);
+    }
+
+    public void ResetScore()
+    {
+        finalScore = 0;
+        scoreCalculated = false;
     }
 }
