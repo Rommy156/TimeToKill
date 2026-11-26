@@ -1,0 +1,19 @@
+{
+  "name": "com.owenh.shader-tuner",
+  "version": "0.2.0",
+  "displayName": "Shader Tuner",
+  "unity": "6000.0",
+  "description": "Full-screen look shaders for URP, with a knob stack, a Volume component, a renderer feature and a texture runner.",
+  "keywords": [
+    "shader",
+    "post-processing",
+    "urp",
+    "retro",
+    "stylized",
+    "camera"
+  ],
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.0"
+  },
+  "_fingerprint": "52828c386cdc49f83a0a93f4acfbb734"
+}

@@ -4,57 +4,64 @@ using UnityEngine.InputSystem;
 public class FirstPersonController : MonoBehaviour
 {
     [Header("Camera")]
-    public Camera playerCamera;
+    [SerializeField] private Camera playerCamera;
+    [SerializeField][ReadOnly] private int fieldOfView;
+    [SerializeField] private float fovChangeSpeed;
+    private float currentFov;
+    [SerializeField][ReadOnly] private float fovTimer = 10f;
+    [SerializeField][ReadOnly] private float sprintFovTimer = 0f;
 
     [Header("Input Actions")]
-    public InputActionReference moveAction;
-    public InputActionReference lookAction;
-    public InputActionReference jumpAction;
-    public InputActionReference sprintAction;
-    public InputActionReference toggleHeadBobAction;
-    public InputActionReference slideAction;
+    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private InputActionReference lookAction;
+    [SerializeField] private InputActionReference jumpAction;
+    [SerializeField] private InputActionReference sprintAction;
+    [SerializeField] private InputActionReference slideAction;
+    [SerializeField] private InputActionReference pauseAction;
 
     [Header("Movement")]
-    public float walkSpeed = 5f;
-    public float sprintSpeed = 8f;
-    public float jumpHeight = 1.5f;
-    public float gravity = -9.8f;
+    [SerializeField] private float walkSpeed = 5f;
+    [SerializeField] private float sprintSpeed = 8f;
+    [SerializeField] private float jumpHeight = 1.5f;
+    [SerializeField] private float gravity = -9.8f;
 
     [Header("Momentum")]
-    [Range(0, 1)] public float groundMomentumKept = 0.5f; 
-    [Range(0, 1)] public float airMomentumKept = 0.7f; 
-    public float groundStopRate = 20f; 
-    public float airControl = 30f; 
+    [Range(0, 1)][SerializeField] private float groundMomentumKept = 0.5f;
+    [Range(0, 1)][SerializeField] private float airMomentumKept = 0.7f;
+    [SerializeField] private float groundStopRate = 20f;
+    [SerializeField] private float airControl = 30f;
 
     [Header("Mouse Look")]
-    public float mouseSensitivity = 0.15f;
-    public float lookLimit = 85f;
+    [ReadOnly][SerializeField] private float mouseSensitivity;
+    [SerializeField] private float lookLimit = 85f;
+    [ReadOnly][SerializeField] private bool invertMouseX;
+    [ReadOnly][SerializeField] private bool invertMouseY;
 
     [Header("Head Bob - Accessibility")]
-    public bool useHeadBob = true;
+    [SerializeField] private bool useHeadBob;
 
     [Header("Slide")]
-    public float slideSpeedThreshold = 6f; 
-    public float addedSlideSpeed = 3f;
-    [Range(0, 1)] public float slideSpeedKept = 0.6f; 
-    public float keepSlidingSpeedThreshold = 3f; 
-    public float slideSteeringPower = 0.5f; 
-    public float slideCameraDrop = 0.4f; 
+    [SerializeField] private float slideSpeedThreshold = 6f;
+    [SerializeField] private float addedSlideSpeed = 3f;
+    [SerializeField][Range(0, 1)] private float slideSpeedKept = 0.6f;
+    [SerializeField] private float keepSlidingSpeedThreshold = 3f;
+    [SerializeField] private float slideSteeringPower = 0.5f;
+    [SerializeField] private float slideCameraDrop = 0.4f;
 
     [Header("Wall Run")]
-    public float wallCheckDist = 0.5f;
-    public float wallJumpAwayForce = 10f;
-    public float wallJumpForce = 10f;
-    public float wallJumpHeighMultiplier = 1f;
-    [Range(0, 1)] public float wallJumpKeepMomentum = 0.6f;
-    public float wallJumpCooldown = 0.1f;
-    public bool wallSlideEnabled = true;
-    public float wallSlideSpeed = 3f;
-    public float wallSpeed = 3f; 
-    public float fallRate = 8f;
-    public float wallStickForce = 2f;
-    public float wallRunCameraTilt = 15f;
-    public float cameraTiltSpeed = 10f;
+    [SerializeField] private float wallCheckDist = 0.5f;
+    [SerializeField] private float wallJumpAwayForce = 10f;
+    [SerializeField] private float wallJumpForce = 10f;
+    [SerializeField] private float wallJumpHeighMultiplier = 1f;
+    [SerializeField][Range(0, 1)] private float wallJumpKeepMomentum = 0.6f;
+    [SerializeField] private float wallJumpCooldown = 0.2f;
+    [SerializeField] private bool wallSlideEnabled = true;
+    [SerializeField] private float wallSlideSpeed = 3f;
+    [SerializeField] private float wallSpeed = 3f;
+    [SerializeField] private float fallRate = 8f;
+    [SerializeField] private float wallStickForce = 2f;
+    [SerializeField] private float wallRunCameraTilt = 15f;
+    [SerializeField] private float cameraTiltSpeed = 10f;
 
     private bool isWallRunning;
     private Vector3 wallNormal;
@@ -87,12 +94,8 @@ public class FirstPersonController : MonoBehaviour
     private Vector3 cameraStartPosition;
     private float headBobTimer;
 
-    private bool headBobEnabled;
-
-    [Header("Sprint FOV")]
-    [SerializeField] private float normalFOV;
-    [SerializeField] private float sprintFOV;
-    [SerializeField] private float fovChangeSpeed;
+    private bool isMenuActive;
+    [SerializeField] private GameObject pauseMenu;
 
     // The moving platform the player is currently standing on
     private Transform currentPlatform;
@@ -113,12 +116,19 @@ public class FirstPersonController : MonoBehaviour
 
         cameraStartPosition = playerCamera.transform.localPosition;
 
-        headBobEnabled = useHeadBob;
+        isMenuActive = false;
+        if (pauseMenu == null)
+        {
+            pauseMenu = GameObject.Find("PauseMenu");
+            pauseMenu.SetActive(false);
+        }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-    }
 
+        // Player Preference handling
+        GetPlayerPrefs();
+    }
 
     private void OnEnable()
     {
@@ -127,7 +137,7 @@ public class FirstPersonController : MonoBehaviour
         lookAction.action.Enable();
         jumpAction.action.Enable();
         sprintAction.action.Enable();
-        toggleHeadBobAction.action.Enable();
+        pauseAction.action.Enable();
 
         if (slideAction != null)
         {
@@ -135,21 +145,19 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
-
     private void OnDisable()
     {
         moveAction.action.Disable();
         lookAction.action.Disable();
         jumpAction.action.Disable();
         sprintAction.action.Disable();
-        toggleHeadBobAction.action.Disable();
+        pauseAction.action.Disable();
 
         if (slideAction != null)
         {
             slideAction.action.Disable();
         }
     }
-
 
     private void Update()
     {
@@ -172,12 +180,11 @@ public class FirstPersonController : MonoBehaviour
         Slide();
         WallRun();
         Move();
+        Menu();
 
         HeadBob();
-        ToggleHeadBob();
 
-        SprintFOV();
-
+        //SprintFOV();
     }
 
     private void LateUpdate()
@@ -185,7 +192,7 @@ public class FirstPersonController : MonoBehaviour
         MoveWithPlatform();
     }
 
-    #region --Movememnt--
+    #region --Movement--
 
     private void Input()
     {
@@ -204,13 +211,16 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
-
     private void Look()
     {
         lookInput = lookAction.action.ReadValue<Vector2>();
 
         float mouseX = lookInput.x * mouseSensitivity;
         float mouseY = lookInput.y * mouseSensitivity;
+
+        // Inverted look control handling.
+        if (invertMouseX) mouseX *= -1;
+        if (invertMouseY) mouseY *= -1;
 
         // Turn the player left/right
         transform.Rotate(Vector3.up * mouseX);
@@ -265,20 +275,19 @@ public class FirstPersonController : MonoBehaviour
                 StopSliding();
             }
 
-            Debug.Log("NORMAL JUMP FIRED");
+            //Debug.Log("NORMAL JUMP FIRED");
         }
 
     }
 
-
     private void Move()
     {
-        float speed = walkSpeed;
+        float speed = sprintSpeed;
 
-        if (sprintAction.action.IsPressed())
-        {
-            speed = sprintSpeed;
-        }
+        //if (sprintAction.action.IsPressed())
+        //{
+        //    speed = sprintSpeed;
+        //}
 
         Vector3 movement = transform.right * moveInput.x + transform.forward * moveInput.y;
 
@@ -299,7 +308,6 @@ public class FirstPersonController : MonoBehaviour
         if (!IsGrounded() && !isWallRunning)
         {
             verticalVelocity += gravity * Time.deltaTime;
-
         }
 
         if (IsGrounded() && verticalVelocity < 0f)
@@ -328,9 +336,7 @@ public class FirstPersonController : MonoBehaviour
         {
             horizontalVelocity = actualHorizontal;
         }
-
     }
-
 
     private bool IsGrounded()
     {
@@ -339,7 +345,6 @@ public class FirstPersonController : MonoBehaviour
 
         return controller.isGrounded || standingOnMovingPlatform;
     }
-
 
     private void GroundMovement(Vector3 movement, float speed)
     {
@@ -355,7 +360,6 @@ public class FirstPersonController : MonoBehaviour
 
         horizontalVelocity = movement.normalized * speedToApply;
     }
-
 
     private void AirMovement(Vector3 movement, float speed)
     {
@@ -379,7 +383,6 @@ public class FirstPersonController : MonoBehaviour
         horizontalVelocity = Vector3.MoveTowards(horizontalVelocity, movement.normalized * airSpeed, airControl * Time.deltaTime);
     }
 
-
     private float MomentumSpeed(float currentSpeed, float normalSpeed, float keptPerSecond)
     {
         // Going normal speed or slower, just use normal speed
@@ -392,20 +395,6 @@ public class FirstPersonController : MonoBehaviour
         return Mathf.Max(normalSpeed, currentSpeed * Mathf.Pow(keptPerSecond, Time.deltaTime));
     }
 
-    private void ToggleHeadBob()
-    {
-        if (toggleHeadBobAction.action.WasPressedThisFrame())
-        {
-            headBobEnabled = !headBobEnabled;
-
-            if (!headBobEnabled)
-            {
-                headBobTimer = 0f;
-            }
-        }
-    }
-
-
     private void HeadBob()
     {
         // Smoothly lower the camera while sliding
@@ -414,7 +403,7 @@ public class FirstPersonController : MonoBehaviour
         cameraSlideOffset = Mathf.Lerp(cameraSlideOffset, targetSlideOffset, Time.deltaTime * 10f);
 
         // Accessibility option
-        if (!headBobEnabled)
+        if (!useHeadBob)
         {
             ResetCameraPosition();
             return;
@@ -437,14 +426,12 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
-
     private void ResetCameraPosition()
     {
         playerCamera.transform.localPosition =
             Vector3.Lerp(playerCamera.transform.localPosition, CameraBasePosition(),
                  Time.deltaTime * 10f);
     }
-
 
     private Vector3 CameraBasePosition()
     {
@@ -454,17 +441,33 @@ public class FirstPersonController : MonoBehaviour
 
     private void SprintFOV()
     {
-        // Decide which FOV they should be using
-        float targetFOV = normalFOV;
+        if (sprintAction.action.WasPressedThisFrame() || sprintAction.action.WasReleasedThisFrame())
+        {
+            currentFov = playerCamera.fieldOfView;
+        }
 
         // If the player is sprinting and actually moving (or sliding) use the sprint FOV
         if ((sprintAction.action.IsPressed() && moveInput.magnitude > 0.1f) || isSliding)
         {
-            targetFOV = sprintFOV;
+            fovTimer = 0;
+            // Smoothly move the camera FOV towards the target 
+            if (sprintFovTimer < fovChangeSpeed)
+            {
+                playerCamera.fieldOfView = Mathf.Lerp(currentFov, fieldOfView + 20, sprintFovTimer / fovChangeSpeed);
+                sprintFovTimer += Time.deltaTime;
+            }
+            else playerCamera.fieldOfView = fieldOfView + 20;
         }
-
-        // Smoothly move the camera FOV towards the target FOV
-        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFOV, fovChangeSpeed * Time.deltaTime);
+        else
+        {
+            sprintFovTimer = 0;
+            if (fovTimer < fovChangeSpeed)
+            {
+                playerCamera.fieldOfView = Mathf.Lerp(currentFov, fieldOfView, fovTimer / fovChangeSpeed);
+                fovTimer += Time.deltaTime;
+            }
+            else playerCamera.fieldOfView = fieldOfView;
+        }        
     }
 
     #endregion
@@ -694,5 +697,49 @@ public class FirstPersonController : MonoBehaviour
 
     #endregion
 
-   
+    #region Menu
+    private void Menu()
+    {
+        if (pauseAction.action.WasPressedThisFrame() && !isMenuActive)
+        {
+            // Disable player input except for menuing.
+            lookAction.action.Disable();
+            moveAction.action.Disable();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            // Open the pause menu.
+            pauseMenu.SetActive(true);
+            isMenuActive = true;
+        }
+        else if ((pauseAction.action.WasPressedThisFrame() && isMenuActive) || pauseMenu.activeSelf == false)
+        {
+            // Update the player controls based on the player's preferences.
+            GetPlayerPrefs();
+
+            // Reenable player input.
+            lookAction.action.Enable();
+            moveAction.action.Enable();
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            // Close the pause menu.
+            pauseMenu.SetActive(false);
+            isMenuActive = false;
+        }
+    }
+    #endregion
+
+    #region Player Preferences
+    public void GetPlayerPrefs()
+    {
+        fieldOfView = PlayerPrefs.GetInt("fieldOfView");
+        mouseSensitivity = PlayerPrefs.GetInt("mouseSensitivity") * 0.01f;
+        invertMouseX = PlayerPrefs.GetInt("invertMouseX") == 1;
+        invertMouseY = PlayerPrefs.GetInt("invertMouseY") == 1;
+        useHeadBob = PlayerPrefs.GetInt("headbob") == 1;
+
+        playerCamera.fieldOfView = fieldOfView;
+    }
+    #endregion
 }

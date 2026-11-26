@@ -107,6 +107,127 @@ MonoBehaviour:
   clamp:
     m_OverrideState: 1
     m_Value: 0.05
+--- !u!114 &-7515769623594044236
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd847b09326116c4eb972337341cfe7f, type: 3}
+  m_Name: ShaderTunerFilters
+  m_EditorClassIdentifier: OwenH.ShaderTuning::OwenH.ShaderTuning.ShaderTunerFilters
+  active: 1
+  custom1:
+    m_OverrideState: 1
+    m_Value: 0
+  custom2:
+    m_OverrideState: 1
+    m_Value: 0
+  custom3:
+    m_OverrideState: 1
+    m_Value: 0
+  custom4:
+    m_OverrideState: 1
+    m_Value: 0
+  custom5:
+    m_OverrideState: 1
+    m_Value: 0
+  custom6:
+    m_OverrideState: 1
+    m_Value: 0
+  custom7:
+    m_OverrideState: 1
+    m_Value: 0
+  custom8:
+    m_OverrideState: 1
+    m_Value: 0
+  custom9:
+    m_OverrideState: 1
+    m_Value: 0
+  custom10:
+    m_OverrideState: 1
+    m_Value: 0
+  custom11:
+    m_OverrideState: 1
+    m_Value: 0
+  custom12:
+    m_OverrideState: 1
+    m_Value: 0
+  pixelate:
+    m_OverrideState: 1
+    m_Value: 0
+  smooth:
+    m_OverrideState: 1
+    m_Value: 0
+  gameBoy:
+    m_OverrideState: 1
+    m_Value: 0
+  vhs:
+    m_OverrideState: 1
+    m_Value: 0
+  crt:
+    m_OverrideState: 1
+    m_Value: 0
+  kaleidoscope:
+    m_OverrideState: 1
+    m_Value: 0
+  acid:
+    m_OverrideState: 1
+    m_Value: 0
+  thermal:
+    m_OverrideState: 1
+    m_Value: 0
+  knit:
+    m_OverrideState: 1
+    m_Value: 0
+  impasto:
+    m_OverrideState: 1
+    m_Value: 0
+  newsprint:
+    m_OverrideState: 1
+    m_Value: 0
+  ink:
+    m_OverrideState: 1
+    m_Value: 0
+  oneBit:
+    m_OverrideState: 1
+    m_Value: 0
+  melt:
+    m_OverrideState: 1
+    m_Value: 0
+  riso:
+    m_OverrideState: 1
+    m_Value: 0
+  ascii:
+    m_OverrideState: 1
+    m_Value: 0
+  moebius:
+    m_OverrideState: 1
+    m_Value: 0
+  echo:
+    m_OverrideState: 1
+    m_Value: 0
+  datamosh:
+    m_OverrideState: 1
+    m_Value: 0
+  stutter:
+    m_OverrideState: 1
+    m_Value: 0
+  scan:
+    m_OverrideState: 1
+    m_Value: 0
+  prism:
+    m_OverrideState: 1
+    m_Value: 0
+  motionOnly:
+    m_OverrideState: 1
+    m_Value: 0
+  afterimage:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-7274224791359825572
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -468,6 +589,7 @@ MonoBehaviour:
   - {fileID: -6288072647309666549}
   - {fileID: 7518938298396184218}
   - {fileID: -1410297666881709256}
+  - {fileID: -7515769623594044236}
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3
