@@ -9,8 +9,13 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     [ReadOnly][SerializeField] private float idleTimer;
 
     // Sprint
+    [SerializeField][Range(0, 10)] private float distToSprintLocation;
+    private Vector3 sprintLocation;
 
     // Surprise
+    [SerializeField][Range(0, 5)] private float howLongSurprised;
+    private float surpriseTimer;
+    private bool hasSurprised;
 
     // Shoot
     [SerializeField] private GameObject bullet;
@@ -18,6 +23,11 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     [SerializeField][Range(0, 5)] private float maxInaccuracy;
     [SerializeField][Range(0, 10)] private float timeBetweenShots;
     private float shotTimer;
+
+    // Recovery
+    [SerializeField][Range(0, 5)] private float recoveryTimeStart;
+    private float recoveryTimer;
+    [ReadOnly] private bool isRecovering;
 
     enum State { Idle, Alert, Surprise, Sprint, Shoot, Recovery, Die }
     [ReadOnly][SerializeField] private State state;
@@ -36,6 +46,9 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     {
         // Start in the idle state
         state = State.Idle;
+
+        hasSurprised = false;
+        isRecovering = false;
     }
 
     void Update()
@@ -90,43 +103,81 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     {
         if (isPlayerInView())
         {
-            EnterShoot();
+            if (hasSurprised) EnterShoot();
+            else EnterSurprise();
         }
     }
 
     private void EnterAlert()
     {
         state = State.Alert;
+        agent.speed = 3.5f;
+        alertTimer = alertTimerStart;
     }
 
     private void AlertState()
     {
+        if (isPlayerInView()) EnterSprint();
 
+        alertTimer -= Time.deltaTime;
+        if (alertTimer <= 0)
+        {
+            // Return to start position, then enter Idle.
+        }
     }
 
     private void EnterSurprise()
     {
         state = State.Surprise;
+        hasSurprised = true;
+        surpriseTimer = howLongSurprised;
     }
 
     private void SurpriseState()
     {
-
+        surpriseTimer -= Time.deltaTime;
+        // Sprint at the player when done surprising.
+        if (surpriseTimer <= 0)
+        {
+            EnterSprint();
+            return;
+        }
+        
+        
     }
 
     private void EnterSprint()
     {
         state = State.Sprint;
+        agent.speed = 20f;
+
+        transform.LookAt(player.transform);
+
+        // Shoot a raycast forward until it hits something.
+        // Then, quickly run towards the hit point.
+        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit))
+        {
+            sprintLocation = hit.point;
+            agent.destination = sprintLocation;
+        }
     }
 
     private void SprintState()
     {
+        // When close to the thing it is sprinting to, enter RecoverState.
+        if (Vector3.Distance(transform.position, sprintLocation) <= distToSprintLocation)
+        {
+            EnterRecovery();
+            return;
+        }
 
+        EnterShoot();
     }
 
     private void EnterShoot()
     {
         state = State.Shoot;
+        transform.LookAt(player.transform);
 
         // Let pistol enemies know the player has been seen.
         OnSeePlayer?.Invoke(player.transform.position);
@@ -142,6 +193,9 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
             if (shotTimer > 0)
             {
                 shotTimer -= Time.deltaTime;
+                // Go back to SprintState or RecoveryState
+                if (isRecovering) state = State.Recovery;
+                else state = State.Sprint;
                 return;
             }
             shotTimer = timeBetweenShots;
@@ -176,11 +230,24 @@ public class ShotgunEnemy : EnemyBehaviour, IDamagable
     private void EnterRecovery()
     {
         state = State.Recovery;
+        agent.destination = transform.position;
+        recoveryTimer = recoveryTimeStart;
+        isRecovering = true;
     }
 
     private void RecoveryState()
     {
+        recoveryTimer -= Time.deltaTime;
 
+        // When recovery time is over, enter AlertState.
+        if (recoveryTimer <= 0)
+        {
+            isRecovering = false;
+            EnterAlert();
+            return;
+        }
+
+        EnterShoot();
     }
 
     private void EnterDie()

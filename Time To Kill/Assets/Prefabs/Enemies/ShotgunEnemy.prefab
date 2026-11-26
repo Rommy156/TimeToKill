@@ -243,7 +243,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 20
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -287,10 +287,13 @@ MonoBehaviour:
   bulletStorage: {fileID: 0}
   idleTimerStart: 0
   idleTimer: 0
+  distToSprintLocation: 0
+  howLongSurprised: 0
   bullet: {fileID: 1773411807194104465, guid: af578052b25d90b4181d4fca283ec8fb, type: 3}
   bulletAmount: 10
   maxInaccuracy: 1
   timeBetweenShots: 2
+  recoveryTimeStart: 0
   state: 0
   shotMarker: {fileID: 4871042106234292448, guid: ae154f47a12f89a48ac2243d8f3d1445, type: 3}
   showViewCone: 0
