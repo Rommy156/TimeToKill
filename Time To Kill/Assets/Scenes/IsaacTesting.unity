@@ -510,7 +510,7 @@ PrefabInstance:
       objectReference: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.07
+      value: -13.72
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -518,7 +518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 22.36
+      value: 21.9
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1181,7 +1181,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2106822163800375414, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: showViewCone
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2106822163800375414, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: defaultFovRadius
@@ -1261,7 +1261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5998547903218014212, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.75
+      value: -10.56
       objectReference: {fileID: 0}
     - target: {fileID: 5998547903218014212, guid: 4346be77185ebef4f9320beaf50d9b1e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3059,7 +3059,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5635784389475495725, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6854007488186829254, guid: 12439d7b5c04d0d4292b79df390e2f9e, type: 3}
       propertyPath: OnEnemyDeath.m_PersistentCalls.m_Calls.Array.size

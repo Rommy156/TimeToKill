@@ -35,10 +35,6 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
     [SerializeField] private DrawDebug showViewCone;
     enum DrawDebug { Both, Default, Aim, None }
 
-    ////////////////////////////
-    [SerializeField] private TemporaryRespawn respawnPoint;
-    ////////////////////////////
-
     private void Awake()
     {
         // Set the enemy FOV to the default.
@@ -129,7 +125,7 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
         else alertTimer -= Time.deltaTime;
 
         // Enters Idle when alert timer reaches zero.
-        if (alertTimer <= 0) EnterIdle();
+        if (alertTimer <= 3) EnterIdle();
         // Enters Aim when alert timer reaches ten.
         else if (alertTimer >= 4.5f) EnterAim();
     }
@@ -151,20 +147,32 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
 
     private void AimState()
     {
-        // Enters AlertState if the player is no longer in view
-        //if (!isPlayerInView()) EnterAlert();
-
         // Point weapon and enemy towards the player.
         alertPosition = player.transform.position;
-        transform.LookAt(alertPosition);
 
         // Enable the aim line.
         weapon.GetComponent<LineRenderer>().enabled = true;
-        weapon.GetComponent<LineRenderer>().SetPositions(new Vector3[] { weapon.transform.position, alertPosition });
+        // Stop the line at a wall
+        Vector3 lineHit;
+        if (Physics.Raycast(weapon.transform.position, alertPosition - weapon.transform.position, out RaycastHit hit))
+        {
+            lineHit = hit.point;
+            weapon.GetComponent<LineRenderer>().SetPositions(new Vector3[] { weapon.transform.position, lineHit });
+            transform.LookAt(hit.point);
+        }
 
-        // Enters ShootState when the aim timer reaches zero.
+        // Enters ShootState when the aim timer reaches zero and the player is in view.
+        // Enters AlertState when the player is not in view and the enemy wants to shoot.
         aimTimer -= Time.deltaTime;
-        if (aimTimer <= 0) EnterShoot();
+        if (aimTimer <= 0 && isPlayerInView())
+        {
+            EnterShoot();
+        }
+        else if (aimTimer <= 0 && !isPlayerInView())
+        {
+            weapon.GetComponent<LineRenderer>().enabled = false;
+            EnterAlert();
+        }
     }
 
     private void EnterShoot()
@@ -187,8 +195,6 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
 
             if (hit.collider.gameObject.name == "Player")
             {
-                // If yes then simple teleport
-                //respawnPoint.RespawnPlayer();
                 gameTimer.RemoveTimer(damage);
             }
         }

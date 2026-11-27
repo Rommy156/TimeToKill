@@ -301,7 +301,7 @@ MonoBehaviour:
   agent: {fileID: 5221542051703375751}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   alertPosition: {x: 0, y: 0, z: 0}
-  alertTimerStart: 5
+  alertTimerStart: 4.4
   alertTimer: 0
   player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
   gameTimer: {fileID: 0}
@@ -495,7 +495,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 18ce9aecd6b5d4a42b2d494eb74c7f66, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
