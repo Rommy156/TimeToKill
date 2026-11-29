@@ -137,9 +137,9 @@ public class SniperEnemyAI : EnemyBehaviour, IDamagable
         aimTimer = aimTimerStart;
 
         // Lower field of vision when aiming.
-        currentFovHorizontalAngle = aimingFovHorizontalAngle;
-        currentFovVerticalAngle = aimingFovVerticalAngle;
-        currentFovRadius = aimingFovRadius;
+        //currentFovHorizontalAngle = aimingFovHorizontalAngle;
+        //currentFovVerticalAngle = aimingFovVerticalAngle;
+        //currentFovRadius = aimingFovRadius;
 
         // Let pistol enemies know the player has been seen.
         OnSeePlayer?.Invoke(player.transform.position);

@@ -303,7 +303,7 @@ MonoBehaviour:
   alertPosition: {x: 0, y: 0, z: 0}
   alertTimerStart: 4.4
   alertTimer: 0
-  player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  player: {fileID: 0}
   gameTimer: {fileID: 0}
   OnEnemyDeath:
     m_PersistentCalls:
@@ -328,7 +328,6 @@ MonoBehaviour:
   state: 0
   shotMarker: {fileID: 4871042106234292448, guid: ae154f47a12f89a48ac2243d8f3d1445, type: 3}
   showViewCone: 3
-  respawnPoint: {fileID: 0}
 --- !u!114 &6258230568531227511
 MonoBehaviour:
   m_ObjectHideFlags: 0
