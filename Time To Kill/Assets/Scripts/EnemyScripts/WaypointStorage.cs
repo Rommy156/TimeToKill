@@ -13,6 +13,7 @@ public class WaypointStorage : MonoBehaviour
         transform.rotation = Quaternion.identity;
     }
 
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         Gizmos.color = color[(int)waypointColour];
@@ -21,4 +22,5 @@ public class WaypointStorage : MonoBehaviour
             Gizmos.DrawWireSphere(waypoint.position, 1);
         }
     }
+#endif
 }

@@ -19,7 +19,7 @@ public class RifleEnemyAI : EnemyBehaviour, IDamagable
     [SerializeField][Range(0, 10)] private float timeBetweenShots;
     private float shotTimer;
 
-    enum State { Idle, Patrol, Alert, Shoot, Die}
+    enum State { Idle, Patrol, Alert, Shoot, Die }
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
@@ -118,9 +118,12 @@ public class RifleEnemyAI : EnemyBehaviour, IDamagable
 
     private void PatrolState()
     {
+        // Face the way the agent is moving.
+        transform.LookAt(agent.steeringTarget);
+
         // When the player can be seen, enter AlertState and exit PatrolState.
-        if (isPlayerInView()) 
-        { 
+        if (isPlayerInView())
+        {
             EnterAlert();
             return;
         }
@@ -143,14 +146,17 @@ public class RifleEnemyAI : EnemyBehaviour, IDamagable
         else alertTimer -= Time.deltaTime;
 
         // Enter the IdleState if the alert timer runs out.
-        if (alertTimer <= 0) EnterIdle();
+        if (alertTimer <= 0) EnterPatrol();
         // Enter the ShootState if the alert timer reaches the threshold.
-        else if (alertTimer >= 10) EnterShoot();
+        else if (alertTimer >= 5f) EnterShoot();
     }
 
     private void EnterShoot()
     {
         state = State.Shoot;
+
+        // Let pistol enemies know the player has been seen.
+        OnSeePlayer?.Invoke(player.transform.position);
     }
 
     private void ShootState()
@@ -180,6 +186,7 @@ public class RifleEnemyAI : EnemyBehaviour, IDamagable
                 {
                     // If yes then simple teleport
                     //respawnPoint.RespawnPlayer();
+                    gameTimer.RemoveTimer(damage);
                 }
             }
         }
@@ -200,6 +207,7 @@ public class RifleEnemyAI : EnemyBehaviour, IDamagable
     #endregion
 
     #region Debug
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         // Draw the default viewcone of the agent.
@@ -213,5 +221,6 @@ public class RifleEnemyAI : EnemyBehaviour, IDamagable
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -defaultFovVerticalAngle / 2, defaultFovRadius);
         }
     }
+#endif
     #endregion
 }
