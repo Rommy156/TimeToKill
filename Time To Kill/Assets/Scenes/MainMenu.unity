@@ -2151,8 +2151,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 480, y: 0}
-  m_SizeDelta: {x: 960, y: 540}
+  m_AnchoredPosition: {x: 231, y: -14}
+  m_SizeDelta: {x: 1260.7876, y: 695.8083}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &731698306
 MonoBehaviour:
@@ -2174,7 +2174,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cbcb7313b7f316444beebe26ab413118, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6366bb1f44b8a294998ee6a2ddb0b90c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6758,7 +6758,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1925036333
 RectTransform:
   m_ObjectHideFlags: 0
