@@ -17,7 +17,7 @@ public class LevelSelect : MonoBehaviour
     public void OnClickTutorial()
     {
         // Load tutorial
-        //SceneManager.LoadScene("");
+        SceneManager.LoadScene("ShortTutorial");
     }
 
     public void OnClickLevel1()
