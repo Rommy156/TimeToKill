@@ -11678,6 +11678,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 9047938932306094595, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      propertyPath: onWeaponFired.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 323347792}
+    - target: {fileID: 9047938932306094595, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      propertyPath: onWeaponFired.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RemoveTimer
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
