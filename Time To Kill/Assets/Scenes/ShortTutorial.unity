@@ -1916,6 +1916,10 @@ PrefabInstance:
       propertyPath: jumpHeight
       value: 2.5
       objectReference: {fileID: 0}
+    - target: {fileID: 3372449238826032603, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      propertyPath: gameTimer
+      value: 
+      objectReference: {fileID: 54207368}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.554412
@@ -1956,6 +1960,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8445722748068927633, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+      propertyPath: gameTimer
+      value: 
+      objectReference: {fileID: 54207368}
     - target: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2907,7 +2915,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &623110517
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3281,7 +3289,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &867917870
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5879,11 +5887,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1544611562130387558, guid: b7e0f59f1da5c4e4997e26bce0f15a7f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -960
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1544611562130387558, guid: b7e0f59f1da5c4e4997e26bce0f15a7f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -540
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1544611562130387558, guid: b7e0f59f1da5c4e4997e26bce0f15a7f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6321,7 +6329,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1858172563
 RectTransform:
   m_ObjectHideFlags: 0
