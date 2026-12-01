@@ -3983,11 +3983,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1700282028659653732, guid: bcd6d35e42759f448a06c55b640ab55f, type: 3}
       propertyPath: m_Size
-      value: 0.90171033
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1700282028659653732, guid: bcd6d35e42759f448a06c55b640ab55f, type: 3}
       propertyPath: m_Value
-      value: 1.0000014
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2144093048042109207, guid: bcd6d35e42759f448a06c55b640ab55f, type: 3}
       propertyPath: m_AnchorMax.y
@@ -23195,10 +23195,10 @@ RectTransform:
   - {fileID: 417556567}
   - {fileID: 440713526}
   - {fileID: 1074791433}
+  - {fileID: 294614961}
   - {fileID: 1095271814}
   - {fileID: 1675374373}
   - {fileID: 409101393}
-  - {fileID: 294614961}
   m_Father: {fileID: 1261133347}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
