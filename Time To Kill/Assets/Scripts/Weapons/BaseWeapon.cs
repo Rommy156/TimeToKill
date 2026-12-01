@@ -13,6 +13,14 @@ public class BaseWeapon : MonoBehaviour
     // ALlows the weapon UI to see how much time a shot costs
     public float TimeUsed => timeUsed;
 
+    // Tells other scripts when the player fires a shot
+    [SerializeField] protected UnityEvent<float> onWeaponFired = new UnityEvent<float>();
+
+    [SerializeField] protected Camera playerCamera;
+    [SerializeField] protected LayerMask hitLayers = ~0;
+
+    protected float nextFireTime;
+
     // Lets the weapon HUD See how close the weapon is being ready
     public float GetCooldownProgress()
     {
@@ -32,17 +40,12 @@ public class BaseWeapon : MonoBehaviour
         return Mathf.Clamp01(1f - (timeRemaining / cooldownDuration));
     }    
 
-    // Tells other scripts when the player fires a shot
-    [SerializeField] protected UnityEvent<float> onWeaponFired = new UnityEvent<float>();
-
-    [SerializeField] protected Camera playerCamera;
-    [SerializeField] protected LayerMask hitLayers = ~0;
-
-    protected float nextFireTime;
     public virtual void Shoot()
     {
         if (Time.time < nextFireTime)
             return;
+        if (Time.timeScale == 0) return;
+
         nextFireTime = Time.time + 1f / fireRate;
         if (playerCamera == null)
         {
@@ -63,7 +66,7 @@ public class BaseWeapon : MonoBehaviour
             if (hit.collider.gameObject.tag.Equals("Enemy"))
             {
                 // Kill enemy.
-                hit.collider.gameObject.GetComponent<EnemyEvents>().DamageEnemy(1);
+                hit.collider.gameObject.GetComponent<EnemyEvents>().DamageEnemy((int)damage);
             }
         }
     }
