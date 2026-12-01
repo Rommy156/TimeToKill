@@ -7,8 +7,25 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private RectTransform creditsPanel;
     [SerializeField] private RectTransform levelSelectPanel;
 
+    private void Awake()
+    {
+        // Check if the player returned after completing a level
+        if (GameOverManager.openLevelSelectOnLoad)
+        {
+            // Open the existing level selection panel
+            if (levelSelectPanel != null)
+            {
+                levelSelectPanel.gameObject.SetActive(true);
+            }
+        }
+    }
+
     private void Start()
     {
+        // Unlock the mouse when the main menu opens
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         optionsPanel.GetComponent<OptionsMenu>().SetAllFonts();
     }
 
