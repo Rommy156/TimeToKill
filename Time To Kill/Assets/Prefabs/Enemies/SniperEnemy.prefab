@@ -143,7 +143,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3196126671504470377}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.2107, y: 1.31, z: -0.22218001}
   m_LocalScale: {x: 1, y: 1.5495, z: 1}
   m_ConstrainProportionsScale: 0
@@ -301,13 +301,37 @@ MonoBehaviour:
   agent: {fileID: 5221542051703375751}
   initialRotation: {x: 0, y: 0, z: 0, w: 0}
   alertPosition: {x: 0, y: 0, z: 0}
-  alertTimerStart: 5
+  alertTimerStart: 4.4
   alertTimer: 0
-  player: {fileID: 8819784661536221882, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
+  player: {fileID: 0}
   gameTimer: {fileID: 0}
   OnEnemyDeath:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameTimer, Assembly-CSharp
+        m_MethodName: RewardEnemyKill
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: CrosshairFeedback, Assembly-CSharp
+        m_MethodName: ShowKillFlash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnSeePlayer:
     m_PersistentCalls:
       m_Calls: []
@@ -328,7 +352,6 @@ MonoBehaviour:
   state: 0
   shotMarker: {fileID: 4871042106234292448, guid: ae154f47a12f89a48ac2243d8f3d1445, type: 3}
   showViewCone: 3
-  respawnPoint: {fileID: 0}
 --- !u!114 &6258230568531227511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,6 +367,18 @@ MonoBehaviour:
   OnEnemyHit:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: CrosshairFeedback, Assembly-CSharp
+        m_MethodName: ShowHitFlash
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 3246348957663810931}
         m_TargetAssemblyTypeName: SniperEnemyAI, Assembly-CSharp
         m_MethodName: TakeDamage
@@ -495,7 +530,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 18ce9aecd6b5d4a42b2d494eb74c7f66, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

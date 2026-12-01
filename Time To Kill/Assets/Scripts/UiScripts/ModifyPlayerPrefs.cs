@@ -120,7 +120,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         cameraShake.isOn = PlayerPrefs.GetInt("cameraShake", 1) == 1 ? true : false;
         timerColours.isOn = PlayerPrefs.GetInt("timerColours", 1) == 1 ? true : false;
         movingMenus.isOn = PlayerPrefs.GetInt("movingMenus", 1) == 1 ? true : false;
-        fieldOfView.value = PlayerPrefs.GetInt("fieldOfView", 70);
+        fieldOfView.value = PlayerPrefs.GetInt("fieldOfView", 69);
         font.value = PlayerPrefs.GetInt("font", 0);
         colourblindMode.value = PlayerPrefs.GetInt("colourblindMode", 0);
 
@@ -135,6 +135,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         // Set all settings to their default value.
         PlayerPrefs.DeleteAll();
         ReadAllSettings();
+        SaveAllSettings();
     }
 
     public void SaveAllSettings()

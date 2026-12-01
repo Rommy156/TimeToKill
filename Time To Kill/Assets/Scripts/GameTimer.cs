@@ -2,8 +2,15 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using System;
 public class GameTimer : MonoBehaviour
 {
+    // Tells other scripts whenever the player gains time
+    public event Action<float> TimeAdded;
+
+    // Tells other scripts whenever the player loses time
+    public event Action<float> TimeRemoved;
+
     //for game timer
     [SerializeField] private float startingTime = 60f;
     //for ui
@@ -137,15 +144,21 @@ public class GameTimer : MonoBehaviour
 
     public void AddTime(float timeToAdd)
     {
-        if (gameOverTriggered)
+        // Do nothing if the game is already over or the amount is invalid
+        if (gameOverTriggered || timeToAdd <= 0f)
         {
             return;
         }
 
+        // Add the rewarded time onto the timer
         currentTime += timeToAdd;
 
+        // Update the timer numbers and its current colour
         UpdateTimerDisplay();
         UpdateTimerState();
+
+        // Tells the UI effects script how much time was added
+        TimeAdded?.Invoke(timeToAdd);
     }
 
     public void RewardEnemyKill()
@@ -157,19 +170,49 @@ public class GameTimer : MonoBehaviour
 
     public void RemoveTimer(float timeToRemove)
     {
+        // Do nothing if the game over or the penalty is invalid
         if (gameOverTriggered || timeToRemove <= 0f)
         {
             return;
         }
+
+        // Remember how much time we had before getting hit
+        float timeBeforeHit = currentTime;
+
+        // Take the penalty away from our remaiing time
         currentTime -= timeToRemove;
+
+        // Stop the timer from going below zero
         currentTime = Mathf.Max(currentTime, 0f);
+
+        // Update the numbers and timer colour
         UpdateTimerDisplay();
         UpdateTimerState();
+
+        // Work out how much time was actually removed
+        float actualTimeLost = timeBeforeHit - currentTime;
+
+        // The the UI to show the damage effect
+        if (actualTimeLost > 0f)
+        {
+            TimeRemoved?.Invoke(actualTimeLost);
+        }    
     }
 
     public float GetCurrentTime()
     {
         return currentTime;
+    }
+    
+    // Lets the UI script know when the timer should turn yellow
+    public float GetWarningTime()
+    {
+        return warningTime;
+    }
+
+    public float GetCriticalTime()
+    {
+        return criticalTime;
     }
 
     public void FreezeTimer(float duration)
