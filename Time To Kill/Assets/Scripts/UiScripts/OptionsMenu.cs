@@ -1,6 +1,6 @@
-using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class OptionsMenu : MonoBehaviour
@@ -25,6 +25,11 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] private RectTransform accessibilityPanel;
     [SerializeField] private RectTransform unsavedChangesPanel;
 
+    [Header("Controls Pages")]
+    [SerializeField] private RectTransform keyboardMousePanel;
+    [SerializeField] private RectTransform gamepadPanel;
+    [SerializeField] private PlayerInput playerInput;
+
     [Header("Font Handling")]
     [SerializeField] private TMP_FontAsset[] fonts;
     private bool hasFontBeenSet;
@@ -45,6 +50,7 @@ public class OptionsMenu : MonoBehaviour
         DisableSaveButtons();
 
         if (playerPrefs == null) playerPrefs = GetComponent<ModifyPlayerPrefs>();
+        if (playerInput == null) playerInput = Object.FindFirstObjectByType<PlayerInput>();
 
         hasFontBeenSet = false;
         SetAllFonts();
@@ -74,6 +80,18 @@ public class OptionsMenu : MonoBehaviour
         DisableAllPanels();
         ResetAllButtons();
         controlsPanel.gameObject.SetActive(true);
+        // Enable one control scheme page based on input.
+        if (playerInput.currentControlScheme.Equals("Keyboard&Mouse"))
+        {
+            keyboardMousePanel.gameObject.SetActive(true);
+            gamepadPanel.gameObject.SetActive(false);
+        }
+        else if (playerInput.currentControlScheme.Equals("Gamepad"))
+        {
+            keyboardMousePanel.gameObject.SetActive(false);
+            gamepadPanel.gameObject.SetActive(true);
+        }
+
         controlsCategory.GetComponent<Image>().sprite = clickedButtonSprite;
     }
 
@@ -183,7 +201,7 @@ public class OptionsMenu : MonoBehaviour
 
         var objectsWithText = GameObject.FindObjectsByType(typeof(TextMeshProUGUI), FindObjectsInactive.Include, FindObjectsSortMode.None);
 
-        foreach(TextMeshProUGUI text in objectsWithText)
+        foreach (TextMeshProUGUI text in objectsWithText)
         {
             text.font = fonts[playerPrefs.GetFont()];
         }
@@ -198,6 +216,27 @@ public class OptionsMenu : MonoBehaviour
             text.font = fonts[PlayerPrefs.GetInt("font")];
         }
         hasFontBeenSet = true;
+    }
+    #endregion
+
+    #region Input Handling
+    public void OnInputChange()
+    {
+        // If the options menu is open and on the controls page,
+        // switch active panel to current input.
+        if (gameObject.activeSelf && controlsPanel.gameObject.activeSelf && playerInput != null)
+        {
+            if (playerInput.currentControlScheme.Equals("Keyboard&Mouse"))
+            {
+                keyboardMousePanel.gameObject.SetActive(true);
+                gamepadPanel.gameObject.SetActive(false);
+            }
+            else if (playerInput.currentControlScheme.Equals("Gamepad"))
+            {
+                keyboardMousePanel.gameObject.SetActive(false);
+                gamepadPanel.gameObject.SetActive(true);
+            }
+        }
     }
     #endregion
 }

@@ -37605,6 +37605,9 @@ MonoBehaviour:
   controlsPanel: {fileID: 333783417698326064}
   accessibilityPanel: {fileID: 474289805556547891}
   unsavedChangesPanel: {fileID: 3048507074453846761}
+  keyboardMousePanel: {fileID: 18915602863310078}
+  gamepadPanel: {fileID: 4631223213693707350}
+  playerInput: {fileID: 0}
   fonts:
   - {fileID: 11400000, guid: f276d6c80588e56408fd31db00b8d320, type: 2}
   - {fileID: 11400000, guid: dfd5436ba2282104d8a069685b6a3019, type: 2}

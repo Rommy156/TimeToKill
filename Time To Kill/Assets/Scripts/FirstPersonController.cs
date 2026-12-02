@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Users;
 
 public class FirstPersonController : MonoBehaviour
 {
@@ -12,12 +13,15 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField][ReadOnly] private float sprintFovTimer = 0f;
 
     [Header("Input Actions")]
+    [SerializeField] private PlayerInput playerInput;
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference sprintAction;
     [SerializeField] private InputActionReference slideAction;
     [SerializeField] private InputActionReference pauseAction;
+    private enum ControlScheme { Keyboard, Gamepad }
+    [SerializeField][ReadOnly] private ControlScheme currentControlScheme;
 
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 5f;
@@ -36,6 +40,12 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float lookLimit = 85f;
     [ReadOnly][SerializeField] private bool invertMouseX;
     [ReadOnly][SerializeField] private bool invertMouseY;
+
+    [Header("Controller Look")]
+    [ReadOnly][SerializeField] private float controllerXSensitivity;
+    [ReadOnly][SerializeField] private float controllerYSensitivity;
+    [ReadOnly][SerializeField] private bool invertRightStickX;
+    [ReadOnly][SerializeField] private bool invertRightStickY;
 
     [Header("Head Bob - Accessibility")]
     [SerializeField] private bool useHeadBob;
@@ -139,10 +149,10 @@ public class FirstPersonController : MonoBehaviour
         sprintAction.action.Enable();
         pauseAction.action.Enable();
 
-        if (slideAction != null)
-        {
-            slideAction.action.Enable();
-        }
+        //if (slideAction != null)
+        //{
+        //    slideAction.action.Enable();
+        //}
     }
 
     private void OnDisable()
@@ -153,10 +163,10 @@ public class FirstPersonController : MonoBehaviour
         sprintAction.action.Disable();
         pauseAction.action.Disable();
 
-        if (slideAction != null)
-        {
-            slideAction.action.Disable();
-        }
+        //if (slideAction != null)
+        //{
+        //    slideAction.action.Disable();
+        //}
     }
 
     private void Update()
@@ -177,7 +187,7 @@ public class FirstPersonController : MonoBehaviour
         Look();
 
         Jump();
-        Slide();
+        //Slide();
         WallRun();
         Move();
         Menu();
@@ -215,24 +225,45 @@ public class FirstPersonController : MonoBehaviour
     {
         lookInput = lookAction.action.ReadValue<Vector2>();
 
-        float mouseX = lookInput.x * mouseSensitivity;
-        float mouseY = lookInput.y * mouseSensitivity;
-
-        // Inverted look control handling.
-        if (invertMouseX) mouseX *= -1;
-        if (invertMouseY) mouseY *= -1;
-
-        // Turn the player left/right
-        transform.Rotate(Vector3.up * mouseX);
-
-        // Steer the slide a little with the mouse
-        if (isSliding)
+        // Mouse sensitivity
+        if (currentControlScheme == ControlScheme.Keyboard)
         {
-            horizontalVelocity = Quaternion.Euler(0f, mouseX * slideSteeringPower, 0f) * horizontalVelocity;
+            float mouseX = lookInput.x * mouseSensitivity;
+            float mouseY = lookInput.y * mouseSensitivity;
+
+            // Inverted look control handling.
+            if (invertMouseX) mouseX *= -1;
+            if (invertMouseY) mouseY *= -1;
+
+            // Turn the player left/right
+            transform.Rotate(Vector3.up * mouseX);
+
+            // Look up/down
+            cameraPitch -= mouseY;
+        }
+        else if (currentControlScheme == ControlScheme.Gamepad)
+        {
+            float stickX = lookInput.x * controllerXSensitivity;
+            float stickY = lookInput.y * controllerYSensitivity;
+
+            // Inverted look control handling.
+            if (invertRightStickX) stickX *= -1;
+            if (invertRightStickY) stickY *= -1;
+
+            // Turn the player left/right
+            transform.Rotate(Vector3.up * stickX);
+
+            // Look up/down
+            cameraPitch -= stickY;
         }
 
-        // Look up/down
-        cameraPitch -= mouseY;
+        // Controller Sensitivity
+
+        // Steer the slide a little with the mouse
+        //if (isSliding)
+        //{
+        //    horizontalVelocity = Quaternion.Euler(0f, mouseX * slideSteeringPower, 0f) * horizontalVelocity;
+        //}
 
         cameraPitch = Mathf.Clamp(cameraPitch, -lookLimit, lookLimit);
 
@@ -467,7 +498,7 @@ public class FirstPersonController : MonoBehaviour
                 fovTimer += Time.deltaTime;
             }
             else playerCamera.fieldOfView = fieldOfView;
-        }        
+        }
     }
 
     #endregion
@@ -733,13 +764,41 @@ public class FirstPersonController : MonoBehaviour
     #region Player Preferences
     public void GetPlayerPrefs()
     {
+        // Accessibility
         fieldOfView = PlayerPrefs.GetInt("fieldOfView");
+        useHeadBob = PlayerPrefs.GetInt("headbob") == 1;
+
+        // Mouse
         mouseSensitivity = PlayerPrefs.GetInt("mouseSensitivity") * 0.01f;
         invertMouseX = PlayerPrefs.GetInt("invertMouseX") == 1;
         invertMouseY = PlayerPrefs.GetInt("invertMouseY") == 1;
-        useHeadBob = PlayerPrefs.GetInt("headbob") == 1;
+
+        // Controller
+        controllerXSensitivity = PlayerPrefs.GetInt("controllerSensitivityX") * 0.01f;
+        controllerYSensitivity = PlayerPrefs.GetInt("controllerSensitivityY") * 0.01f;
+        invertRightStickX = PlayerPrefs.GetInt("invertStickAimX") == 1;
+        invertRightStickY = PlayerPrefs.GetInt("invertStickAimY") == 1;
 
         playerCamera.fieldOfView = fieldOfView;
+    }
+    #endregion
+
+    #region Input Handling
+    public void OnInputChange()
+    {
+        // Get which input is currently used and update accordingly
+        switch (playerInput.currentControlScheme)
+        {
+            case "Keyboard&Mouse":
+                currentControlScheme = ControlScheme.Keyboard;
+                break;
+            case "Gamepad":
+                currentControlScheme = ControlScheme.Gamepad;
+                break;
+            default:
+                Debug.Log("No input found", this);
+                break;
+        }
     }
     #endregion
 }
