@@ -78,6 +78,11 @@ public class FirstPersonController : MonoBehaviour
 
     private float jumpBufferTime = 0.12f;
     private float jumpBufferCounter;
+    //duygu's changes
+    [Header("Rocket Boots")]
+    [SerializeField] private bool rocketBootsEnabled = false;
+    private bool hasUsedAirJump;
+    //END
 
     private CharacterController controller;
 
@@ -257,6 +262,13 @@ public class FirstPersonController : MonoBehaviour
         {
             return;
         }
+        //duygu's changes
+        //reset the extra jump when the player is grounded
+        if (IsGrounded())
+        {
+            hasUsedAirJump = false;
+        }
+        //END
 
         // Player can jump if they are on normal ground or standing on a moving platform
         if (IsGrounded())
@@ -278,8 +290,24 @@ public class FirstPersonController : MonoBehaviour
 
             //Debug.Log("NORMAL JUMP FIRED");
         }
+        //duygu's chages - rocket boots allow one additional jump while airborne
+        else if (rocketBootsEnabled && !hasUsedAirJump && !isWallRunning)
+        {
+            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            hasUsedAirJump = true;
+            jumpBufferCounter = 0f;
+        }
+        //END
 
     }
+    //duygus changes
+    public void EnableRocketBoots()
+    {
+        rocketBootsEnabled = true;
+        hasUsedAirJump = false;
+        Debug.Log("rocket boots activated");
+    }
+    //END
 
     private void Move()
     {
