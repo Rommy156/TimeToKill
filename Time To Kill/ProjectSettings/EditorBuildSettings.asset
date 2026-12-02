@@ -5,10 +5,19 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 0b35c43f34998d44ab53d35109a90f3a
+  - enabled: 1
+    path: Assets/Scenes/ShortTutorial.unity
+    guid: 39b1270239c28664abebb3849a1915be
+  - enabled: 1
+    path: Assets/Scenes/TutorialLevelV2.unity
+    guid: f989ca38f68ffc34d8e73c138c122679
+  - enabled: 1
+    path: Assets/Scenes/IndustrialRevelation.unity
+    guid: dadac1d9126856a46a40d8c0775dd799
+  - enabled: 0
     path: Assets/Scenes/TutorialLevel.unity
     guid: 4d7681963690658419b547be0cdb35b8
   m_configObjects:

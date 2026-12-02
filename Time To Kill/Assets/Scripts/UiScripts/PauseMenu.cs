@@ -42,7 +42,7 @@ public class PauseMenu : MonoBehaviour
     public void OnMainMenuClick()
     {
         // Load the menu scene.
-        //SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenu");
     }
     #endregion
 }

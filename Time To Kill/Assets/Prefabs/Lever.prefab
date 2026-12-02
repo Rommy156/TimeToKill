@@ -68,7 +68,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeverInteract
   leverAnimator: {fileID: 214951309481646057}
   door: {fileID: 0}
-  interactionKey: 25
+  doorStatusLight: {fileID: 0}
+  accessGrantedUI: {fileID: 0}
+  drawbridge: {fileID: 0}
+  interactionAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  leverInteractionPrompt: {fileID: 0}
+  leverPromptText: {fileID: 0}
 --- !u!1 &5923977505854404397
 GameObject:
   m_ObjectHideFlags: 0

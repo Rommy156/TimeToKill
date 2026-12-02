@@ -14,24 +14,34 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     [SerializeField][Range(1, 10)] private float wanderSearchDistance;
     [SerializeField][Range(1, 10)] private float waypointCloseness;
 
+    // Bite
+    [SerializeField] private GameObject attackArea;
+    [SerializeField][Range(1, 10)] private float attackDistance;
+    [SerializeField] private float attackRate;
+    [SerializeField][ReadOnly] private float attackTimer;
+    private float attackingLockout;
+    private bool isAttacking;
+
     // Flee
     [SerializeField] private int healthThreshold;
+    [SerializeField] private int maxHealth;
 
     // Heal
     [SerializeField][Range(0, 10)] private float healDistance;
+    private float healTimer;
 
-    enum State { Idle, Wander, Alert, Bite, Flee, Heal, Die}
+    enum State { Idle, Wander, Alert, Bite, Flee, Heal, Die }
     [ReadOnly][SerializeField] private State state;
 
     [Header("Debug")]
     [SerializeField] private DrawDebug showViewCone;
-    [SerializeField][ReadOnly] private Vector3 spawnPoint;
+    [SerializeField] private Transform wanderSphereLocation;
     enum DrawDebug { Default, None }
 
     private void Awake()
     {
         SetUpEnemy();
-        spawnPoint = transform.position;
+        maxHealth = health;
     }
 
     void Start()
@@ -118,7 +128,7 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
         // If the position is on the navmash, navigate to destination.
         while (!isLocationValid)
         {
-            randomLocation = spawnPoint + Random.insideUnitSphere * Random.Range(1, 15);
+            randomLocation = wanderSphereLocation.transform.position + Random.insideUnitSphere * Random.Range(1, 15);
             Debug.DrawRay(randomLocation, Vector3.up, Color.red, 3.0f);
 
             // Get the nearest point on the NavMesh.
@@ -137,8 +147,8 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     private void WanderState()
     {
         // When the player can be seen, enter AlertState and exit WanderState.
-        if (isPlayerInView()) 
-        { 
+        if (isPlayerInView())
+        {
             EnterAlert();
             return;
         }
@@ -153,6 +163,7 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
 
         // Reset the alert timer.
         alertTimer = alertTimerStart;
+        agent.destination = transform.position;
     }
 
     private void AlertState()
@@ -163,17 +174,62 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
         // Enter the IdleState if the alert timer runs out.
         if (alertTimer <= 0) EnterIdle();
         // Enter the BiteState if the alert timer reaches the threshold.
-        else if (alertTimer >= 10) EnterBite();
+        else if (alertTimer >= 4.5f) EnterBite();
     }
 
     private void EnterBite()
     {
         state = State.Bite;
+
+        // Reset the attack timer.
+        attackTimer = 0f;
+        attackingLockout = 0f;
+        isAttacking = false;
+        attackArea.gameObject.SetActive(false);
+
+        // Walk towards the player.
+        agent.SetDestination(player.transform.position);
     }
 
     private void BiteState()
     {
-        EnterAlert();
+        // When health is below half the maximum, enter FleeState.
+        if (health < (maxHealth / 2))
+        {
+            EnterFlee();
+            return;
+        }
+
+        // Increment the attack timer.
+        attackTimer += Time.deltaTime;
+
+        // If close enough to the player, stop moving and attack.
+        // When the player moves away, follow them.
+        if ((Vector3.Distance(transform.position, player.transform.position) <= attackDistance) && !isAttacking)
+        {
+            // Stop moving
+            agent.SetDestination(transform.position);
+
+            // Try to attack the player. Enable the collider in front of the enemy.
+            attackArea.gameObject.SetActive(true);
+            isAttacking = true;
+        }
+        else if (!isAttacking)
+        {
+            agent.SetDestination(player.transform.position);
+        }
+
+        if (isAttacking && attackingLockout <= 2) 
+        { 
+            attackingLockout += Time.deltaTime;
+        }
+        else EnterBite();
+
+        // When the player gets too far away, enter AlertState.
+        if (!isPlayerInView() && (Vector3.Distance(player.transform.position, transform.position) > healDistance))
+        {
+            EnterAlert();
+        }
     }
 
     private void EnterFlee()
@@ -189,6 +245,8 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     private void EnterHeal()
     {
         state = State.Heal;
+        // Reset heal timer.
+        healTimer = 0f;
         // Stop moving.
         agent.destination = transform.position;
     }
@@ -196,10 +254,17 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     private void HealState()
     {
         // Return to Fleeing if the enemy can see the player close to them.
-        if (isPlayerInView() && Vector3.Distance(transform.position, player.transform.position) <=healDistance)
+        if (isPlayerInView() && Vector3.Distance(transform.position, player.transform.position) <= healDistance)
         {
             EnterFlee();
             return;
+        }
+
+        healTimer += Time.deltaTime;
+        if (healTimer >= 2f)
+        {
+            health += 1;
+            healTimer = 0f;
         }
 
         // After healing, return to Alert if the player can be seen.
@@ -222,9 +287,15 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
     {
         health -= damage;
     }
+
+    public float GetDamage()
+    {
+        return damage;
+    }
     #endregion
 
     #region Debug
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         // Draw the default viewcone of the agent.
@@ -238,7 +309,8 @@ public class MeleeEnemyAI : EnemyBehaviour, IDamagable
             Handles.DrawSolidArc(transform.position, Vector3.right, transform.forward, -defaultFovVerticalAngle / 2, defaultFovRadius);
         }
 
-        Gizmos.DrawWireSphere(spawnPoint, 15);
+        if (wanderSphereLocation != null) Gizmos.DrawWireSphere(wanderSphereLocation.transform.position, 15);
     }
+#endif
     #endregion
 }
