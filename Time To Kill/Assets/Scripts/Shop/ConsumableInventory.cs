@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ConsumableInventory : MonoBehaviour
 {
@@ -8,7 +9,16 @@ public class ConsumableInventory : MonoBehaviour
         public ShopItem item;
         public int amount;
     }
+
+    //inventory
     [SerializeField] private ConsumableSlot[] slots = new ConsumableSlot[3];
+
+    //referances
+    [SerializeField] private GameTimer gameTimer;
+    [SerializeField] private QuantumStabilizer quantumStabilizer;
+    [SerializeField] private FirstPersonController playerController;
+    [SerializeField] private GrenadeThrower grenadeThrower;
+
     private void Awake()
     {
         for (int i = 0; i < slots.Length; i++)
@@ -19,26 +29,30 @@ public class ConsumableInventory : MonoBehaviour
             }
         }
     }
+
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
             UseSlot(0);
 
-        if (Input.GetKeyDown(KeyCode.Alpha2))
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
             UseSlot(1);
 
-        if (Input.GetKeyDown(KeyCode.Alpha3))
+        if (Keyboard.current.digit3Key.wasPressedThisFrame)
             UseSlot(2);
     }
+
     public void AddConsumable(ShopItem item)
     {
         if (item == null || item.type != ShopItemType.Consumable)
         {
-            Debug.LogWarning("invalid consumable item");
+            Debug.LogWarning("nvalid consumable item");
             return;
         }
 
-        //add to an existing slot if the same item is already there
         foreach (ConsumableSlot slot in slots)
         {
             if (slot.item == item)
@@ -49,7 +63,6 @@ public class ConsumableInventory : MonoBehaviour
             }
         }
 
-        //find an empty slot
         foreach (ConsumableSlot slot in slots)
         {
             if (slot.item == null)
@@ -75,7 +88,51 @@ public class ConsumableInventory : MonoBehaviour
         if (slot.item == null || slot.amount <= 0)
             return;
 
-        Debug.Log("Using " + slot.item.itemName);
+        bool usedSuccessfully = false;
+
+        if (slot.item.itemName == "Quantum Stabilizer")
+        {
+            if (quantumStabilizer != null && gameTimer != null)
+            {
+                quantumStabilizer.Use(gameTimer);
+                usedSuccessfully = true;
+            }
+            else
+            {
+                Debug.LogError("quantum Stabilizer references are missing", this);
+            }
+        }
+        else if (slot.item.itemName == "Rocket Boots")
+        {
+            if (playerController != null)
+            {
+                playerController.EnableRocketBoots();
+                usedSuccessfully = true;
+            }
+            else
+            {
+                Debug.LogError("player controller reference is missing", this);
+            }
+        }
+        else if (slot.item.itemName == "Grenade")
+        {
+            if (grenadeThrower != null)
+            {
+                grenadeThrower.UseGrenade();
+                usedSuccessfully = true;
+            }
+            else
+            {
+                Debug.LogError("grenade thrower reference is missing", this);
+            }
+        }
+        else
+        {
+            Debug.LogWarning("Unknown consumable: " + slot.item.itemName);
+        }
+
+        if (!usedSuccessfully)
+            return;
 
         slot.amount--;
 
@@ -95,6 +152,5 @@ public class ConsumableInventory : MonoBehaviour
         }
 
         return 0;
-
     }
 }
