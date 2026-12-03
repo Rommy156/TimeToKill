@@ -40,7 +40,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
     [SerializeField] private InputActionReference interact;
     [SerializeField] private InputActionReference shoot;
 
-    [Header("Controls-Controller")]
+    [Header("Controls-Sticks")]
     [SerializeField] private Slider controllerSensitivityX;
     [SerializeField] private TMP_InputField controllerSensitivityXInput;
     [SerializeField] private Slider controllerSensitivityY;
@@ -53,6 +53,12 @@ public class ModifyPlayerPrefs : MonoBehaviour
     [SerializeField] private Toggle invertStickAimY;
     [SerializeField] private Toggle invertStickMoveX;
     [SerializeField] private Toggle invertStickMoveY;
+
+    [Header("Controls-Gamepad")]
+    [SerializeField] private InputActionReference gamepadJump;
+    [SerializeField] private InputActionReference gamepadCrouch;
+    [SerializeField] private InputActionReference gamepadInteract;
+    [SerializeField] private InputActionReference gamepadShoot;
 
     [Header("Accessibility")]
     [SerializeField] private Toggle headbob;
