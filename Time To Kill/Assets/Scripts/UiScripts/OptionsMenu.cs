@@ -54,6 +54,7 @@ public class OptionsMenu : MonoBehaviour
 
         hasFontBeenSet = false;
         SetAllFonts();
+        SetVideoSettings();
 
         videoPanel.gameObject.SetActive(true);
     }
@@ -124,6 +125,7 @@ public class OptionsMenu : MonoBehaviour
         playerPrefs.SaveAllSettings();
         DisableSaveButtons();
         unsavedChangesPanel.gameObject.SetActive(false);
+        SetVideoSettings();
     }
 
     public void OnSettingChanged()
@@ -237,6 +239,36 @@ public class OptionsMenu : MonoBehaviour
                 gamepadPanel.gameObject.SetActive(true);
             }
         }
+    }
+    #endregion
+
+    #region Video Settings
+    private void SetVideoSettings()
+    {
+        // Set all the video settings based on user's saved settings.
+        // Fullscreen
+        switch (PlayerPrefs.GetInt("fullscreen", 0))
+        {
+            case 0:
+                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
+                break;
+            case 1:
+                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+                break;
+            case 2:
+                Screen.fullScreenMode = FullScreenMode.Windowed;
+                break;
+        }
+
+        // Aspect Ratio
+
+        // Resolution
+
+        // V-Sync and FPS
+        QualitySettings.vSyncCount = PlayerPrefs.GetInt("vSync", 1);
+        if (QualitySettings.vSyncCount == 0) Application.targetFrameRate = PlayerPrefs.GetInt("maxFramerate", 60);
+
+        // Auto adjust the option UI elements based on video settings.
     }
     #endregion
 }

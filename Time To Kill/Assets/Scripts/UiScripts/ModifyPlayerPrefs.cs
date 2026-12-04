@@ -11,6 +11,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
     [SerializeField] private TMP_Dropdown resolution;
     [SerializeField] private Slider maxFramerate;
     [SerializeField] private TMP_InputField maxFramerateInput;
+    [SerializeField] private Toggle vSync;
 
     [Header("Audio")]
     [SerializeField] private Slider mainVolume;
@@ -94,6 +95,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         aspectRatio.value = PlayerPrefs.GetInt("aspectRatio", 0);
         resolution.value = PlayerPrefs.GetInt("resolution", 1);
         maxFramerate.value = PlayerPrefs.GetInt("maxFramerate", 60);
+        vSync.isOn = PlayerPrefs.GetInt("vSync", 1) == 1 ? true : false;
 
         // Audio
         mainVolume.value = PlayerPrefs.GetInt("mainVolume", 50);
@@ -154,6 +156,7 @@ public class ModifyPlayerPrefs : MonoBehaviour
         PlayerPrefs.SetInt("aspectRatio", aspectRatio.value);
         PlayerPrefs.SetInt("resolution", resolution.value);
         PlayerPrefs.SetInt("maxFramerate", (int)maxFramerate.value);
+        PlayerPrefs.SetInt("vSync", vSync.isOn ? 1 : 0);
 
         // Audio
         PlayerPrefs.SetInt("mainVolume", (int)mainVolume.value);
