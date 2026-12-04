@@ -618,7 +618,6 @@ public class Shop : MonoBehaviour
             return;
         }
         //DUYGU'S CHANGES
-        // duygu's changes
         int itemCost = Mathf.CeilToInt(slot.item.cost);
         string line = $"{typed}  >  {slot.item.itemName}  ({itemCost} C)";
 

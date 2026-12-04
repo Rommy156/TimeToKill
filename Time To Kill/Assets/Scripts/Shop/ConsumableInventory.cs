@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.UI;
+
 
 public class ConsumableInventory : MonoBehaviour
 {
@@ -11,13 +14,18 @@ public class ConsumableInventory : MonoBehaviour
     }
 
     //inventory
-    [SerializeField] private ConsumableSlot[] slots = new ConsumableSlot[3];
+    [SerializeField] private ConsumableSlot[] slots = new ConsumableSlot[4];
 
     //referances
     [SerializeField] private GameTimer gameTimer;
     [SerializeField] private QuantumStabilizer quantumStabilizer;
     [SerializeField] private FirstPersonController playerController;
     [SerializeField] private GrenadeThrower grenadeThrower;
+    //HUD refs
+    [SerializeField] private Image[] slotIcons=new Image[4];
+    [SerializeField] private TMP_Text[] amountTexts=new TMP_Text[4];
+    [SerializeField] private Image[] slotBackgrounds=new Image[4];
+    
 
     private void Awake()
     {
@@ -28,6 +36,7 @@ public class ConsumableInventory : MonoBehaviour
                 slots[i] = new ConsumableSlot();
             }
         }
+        RefreshHUD();
     }
 
     private void Update()
@@ -42,9 +51,20 @@ public class ConsumableInventory : MonoBehaviour
             UseSlot(1);
 
         if (Keyboard.current.digit3Key.wasPressedThisFrame)
-            UseSlot(2);
-    }
 
+            UseSlot(2);
+        if (Keyboard.current.digit4Key.wasPressedThisFrame)
+            UseSlot(3);
+    }
+    public void HandleItemPurchased(ShopItem item)
+    {
+        if (item == null)
+            return;
+        if (item.type != ShopItemType.Consumable)
+            return;
+        AddConsumable(item);
+
+    }
     public void AddConsumable(ShopItem item)
     {
         if (item == null || item.type != ShopItemType.Consumable)
@@ -59,6 +79,7 @@ public class ConsumableInventory : MonoBehaviour
             {
                 slot.amount++;
                 Debug.Log(item.itemName + " amount: " + slot.amount);
+                RefreshHUD();
                 return;
             }
         }
@@ -71,6 +92,7 @@ public class ConsumableInventory : MonoBehaviour
                 slot.amount = 1;
 
                 Debug.Log(item.itemName + " added to inventory");
+                RefreshHUD();
                 return;
             }
         }
@@ -140,6 +162,26 @@ public class ConsumableInventory : MonoBehaviour
         {
             slot.amount = 0;
             slot.item = null;
+        }
+        RefreshHUD();
+    }
+    private void RefreshHUD()
+    {
+        for (int i = 0; i < slots.Length; i++)
+        {
+            ShopItem item = slots[i].item;
+            int amount = slots[i].amount;
+
+            if (i < slotIcons.Length && slotIcons[i] != null)
+            {
+                slotIcons[i].sprite = item != null ? item.icon : null;
+                slotIcons[i].enabled = item != null && item.icon != null;
+            }
+
+            if (i < amountTexts.Length && amountTexts[i] != null)
+            {
+                amountTexts[i].text = "x" + amount;
+            }
         }
     }
 
