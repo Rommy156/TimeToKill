@@ -20,6 +20,10 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private InputActionReference sprintAction;
     [SerializeField] private InputActionReference slideAction;
     [SerializeField] private InputActionReference pauseAction;
+
+    [Header("UI Input Actions")]
+    [SerializeField] private InputActionReference uiMoveAction;
+
     private enum ControlScheme { Keyboard, Gamepad }
     [SerializeField][ReadOnly] private ControlScheme currentControlScheme;
 
@@ -739,6 +743,9 @@ public class FirstPersonController : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
+            // Enable UI controls.
+            uiMoveAction.action.Enable();
+
             // Open the pause menu.
             pauseMenu.SetActive(true);
             isMenuActive = true;
@@ -753,6 +760,9 @@ public class FirstPersonController : MonoBehaviour
             moveAction.action.Enable();
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+
+            // Disable UI controls.
+            uiMoveAction.action.Disable();
 
             // Close the pause menu.
             pauseMenu.SetActive(false);

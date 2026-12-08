@@ -56,7 +56,13 @@ public class OptionsMenu : MonoBehaviour
         SetAllFonts();
         SetVideoSettings();
 
-        videoPanel.gameObject.SetActive(true);
+        OnVideoClick();
+    }
+
+    private void OnEnable()
+    {
+        DisableAllPanels();
+        OnVideoClick();
     }
 
     #region Top Bar Buttons
