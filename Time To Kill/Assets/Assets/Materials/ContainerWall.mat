@@ -30,7 +30,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Tiling: 0.3
+    - _Tiling: 0.2
     - _UseTriplanar: 0
     m_Colors: []
   m_BuildTextureStacks: []
