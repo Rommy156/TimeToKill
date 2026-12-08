@@ -4488,10 +4488,10 @@ RectTransform:
   - {fileID: 1476384617}
   - {fileID: 469668779}
   - {fileID: 589008101}
-  - {fileID: 1020085418}
   - {fileID: 707914702}
   - {fileID: 1804485292}
   - {fileID: 1761311838}
+  - {fileID: 1020085418}
   m_Father: {fileID: 1675469961}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5791,6 +5791,9 @@ MonoBehaviour:
   gameOverPanel: {fileID: 349003363}
   levelCompletePanel: {fileID: 1870767440}
   playerController: {fileID: 2143911057}
+  gameTimer: {fileID: 323347792}
+  completionTimeValue: {fileID: 663179613}
+  gameplayCanvas: {fileID: 224135996}
 --- !u!114 &323347794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11394,6 +11397,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1915290604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!114 &663179613 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4244946154561783844, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
+  m_PrefabInstance: {fileID: 1932488921}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &663627571
 GameObject:
   m_ObjectHideFlags: 0
@@ -33723,68 +33737,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 323347793}
-    - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: RestartGame
-      objectReference: {fileID: 0}
-    - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GameOverManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 784462168926021921, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
+    - target: {fileID: 3423787737243789155, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 323347793}
     - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: RestartGame
-      objectReference: {fileID: 0}
-    - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GameOverManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 3652734796827388988, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 4412158303558820241, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
-      propertyPath: m_SortingOrder
-      value: 100
-      objectReference: {fileID: 0}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 323347793}
+    - target: {fileID: 6714815430301778043, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 323347793}
     - target: {fileID: 7172285089345893308, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
       propertyPath: m_Name
       value: TTK_ResultScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 8099468786163872328, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9038747482116548683, guid: b560bd7108542a1419ca38c83da766ad, type: 3}
       propertyPath: m_Pivot.x

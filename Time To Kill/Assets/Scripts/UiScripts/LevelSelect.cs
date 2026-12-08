@@ -5,8 +5,21 @@ public class LevelSelect : MonoBehaviour
 {
     private void Start()
     {
+        // Make sure the level selection panel is centered
         gameObject.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-        gameObject.SetActive(false);
+
+        // Check is the player returned here after finishing a level
+        if (GameOverManager.openLevelSelectOnLoad)
+        {
+            // Clear the request so it only happens once
+            GameOverManager.openLevelSelectOnLoad = false;
+        }
+        else
+        {
+            // Normally keep level selection hidden until the player opens it
+            gameObject.SetActive(false);
+        }
+        
     }
 
     public void OnClickBack()
