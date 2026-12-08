@@ -1401,6 +1401,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1435192197839180628, guid: a0b3a73c3faa1ce4f99c14fb64e0c734, type: 3}
+      propertyPath: elementToSelect
+      value: 
+      objectReference: {fileID: 4828171244903287742}
     - target: {fileID: 1446319284562743952, guid: a0b3a73c3faa1ce4f99c14fb64e0c734, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

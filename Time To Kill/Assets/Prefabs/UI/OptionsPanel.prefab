@@ -3316,6 +3316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2887012574262041201}
   - component: {fileID: 919462692545928611}
+  - component: {fileID: 6770972037677629256}
   m_Layer: 5
   m_Name: InvertControllerMoveYToggle
   m_TagString: Untagged
@@ -3402,7 +3403,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6770972037677629256}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6770972037677629256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 512752425594527220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 919462692545928611}
+  background: {fileID: 2834450540257571545}
+  checkmark: {fileID: 3932011904968124299}
 --- !u!1 &528612395731397157
 GameObject:
   m_ObjectHideFlags: 0
@@ -4459,6 +4491,7 @@ GameObject:
   m_Component:
   - component: {fileID: 97517023317156381}
   - component: {fileID: 5835295919463130613}
+  - component: {fileID: 6744874547009736107}
   m_Layer: 5
   m_Name: VSyncToggle
   m_TagString: Untagged
@@ -4481,10 +4514,10 @@ RectTransform:
   - {fileID: 4066232215470780178}
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1422.469, y: -285}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5835295919463130613
 MonoBehaviour:
@@ -4557,7 +4590,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6744874547009736107}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!114 &6744874547009736107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 784359835516486288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 5835295919463130613}
+  background: {fileID: 5994796403707606234}
+  checkmark: {fileID: 3039160151628845922}
 --- !u!1 &799342213731836747
 GameObject:
   m_ObjectHideFlags: 0
@@ -5353,8 +5417,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7657443094812755165}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6368,7 +6432,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &474289805556547891
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8495,7 +8559,7 @@ RectTransform:
   m_Father: {fileID: 5896533027602426265}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9065,6 +9129,7 @@ GameObject:
   - component: {fileID: 3744248883420825584}
   - component: {fileID: 3664694873605552540}
   - component: {fileID: 3887780626633520808}
+  - component: {fileID: 121876347362773806}
   m_Layer: 5
   m_Name: AspectRatioDropdown
   m_TagString: Untagged
@@ -9089,10 +9154,10 @@ RectTransform:
   - {fileID: 2713552330140783563}
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1422.469, y: -145}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3744248883420825584
 CanvasRenderer:
@@ -9205,6 +9270,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &121876347362773806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891925560327155460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914845693750d234e982c8bd320c855e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSelectionUpdater
+  unselected: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  selected: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
 --- !u!1 &1918324414135208729
 GameObject:
   m_ObjectHideFlags: 0
@@ -9238,7 +9317,7 @@ RectTransform:
   m_Father: {fileID: 6561374085637861833}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -10075,9 +10154,9 @@ RectTransform:
   m_Father: {fileID: 4887377280963457371}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -17, y: 20}
+  m_SizeDelta: {x: 0, y: 20}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &4320170143629164454
 CanvasRenderer:
@@ -10273,10 +10352,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 422.46893, y: -75}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7628178741538522404
 CanvasRenderer:
@@ -10788,6 +10867,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3543488868373411697}
   - component: {fileID: 6169667441347678871}
+  - component: {fileID: 2661324993492856137}
   m_Layer: 5
   m_Name: InvertMouseYToggle
   m_TagString: Untagged
@@ -10874,7 +10954,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2661324993492856137}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &2661324993492856137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069738512787265741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 6169667441347678871}
+  background: {fileID: 4335842470593499908}
+  checkmark: {fileID: 5071082447506046216}
 --- !u!1 &2110533346282109020
 GameObject:
   m_ObjectHideFlags: 0
@@ -11120,7 +11231,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -11881,10 +11992,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -285}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6576645153547920042
 CanvasRenderer:
@@ -13122,6 +13233,7 @@ GameObject:
   - component: {fileID: 2808632196534862975}
   - component: {fileID: 7637762009598704236}
   - component: {fileID: 3581747371188390516}
+  - component: {fileID: 1435192197839180628}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -13243,6 +13355,32 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1435192197839180628}
+        m_TargetAssemblyTypeName: UiSelectOnInteraction, Assembly-CSharp
+        m_MethodName: JumpToElement
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1435192197839180628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2495754024700644358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fcb662d9bdee9f4f9d4ad18323c7254, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSelectOnInteraction
+  eventSystem: {fileID: 0}
+  elementToSelect: {fileID: 0}
 --- !u!1 &2528223404683554084
 GameObject:
   m_ObjectHideFlags: 0
@@ -13963,10 +14101,10 @@ RectTransform:
   - {fileID: 371704248996142432}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -355}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2709231478735683414
 GameObject:
@@ -14075,10 +14213,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 422.46893, y: -355}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8728766954119959709
 CanvasRenderer:
@@ -15961,6 +16099,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7745036273242212667}
   - component: {fileID: 5819027968265657333}
+  - component: {fileID: 8640924609383606356}
   m_Layer: 5
   m_Name: InvertControllerMoveXToggle
   m_TagString: Untagged
@@ -16047,7 +16186,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 8640924609383606356}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &8640924609383606356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3061512743345554530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 5819027968265657333}
+  background: {fileID: 1920490726094553717}
+  checkmark: {fileID: 8231932097148374436}
 --- !u!1 &3066593250298320523
 GameObject:
   m_ObjectHideFlags: 0
@@ -17394,10 +17564,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -495}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5185480531208260940
 CanvasRenderer:
@@ -17509,6 +17679,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3790029801073273109}
   - component: {fileID: 7310445439681731477}
+  - component: {fileID: 5144786636946082035}
   m_Layer: 5
   m_Name: MovingMenuToggle
   m_TagString: Untagged
@@ -17531,10 +17702,10 @@ RectTransform:
   - {fileID: 8481429427668446256}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -285}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7310445439681731477
 MonoBehaviour:
@@ -17595,7 +17766,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 5144786636946082035}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!114 &5144786636946082035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3290079460206046768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 7310445439681731477}
+  background: {fileID: 3477596267304145973}
+  checkmark: {fileID: 7942753410573182777}
 --- !u!1 &3296687926276376647
 GameObject:
   m_ObjectHideFlags: 0
@@ -19046,7 +19248,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -19328,10 +19530,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 922.46893, y: -215}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3574892285489681240
 GameObject:
@@ -19441,7 +19643,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -19721,10 +19923,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -215}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3680480352925669605
 GameObject:
@@ -19756,10 +19958,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -425}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3689811685154867339
 GameObject:
@@ -20562,7 +20764,7 @@ RectTransform:
   m_Father: {fileID: 8049949269931862851}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -21087,7 +21289,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &3930149077613838963
@@ -21121,10 +21323,10 @@ RectTransform:
   - {fileID: 1002613872471297675}
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 922.46893, y: -355}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3952994373502123002
 GameObject:
@@ -21296,6 +21498,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1186247103643932971}
   - component: {fileID: 4074624465618175222}
+  - component: {fileID: 4080336143695189945}
   m_Layer: 5
   m_Name: SubtitlesToggle
   m_TagString: Untagged
@@ -21382,7 +21585,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4080336143695189945}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!114 &4080336143695189945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4036775873092936273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 4074624465618175222}
+  background: {fileID: 5921729577288180951}
+  checkmark: {fileID: 3919595405844075310}
 --- !u!1 &4080703348624618101
 GameObject:
   m_ObjectHideFlags: 0
@@ -22356,10 +22590,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 922.46893, y: -145}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4389169577993372115
 GameObject:
@@ -23334,10 +23568,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -355}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1888561878486788087
 CanvasRenderer:
@@ -24504,10 +24738,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -495}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4704365853068431419
 GameObject:
@@ -24539,10 +24773,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -145}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4709263201747898310
 GameObject:
@@ -25216,9 +25450,9 @@ RectTransform:
   m_Father: {fileID: 4887377280963457371}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -7.199951, y: 0}
-  m_SizeDelta: {x: 20, y: -17}
+  m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &9068131469246701713
 CanvasRenderer:
@@ -25650,10 +25884,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 922.46893, y: -75}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4896796001252787753
 GameObject:
@@ -25956,7 +26190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4887377280963457371
 RectTransform:
   m_ObjectHideFlags: 0
@@ -26599,7 +26833,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.000061035, y: 0.0002532072}
-  m_SizeDelta: {x: -0.00012207, y: 430}
+  m_SizeDelta: {x: -0.00012207, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &8457294390933428577
 MonoBehaviour:
@@ -27105,9 +27339,9 @@ RectTransform:
   m_Father: {fileID: 474289805556547891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 20}
+  m_SizeDelta: {x: -17, y: 20}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &6016173269475225491
 CanvasRenderer:
@@ -28554,9 +28788,9 @@ RectTransform:
   m_Father: {fileID: 474289805556547891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -17, y: -17}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6502838619028959536
 CanvasRenderer:
@@ -28727,6 +28961,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3481223539945652912}
   - component: {fileID: 4976819046574109602}
+  - component: {fileID: 8170934872664693970}
   m_Layer: 5
   m_Name: InvertControllerAimYToggle
   m_TagString: Untagged
@@ -28813,7 +29048,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 8170934872664693970}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &8170934872664693970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5598338246267297232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 4976819046574109602}
+  background: {fileID: 2335289690358388018}
+  checkmark: {fileID: 3521091020750186515}
 --- !u!1 &5610159339242093817
 GameObject:
   m_ObjectHideFlags: 0
@@ -29097,10 +29363,10 @@ RectTransform:
   - {fileID: 6561374085637861833}
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1422.469, y: -355}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1944252395454784428
 MonoBehaviour:
@@ -29371,7 +29637,7 @@ RectTransform:
   m_Father: {fileID: 1084930636907660124}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -30096,7 +30362,7 @@ RectTransform:
   m_Father: {fileID: 9222943005242730243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -31028,10 +31294,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -425}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2409552714097508703
 CanvasRenderer:
@@ -31814,6 +32080,7 @@ GameObject:
   - component: {fileID: 6204240840670311890}
   - component: {fileID: 7740740257658655635}
   - component: {fileID: 1580480562864400568}
+  - component: {fileID: 9096791141917128688}
   m_Layer: 5
   m_Name: ResolutionDropdown
   m_TagString: Untagged
@@ -31838,10 +32105,10 @@ RectTransform:
   - {fileID: 4403037704404919334}
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1422.469, y: -215}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6204240840670311890
 CanvasRenderer:
@@ -31957,6 +32224,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &9096791141917128688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6299630441704989223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914845693750d234e982c8bd320c855e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSelectionUpdater
+  unselected: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  selected: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
 --- !u!1 &6373393362387117212
 GameObject:
   m_ObjectHideFlags: 0
@@ -33047,10 +33328,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -145}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3918412849580491026
 CanvasRenderer:
@@ -33299,6 +33580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5588809273264756622}
   - component: {fileID: 3056919888087799353}
+  - component: {fileID: 1479715290205254598}
   m_Layer: 5
   m_Name: InvertMouseXToggle
   m_TagString: Untagged
@@ -33385,7 +33667,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1479715290205254598}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1479715290205254598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6554239880638202276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 3056919888087799353}
+  background: {fileID: 4771127852983011907}
+  checkmark: {fileID: 3411566765277745129}
 --- !u!1 &6563388375699175432
 GameObject:
   m_ObjectHideFlags: 0
@@ -33481,6 +33794,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8398436074694483482}
   - component: {fileID: 1949530692133130618}
+  - component: {fileID: 8307127399249004779}
   m_Layer: 5
   m_Name: CameraShakeToggle
   m_TagString: Untagged
@@ -33503,10 +33817,10 @@ RectTransform:
   - {fileID: 3578027878227032298}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -145}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1949530692133130618
 MonoBehaviour:
@@ -33567,7 +33881,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 8307127399249004779}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!114 &8307127399249004779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6577115087380498120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 1949530692133130618}
+  background: {fileID: 6365042217644143140}
+  checkmark: {fileID: 8950591465383362300}
 --- !u!1 &6609786120385074978
 GameObject:
   m_ObjectHideFlags: 0
@@ -35537,7 +35882,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.000061035, y: 0.0002532072}
-  m_SizeDelta: {x: -0.00012207, y: 0}
+  m_SizeDelta: {x: -0.00012207, y: 570}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5130333041611580051
 MonoBehaviour:
@@ -35852,10 +36197,10 @@ RectTransform:
   - {fileID: 7657443094812755165}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -355}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &755381044391831261
 MonoBehaviour:
@@ -37343,9 +37688,9 @@ RectTransform:
   m_Father: {fileID: 474289805556547891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -7.199951, y: 0}
-  m_SizeDelta: {x: 20, y: 0}
+  m_SizeDelta: {x: 20, y: -17}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &8574110316230140392
 CanvasRenderer:
@@ -38892,10 +39237,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 422.46893, y: -215}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2262711909844683032
 CanvasRenderer:
@@ -41769,10 +42114,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -215}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3094495142231839363
 CanvasRenderer:
@@ -41906,10 +42251,10 @@ RectTransform:
   - {fileID: 7998980348363503377}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -215}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3873785020226930003
 MonoBehaviour:
@@ -42003,10 +42348,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 422.46893, y: -285}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7872217325993037156
 CanvasRenderer:
@@ -42543,6 +42888,7 @@ GameObject:
   - component: {fileID: 6819116166068270306}
   - component: {fileID: 152985389722519827}
   - component: {fileID: 1054525371207725166}
+  - component: {fileID: 5161760196183458130}
   m_Layer: 5
   m_Name: FullscreenDropdown
   m_TagString: Untagged
@@ -42567,10 +42913,10 @@ RectTransform:
   - {fileID: 7324651119736455980}
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1422.469, y: -75}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6819116166068270306
 CanvasRenderer:
@@ -42686,6 +43032,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &5161760196183458130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197182379852045050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914845693750d234e982c8bd320c855e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSelectionUpdater
+  unselected: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  selected: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
 --- !u!1 &8206153180883265296
 GameObject:
   m_ObjectHideFlags: 0
@@ -42754,7 +43114,7 @@ RectTransform:
   m_Father: {fileID: 702904376160759101}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -42969,10 +43329,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 922.46893, y: -285}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8234070628881379876
 GameObject:
@@ -43240,6 +43600,7 @@ GameObject:
   m_Component:
   - component: {fileID: 983451626535201726}
   - component: {fileID: 5970971450240932931}
+  - component: {fileID: 7684517315148422631}
   m_Layer: 5
   m_Name: HeadbobToggle
   m_TagString: Untagged
@@ -43262,10 +43623,10 @@ RectTransform:
   - {fileID: 1901211769519673091}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -75}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5970971450240932931
 MonoBehaviour:
@@ -43326,7 +43687,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 7684517315148422631}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!114 &7684517315148422631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8255845985722160161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 5970971450240932931}
+  background: {fileID: 3967009727202446497}
+  checkmark: {fileID: 8464697805619874874}
 --- !u!1 &8271035000486550560
 GameObject:
   m_ObjectHideFlags: 0
@@ -43762,6 +44154,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8229562977628037817}
   - component: {fileID: 2307617328731655537}
+  - component: {fileID: 1756194154706986012}
   m_Layer: 5
   m_Name: InvertControllerAimXToggle
   m_TagString: Untagged
@@ -43848,7 +44241,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1756194154706986012}
+        m_TargetAssemblyTypeName: ToggleSelectionUpdater, Assembly-CSharp
+        m_MethodName: OnToggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1756194154706986012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8379167721052590282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71ca76824717da48b6eb1d69dbee6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSelectionUpdater
+  offUnselected: {fileID: 1918600975, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onUnselected: {fileID: -2066195224, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  offSelected: {fileID: -613036623, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  onSelected: {fileID: 1573388734, guid: 099cf5ec4bcc86f438c16edac6c372c7, type: 3}
+  toggle: {fileID: 2307617328731655537}
+  background: {fileID: 8442556864881431551}
+  checkmark: {fileID: 2616641199335533181}
 --- !u!1 &8442474475130828654
 GameObject:
   m_ObjectHideFlags: 0
@@ -44068,7 +44492,7 @@ RectTransform:
   m_Father: {fileID: 7086600511294782500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -44757,10 +45181,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -285}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8564592249130670165
 GameObject:
@@ -45574,6 +45998,7 @@ GameObject:
   - component: {fileID: 2174596629412609526}
   - component: {fileID: 5779850862182013929}
   - component: {fileID: 290095484470916341}
+  - component: {fileID: 4650255792500612210}
   m_Layer: 5
   m_Name: ColourblindDropdown
   m_TagString: Untagged
@@ -45598,10 +46023,10 @@ RectTransform:
   - {fileID: 2769650473999220107}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -495}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2174596629412609526
 CanvasRenderer:
@@ -45720,6 +46145,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &4650255792500612210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8726390354538807877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914845693750d234e982c8bd320c855e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSelectionUpdater
+  unselected: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  selected: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
 --- !u!1 &8748801619367031136
 GameObject:
   m_ObjectHideFlags: 0
@@ -46041,10 +46480,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7588302597271642737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 422.46893, y: -145}
-  m_SizeDelta: {x: 500, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5605608906136399097
 CanvasRenderer:
@@ -47671,6 +48110,7 @@ GameObject:
   - component: {fileID: 5450292196175121765}
   - component: {fileID: 5500950492041443424}
   - component: {fileID: 1463264671947344318}
+  - component: {fileID: 3546761039256428240}
   m_Layer: 5
   m_Name: FontDropdown
   m_TagString: Untagged
@@ -47695,10 +48135,10 @@ RectTransform:
   - {fileID: 701626488583456287}
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1422.469, y: -425}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5450292196175121765
 CanvasRenderer:
@@ -47826,6 +48266,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &3546761039256428240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9012114348627345015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914845693750d234e982c8bd320c855e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiSelectionUpdater
+  unselected: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  selected: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
 --- !u!1 &9088848940624119577
 GameObject:
   m_ObjectHideFlags: 0
@@ -47858,10 +48312,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 422.46893, y: -75}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6382810444077311628
 CanvasRenderer:
@@ -47960,7 +48414,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &9092728017425141444
@@ -48112,6 +48566,7 @@ GameObject:
   - component: {fileID: 8163930486693795003}
   - component: {fileID: 9214069027887968391}
   - component: {fileID: 9129182198850905590}
+  - component: {fileID: 1199866968221575546}
   m_Layer: 5
   m_Name: AudioChannelDropdown
   m_TagString: Untagged
@@ -48252,6 +48707,20 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &1199866968221575546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9093566919452006144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914845693750d234e982c8bd320c855e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropdownSelectionUpdater
+  unselected: {fileID: -1901555049, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
+  selected: {fileID: 1302740393, guid: d6ed9be98ba9a754a8595e2568d6f5e9, type: 3}
 --- !u!1 &9095427393871714771
 GameObject:
   m_ObjectHideFlags: 0
@@ -48834,10 +49303,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1687283740440571025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 922.46893, y: -75}
+  m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &9166746047030919562
 GameObject:
@@ -49015,9 +49484,9 @@ RectTransform:
   m_Father: {fileID: 4887377280963457371}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -17, y: -17}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3116897784165026600
 CanvasRenderer:
