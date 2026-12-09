@@ -94,31 +94,27 @@ public class LeverInteract : MonoBehaviour
         // If this lever has a regular door, then open it
         if (door != null)
         {
-            // Tells the connected door to open
             door.OpenDoor();
 
             // If this door has a warning light change it green
             if (doorStatusLight != null)
             {
-                // Tells our DoorStatusLight script that the door is unlocked and changes both the material and the Point Light colour
                 doorStatusLight.UnlockDoor();
-            }
-
-            if (accessGrantedUI != null)
-            {
-                // Tell our UI script to play its popup animation
-                accessGrantedUI.ShowPopup();
             }
         }
 
         // If this lever has a drawbridge lower it
         if (drawbridge != null)
         {
-            // Tells the connected door to open
             drawbridge.LowerBridge();
         }
-    }
 
+        // Show the assigned notification when the lever is activated
+        if (accessGrantedUI != null)
+        {
+            accessGrantedUI.ShowPopup();
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {

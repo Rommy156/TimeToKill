@@ -4400,6 +4400,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TemporaryRespawn
   player: {fileID: 2143911056}
   playerController: {fileID: 2143911050}
+  platformsToReset: []
+  platformsToResetToB: []
+  useCustomRespawnFacing: 0
+  respawnYRotation: 0
+  useReturnJourneyFacing: 0
+  returnYRotation: 0
 --- !u!4 &151586563
 Transform:
   m_ObjectHideFlags: 0
@@ -17369,7 +17375,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.022
+      value: -2.91
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -36314,7 +36320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd202e3d3dbcbe54cb431baea9bee0fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillPlane
-  respawnPoint: {fileID: 0}
+  respawnPoint: {fileID: 151586562}
 --- !u!114 &1494372762
 MonoBehaviour:
   m_ObjectHideFlags: 0

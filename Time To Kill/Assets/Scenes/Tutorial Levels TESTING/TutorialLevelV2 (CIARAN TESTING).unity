@@ -5394,7 +5394,9 @@ MonoBehaviour:
   gameOverPanel: {fileID: 349003363}
   levelCompletePanel: {fileID: 1870767440}
   playerController: {fileID: 2143911057}
+  gameTimer: {fileID: 0}
   completionTimeValue: {fileID: 131284026}
+  gameplayCanvas: {fileID: 0}
 --- !u!114 &323347794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11027,15 +11029,15 @@ PrefabInstance:
       objectReference: {fileID: 323347792}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 94.15
+      value: -0.35
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.905
+      value: 1.13
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.99
+      value: -4.5
       objectReference: {fileID: 0}
     - target: {fileID: 3501632704416431503, guid: 3c5bd7173be3ae2498425de6e4b9c85f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -39632,14 +39634,14 @@ SceneRoots:
   - {fileID: 798122049}
   - {fileID: 692178691}
   - {fileID: 1616534565}
+  - {fileID: 1932488921}
+  - {fileID: 8803509448136192740}
   - {fileID: 1454517672}
   - {fileID: 27115025}
   - {fileID: 546835571}
   - {fileID: 1168553411}
   - {fileID: 464224709}
-  - {fileID: 1932488921}
   - {fileID: 381134301}
   - {fileID: 2120242924}
   - {fileID: 1263346663}
   - {fileID: 178877415}
-  - {fileID: 8803509448136192740}
