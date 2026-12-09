@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.XInput;
 using UnityEngine.UI;
 
 public class OptionsMenu : MonoBehaviour
@@ -38,6 +41,12 @@ public class OptionsMenu : MonoBehaviour
     private InputAction categoryRight;
     private InputAction backOut;
 
+    [Header("Category Navigation")]
+    [SerializeField] private Image navigateLeft;
+    [SerializeField] private Image navigateRight;
+    [SerializeField] private Sprite[] leftIndicators;
+    [SerializeField] private Sprite[] rightIndicators;
+
     [Header("Font Handling")]
     [SerializeField] private TMP_FontAsset[] fonts;
     private bool hasFontBeenSet;
@@ -66,6 +75,8 @@ public class OptionsMenu : MonoBehaviour
         categoryLeft = playerInput.actions["CategoryLeft"];
         categoryRight = playerInput.actions["CategoryRight"];
         backOut = playerInput.actions["Cancel"];
+
+        UpdateNavigationIndicators();
 
         hasFontBeenSet = false;
         SetAllFonts();
@@ -278,6 +289,22 @@ public class OptionsMenu : MonoBehaviour
                 gamepadPanel.gameObject.SetActive(true);
                 controlsRect.content = gamepadPanel;
             }
+        }
+        if (playerInput != null) UpdateNavigationIndicators();
+    }
+
+    private void UpdateNavigationIndicators()
+    {
+        // Set the correct visual indicators
+        if (playerInput.currentControlScheme.Equals("Keyboard&Mouse"))
+        {
+            navigateLeft.sprite = leftIndicators[3];
+            navigateRight.sprite = rightIndicators[3];
+        }
+        else if (playerInput.currentControlScheme.Equals("Gamepad"))
+        {
+            navigateLeft.sprite = leftIndicators[2];
+            navigateRight.sprite = rightIndicators[2];
         }
     }
 
