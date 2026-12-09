@@ -1,6 +1,6 @@
 /*
  * BY: CIARAN MCILVANEY
- * Platform Cable
+ * Platform Cable Script
  * 
  * Makes a cable follow a moving platform while keeping it attached to the ceiling
  */
