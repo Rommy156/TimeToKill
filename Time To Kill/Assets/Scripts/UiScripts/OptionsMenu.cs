@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,8 +15,11 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] private Button resetToDefaultsButton;
     [SerializeField] private Button revertChangesButton;
     [SerializeField] private Button applyChangesButton;
+    [SerializeField] private Button closeOptionsButton;
     [SerializeField] private Sprite defaultButtonSprite;
     [SerializeField] private Sprite clickedButtonSprite;
+    private Button[] categoryButtons;
+    private int currentCategoryButton;
 
     [Header("Category Panels")]
     [SerializeField] private RectTransform gameplayPanel;
@@ -26,9 +30,13 @@ public class OptionsMenu : MonoBehaviour
     [SerializeField] private RectTransform unsavedChangesPanel;
 
     [Header("Controls Pages")]
+    [SerializeField] private ScrollRect controlsRect;
     [SerializeField] private RectTransform keyboardMousePanel;
     [SerializeField] private RectTransform gamepadPanel;
     [SerializeField] private PlayerInput playerInput;
+    private InputAction categoryLeft;
+    private InputAction categoryRight;
+    private InputAction backOut;
 
     [Header("Font Handling")]
     [SerializeField] private TMP_FontAsset[] fonts;
@@ -52,6 +60,13 @@ public class OptionsMenu : MonoBehaviour
         if (playerPrefs == null) playerPrefs = GetComponent<ModifyPlayerPrefs>();
         if (playerInput == null) playerInput = Object.FindFirstObjectByType<PlayerInput>();
 
+        categoryButtons = new Button[] { videoCategory, audioCategory, controlsCategory, accessibilityCategory };
+        currentCategoryButton = 0;
+
+        categoryLeft = playerInput.actions["CategoryLeft"];
+        categoryRight = playerInput.actions["CategoryRight"];
+        backOut = playerInput.actions["Cancel"];
+
         hasFontBeenSet = false;
         SetAllFonts();
         SetVideoSettings();
@@ -63,6 +78,23 @@ public class OptionsMenu : MonoBehaviour
     {
         DisableAllPanels();
         OnVideoClick();
+    }
+
+    private void Update()
+    {
+        if (categoryLeft.WasPressedThisFrame())
+        {
+            ChangeCategory(false);
+        }
+        else if (categoryRight.WasPressedThisFrame())
+        {
+            ChangeCategory(true);
+        }
+
+        if (backOut.WasPressedThisFrame())
+        {
+            closeOptionsButton.onClick.Invoke();
+        }
     }
 
     #region Top Bar Buttons
@@ -238,13 +270,31 @@ public class OptionsMenu : MonoBehaviour
             {
                 keyboardMousePanel.gameObject.SetActive(true);
                 gamepadPanel.gameObject.SetActive(false);
+                controlsRect.content = keyboardMousePanel;
             }
             else if (playerInput.currentControlScheme.Equals("Gamepad"))
             {
                 keyboardMousePanel.gameObject.SetActive(false);
                 gamepadPanel.gameObject.SetActive(true);
+                controlsRect.content = gamepadPanel;
             }
         }
+    }
+
+    private void ChangeCategory(bool isRight)
+    {
+        if (isRight)
+        {
+            currentCategoryButton += 1;
+            if (currentCategoryButton >= categoryButtons.Length) currentCategoryButton = 0;
+        }
+        else if (!isRight)
+        {
+            currentCategoryButton -= 1;
+            if (currentCategoryButton < 0) currentCategoryButton = categoryButtons.Length - 1;
+        }
+
+        categoryButtons[currentCategoryButton].onClick.Invoke();
     }
     #endregion
 

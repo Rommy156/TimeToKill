@@ -11,7 +11,7 @@ public class UiSelectOnInteraction : MonoBehaviour
     private void Start()
     {
         eventSystem = Object.FindFirstObjectByType<EventSystem>();
-        if (eventSystem == null) Debug.Log("Event System missing in scene.", this); 
+        if (eventSystem == null) Debug.Log("Event System missing in scene.", this);
     }
 
     public void JumpToElement()

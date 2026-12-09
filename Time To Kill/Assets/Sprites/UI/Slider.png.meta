@@ -1,7 +1,10 @@
 fileFormatVersion: 2
-guid: bfec55fe28b2fda4ab2f325fbe46bf5d
+guid: dc7a92701a28e8c4596586c213d4113e
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 9169877530624898698
+    second: Slider_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 64
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -114,7 +117,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 46
+        y: 124
         width: 102
         height: 19
       alignment: 0
@@ -123,10 +126,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e392cab7a082e2e4ebdabe3b0973136b
-      internalID: -1318457846
+      spriteID: a86bbbea703f14f70800000000000000
+      internalID: 9169877530624898698
       vertices: []
       indices: 
       edges: []
@@ -136,19 +139,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 24
+        y: 102
         width: 102
         height: 19
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 5, y: 5, z: 5, w: 5}
+      border: {x: 5, y: 5, z: 6, w: 5}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae3033eef30db9749ac9f350b00949ab
-      internalID: 1316379611
+      spriteID: 521e74ac52fa9ca48abbb5ef9a150cfd
+      internalID: 333424517
       vertices: []
       indices: 
       edges: []
@@ -158,7 +161,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 1
+        y: 79
         width: 12
         height: 21
       alignment: 0
@@ -169,8 +172,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7af217f06f996674da2d77bc53e81371
-      internalID: -2100406143
+      spriteID: 05627e362c6c4144ca5f12fe4f19cb15
+      internalID: 1531575482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slider_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 48
+        width: 102
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 5, y: 5, z: 5, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76cbd04ceb304654ca85521909cfa752
+      internalID: -1518376807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slider_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 26
+        width: 102
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 5, y: 5, z: 5, w: 5}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3609941162d71ce4d9e084e290c9444e
+      internalID: 669072761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slider_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 4, y: 4, z: 4, w: 4}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dda5f5c5eb7526549b7b4c5034ab8967
+      internalID: 2123310009
       vertices: []
       indices: 
       edges: []
@@ -179,7 +248,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8a88ddc3af74e8c4fabb96f8bc348ee6
+    spriteID: 9b1be38a452b57142b3696b8519e758a
     internalID: 0
     vertices: []
     indices: 
@@ -191,9 +260,12 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Slider_0: -1318457846
-      Slider_1: 1316379611
-      Slider_2: -2100406143
+      Slider_0: 9169877530624898698
+      Slider_1: 333424517
+      Slider_2: 1531575482
+      Slider_3: -1518376807
+      Slider_4: 669072761
+      Slider_5: 2123310009
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
