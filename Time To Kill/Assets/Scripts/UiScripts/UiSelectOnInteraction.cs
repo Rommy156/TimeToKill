@@ -16,7 +16,11 @@ public class UiSelectOnInteraction : MonoBehaviour
 
     public void JumpToElement()
     {
-        if (eventSystem == null) Debug.Log("Event System missing in this object.", this);
+        if (eventSystem == null)
+        {
+            Debug.Log("Event System missing in this object.", this);
+            eventSystem = Object.FindFirstObjectByType<EventSystem>();
+        }
 
         if (elementToSelect == null) Debug.Log("No element selected to jump to.", this);
 

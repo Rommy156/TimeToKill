@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3f6bf440b31b26c4abbf0a73c62d446f
+guid: d16d100f932980d438c9d5adc48029cc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1692700935412660410
-    second: tutorialPreview_0
+      213: 1878309232821964259
+    second: level1Preview 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tutorialPreview_0
+      name: level1Preview 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1333
-        height: 834
+        width: 1568
+        height: 870
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab83e3e488ead7710800000000000000
-      internalID: 1692700935412660410
+      spriteID: 3ed80b8ab48111a10800000000000000
+      internalID: 1878309232821964259
       vertices: []
       indices: 
       edges: []
