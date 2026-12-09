@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class KillPlane : MonoBehaviour
 {
-    [SerializeField] private TemporaryRespawn respawnPoint;
+    [SerializeField] private PlayerRespawnManager respawnPoint;
 
     private void OnTriggerEnter(Collider other)
     {

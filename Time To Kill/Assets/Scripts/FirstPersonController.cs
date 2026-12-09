@@ -1,3 +1,5 @@
+using System.Collections.Specialized;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -742,4 +744,44 @@ public class FirstPersonController : MonoBehaviour
         playerCamera.fieldOfView = fieldOfView;
     }
     #endregion
+
+    // Resets the players movement when respawning at a checkpoint
+    public void ResetMovementOnRespawn()
+    {
+        // Remove any momentum from before the player died
+        horizontalVelocity = Vector3.zero;
+        verticalVelocity = 0f;
+
+        // Reset wall running
+        isWallRunning = false;
+        wallRunTimer = 0f;
+        wallRunSpeed = 0f;
+        wallJumpCooldownTimer = 0f;
+        wallNormal = Vector3.zero;
+        wallRunDirection = Vector3.zero;
+
+        // Reset sliding
+        isSliding = false;
+        slideQueued = false;
+
+        // Clear any previously buffered jumps
+        jumpBufferCounter = 0f;
+
+        // Remove contact with any previous moving platform 
+        currentPlatform = null;
+        platformLastPosition = Vector3.zero;
+        platformContactTimer = 0f;
+    }
+
+    public void ResetViewOnRespawn()
+    {
+        // Make the player look straight ahead
+        cameraPitch = 0f;
+
+        // Remove any camera tilt from wall running
+        cameraTilt = 0f;
+
+        // Reset the cameras rotation
+        playerCamera.transform.localRotation = Quaternion.identity;
+    }
 }

@@ -166,11 +166,20 @@ public class PlayerActivatedPlatform : MonoBehaviour
 
     public void ResetPlatform()
     {
-        // Return the platform to its starting position
-        transform.position = pointA.transform.position;
+        ResetPlatform(true);
+    }
+
+    // Allows to reset the platform to either point
+    public void ResetPlatform(bool resetToPointA)
+    {
+        // Move the platform to the selected point
+        transform.position = resetToPointA ? pointA.transform.position : pointB.transform.position;
+
+        // Remember which side the platform is now on
+        atPointA = resetToPointA;
 
         // Reset everything so the platform can be used again
-        atPointA = true;
+        targetPosition = transform.position;
         isMoving = false;
         readyToMove = true;
         activationTimer = 0f;
